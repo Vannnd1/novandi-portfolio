@@ -9,6 +9,7 @@ import { GitHubIcon, InstagramIcon, LinkedInIcon } from '../Icons';
 import { getMailtoUrl, handleSmartEmailClick } from '../../utils/email';
 import { ViceAmbientBackdrop } from '../ViceAmbientBackdrop';
 import { ViceHorizonSilhouette } from '../ViceFrameAccents';
+import { ScrambleText } from '../ScrambleText';
 
 interface HeroSectionProps {
   onExploreWorks: () => void;
@@ -88,13 +89,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Main Headline with Oversized Editorial Typography + Subtle Sunset Kicker */}
           <motion.div variants={heroItemVariants} className="space-y-1.5">
-            <p className="font-hegarty text-2xl sm:text-3xl vice-sunset-text m-0 inline-block">
-              {t.hero.helloIm}
+            <p className="font-hegarty text-2xl sm:text-3xl m-0 inline-block">
+              <ScrambleText
+                key={t.hero.helloIm}
+                text={t.hero.helloIm}
+                className="vice-sunset-text"
+                duration={600}
+              />
             </p>
-            <h1 className="font-hegarty text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] text-[#1a1026] dark:text-[#fdf7ff] stroke-title m-0 tracking-tight leading-[1.04] transition-colors">
+            <h1
+              aria-label={t.hero.name}
+              className="font-hegarty text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] text-[#1a1026] dark:text-[#fdf7ff] stroke-title m-0 tracking-tight leading-[1.04] transition-colors"
+            >
               {t.hero.name.split(' ').map((word, wIdx) => (
                 <motion.span
                   key={wIdx}
+                  aria-hidden="true"
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
@@ -104,7 +114,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   }}
                   className="inline-block mr-3 hover:text-[#ff3b9a] transition-colors cursor-default"
                 >
-                  {word}
+                  <ScrambleText
+                    text={word}
+                    delay={100 + wIdx * 120}
+                    duration={650}
+                    lockWidth
+                  />
                 </motion.span>
               ))}
             </h1>

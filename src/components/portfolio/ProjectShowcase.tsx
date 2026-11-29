@@ -9,6 +9,7 @@ import { Magnetic } from '../MagneticButton';
 import { TechPill } from '../TechPill';
 import { ProjectMockup } from '../ProjectMockup';
 import { ImageLightbox, type LightboxImage } from '../ImageLightbox';
+import { ScrambleText } from '../ScrambleText';
 
 interface ProjectShowcaseProps {
   projects: ProjectItem[];
@@ -96,8 +97,16 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                     onClick={() => onSelectProject(project.id)}
                     className="text-left group/title cursor-pointer block focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#ff3b9a] rounded-md"
                   >
-                    <h3 className="font-hegarty text-2xl sm:text-3xl lg:text-[2.15rem] text-[#1a1026] dark:text-[#fdf7ff] leading-[1.08] m-0 group-hover/title:text-[#ff3b9a] transition-colors">
-                      {project.title}
+                    <h3
+                      aria-label={project.title}
+                      className="font-hegarty text-2xl sm:text-3xl lg:text-[2.15rem] text-[#1a1026] dark:text-[#fdf7ff] leading-[1.08] m-0 group-hover/title:text-[#ff3b9a] transition-colors"
+                    >
+                      <ScrambleText
+                        key={project.title}
+                        text={project.title}
+                        duration={700}
+                        triggerOnView
+                      />
                     </h3>
                   </button>
 
