@@ -97,14 +97,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 duration={600}
               />
             </p>
-            <h1
-              aria-label={t.hero.name}
-              className="font-hegarty text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] text-[#1a1026] dark:text-[#fdf7ff] stroke-title m-0 tracking-tight leading-[1.04] transition-colors"
-            >
+            <h1 className="font-hegarty text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] text-[#1a1026] dark:text-[#fdf7ff] stroke-title m-0 tracking-tight leading-[1.04] transition-colors">
               {t.hero.name.split(' ').map((word, wIdx) => (
                 <motion.span
                   key={wIdx}
-                  aria-hidden="true"
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
@@ -114,12 +110,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   }}
                   className="inline-block mr-3 hover:text-[#ff3b9a] transition-colors cursor-default"
                 >
-                  <ScrambleText
-                    text={word}
-                    delay={100 + wIdx * 120}
-                    duration={650}
-                    lockWidth
-                  />
+                  {word}
                 </motion.span>
               ))}
             </h1>
@@ -127,9 +118,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Narrative Bio Paragraph with Integrated Verified Social Channels */}
           <motion.p variants={heroItemVariants} className="font-space text-base sm:text-lg text-[#2c1e3d] dark:text-[#e2d4f0] font-normal leading-[1.8] max-w-[720px] m-0 transition-colors">
-            {t.hero.leadBefore}{' '}
-            <span className="text-[#7b648f] dark:text-[#a894c4]">{t.hero.leadMuted}</span>{' '}
-            {t.hero.leadShare}{' '}
+            <ScrambleText
+              key={`before-${t.hero.leadBefore}`}
+              text={t.hero.leadBefore}
+              delay={120}
+              duration={750}
+            />{' '}
+            <span className="text-[#7b648f] dark:text-[#a894c4]">
+              <ScrambleText
+                key={`muted-${t.hero.leadMuted}`}
+                text={t.hero.leadMuted}
+                delay={220}
+                duration={950}
+              />
+            </span>{' '}
+            <ScrambleText
+              key={`share-${t.hero.leadShare}`}
+              text={t.hero.leadShare}
+              delay={320}
+              duration={650}
+            />{' '}
             <SocialPill
               href={profile.instagramUrl}
               icon={<InstagramIcon className="w-3.5 h-3.5" />}
@@ -137,7 +145,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               variant="instagram"
               tilt={-1.2}
             />{' '}
-            {t.hero.and}{' '}
+            <ScrambleText
+              key={`and-${t.hero.and}`}
+              text={t.hero.and}
+              delay={360}
+              duration={500}
+            />{' '}
             <SocialPill
               href={profile.linkedinUrl}
               icon={<LinkedInIcon className="w-3.5 h-3.5" />}
@@ -145,7 +158,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               variant="linkedin"
               tilt={1.2}
             />
-            {t.hero.leadKeep}{' '}
+            <ScrambleText
+              key={`keep-${t.hero.leadKeep}`}
+              text={t.hero.leadKeep}
+              delay={380}
+              duration={700}
+            />{' '}
             <SocialPill
               href={profile.githubUrl}
               icon={<GitHubIcon className="w-3.5 h-3.5" />}

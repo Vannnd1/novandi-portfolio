@@ -97,22 +97,19 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                     onClick={() => onSelectProject(project.id)}
                     className="text-left group/title cursor-pointer block focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#ff3b9a] rounded-md"
                   >
-                    <h3
-                      aria-label={project.title}
-                      className="font-hegarty text-2xl sm:text-3xl lg:text-[2.15rem] text-[#1a1026] dark:text-[#fdf7ff] leading-[1.08] m-0 group-hover/title:text-[#ff3b9a] transition-colors"
-                    >
-                      <ScrambleText
-                        key={project.title}
-                        text={project.title}
-                        duration={700}
-                        triggerOnView
-                      />
+                    <h3 className="font-hegarty text-2xl sm:text-3xl lg:text-[2.15rem] text-[#1a1026] dark:text-[#fdf7ff] leading-[1.08] m-0 group-hover/title:text-[#ff3b9a] transition-colors">
+                      {project.title}
                     </h3>
                   </button>
 
                   {/* Summary: What was done, output, and impact (Simple, direct, uncluttered) */}
                   <p className="font-space font-normal text-sm sm:text-base text-[#523e63] dark:text-[#cbb9e3] leading-[1.65] max-w-[640px] m-0 transition-colors">
-                    {project.summary}
+                    <ScrambleText
+                      key={project.summary}
+                      text={project.summary}
+                      duration={850}
+                      triggerOnView
+                    />
                   </p>
 
                   {/* Tech Stack Badges */}

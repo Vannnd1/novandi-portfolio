@@ -11,7 +11,6 @@ import { GithubHeatmap } from './GithubHeatmap';
 import { ViceLoadoutCard } from './portfolio/ViceLoadoutCard';
 import { CaseStudyModal } from './CaseStudyModal';
 import { RevealOnScroll } from './RevealOnScroll';
-import { ScrambleText } from './ScrambleText';
 import { getMailtoUrl, handleSmartEmailClick } from '../utils/email';
 
 type TabType = 'works' | 'experience' | 'education';
@@ -49,7 +48,13 @@ export const NovandiPortfolio: React.FC = () => {
             className="font-hegarty text-[30px] sm:text-[32px] text-[#1a1026] dark:text-[#fdf7ff] stroke-title no-underline hover:opacity-85 transition-opacity flex items-center gap-2"
             aria-label={t.nav.homeAria}
           >
-            <ScrambleText text="novan.arm" duration={600} lockWidth />
+            <motion.span
+              initial={shouldReduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] as const }}
+            >
+              novan.arm
+            </motion.span>
           </a>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
@@ -166,14 +171,10 @@ export const NovandiPortfolio: React.FC = () => {
         {/* ── GIANT BRAND WORDMARK FOOTER TYPOGRAPHY ── */}
         <RevealOnScroll distance={20} delay={60} duration={750}>
           <section className="py-4 select-none flex justify-center overflow-x-clip">
-            <p
-              aria-label="novan"
-              className="novan-glossy-wordmark font-hegarty text-[clamp(64px,18vw,165px)] text-center leading-[1.05] tracking-[-0.04em] whitespace-nowrap m-0 flex justify-center"
-            >
+            <p className="novan-glossy-wordmark font-hegarty text-[clamp(64px,18vw,165px)] text-center leading-[1.05] tracking-[-0.04em] whitespace-nowrap m-0 flex justify-center">
               {'novan'.split('').map((char, cIdx) => (
                 <motion.span
                   key={cIdx}
-                  aria-hidden="true"
                   style={{ '--char-index': cIdx } as React.CSSProperties}
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 22, scale: 0.96 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -189,15 +190,9 @@ export const NovandiPortfolio: React.FC = () => {
                     y: -4,
                     transition: { duration: 0.2 },
                   }}
-                  className="inline-block cursor-default"
+                  className="novan-glossy-char inline-block cursor-default"
                 >
-                  <ScrambleText
-                    text={char}
-                    delay={cIdx * 90}
-                    duration={520}
-                    className="novan-glossy-char inline-block"
-                    triggerOnView
-                  />
+                  {char}
                 </motion.span>
               ))}
             </p>

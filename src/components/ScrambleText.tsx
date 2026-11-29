@@ -34,7 +34,6 @@ export interface ScrambleTextProps {
   delay?: number;
   duration?: number;
   className?: string;
-  lockWidth?: boolean;
   triggerOnView?: boolean;
 }
 
@@ -44,7 +43,6 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
   delay = 0,
   duration = 650,
   className = '',
-  lockWidth = false,
   triggerOnView = false,
 }) => {
   const shouldReduceMotion = useReducedMotion();
@@ -90,16 +88,9 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
   return (
     <>
       <span className="sr-only">{text}</span>
-      {lockWidth ? (
-        <span ref={ref} className={`relative inline-block ${className}`} aria-hidden="true">
-          <span className="invisible whitespace-nowrap">{text}</span>
-          <span className="absolute left-0 top-0 whitespace-nowrap">{visibleText}</span>
-        </span>
-      ) : (
-        <span ref={ref} className={className || undefined} aria-hidden="true">
-          {visibleText}
-        </span>
-      )}
+      <span ref={ref} className={className || undefined} aria-hidden="true">
+        {visibleText}
+      </span>
     </>
   );
 };

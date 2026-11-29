@@ -69,20 +69,21 @@ describe('ScrambleText', () => {
   it('renders target text immediately when reduced motion is preferred', () => {
     mockReducedMotion = true;
 
-    const { container } = render(<ScrambleText text="Novandi" lockWidth />);
-    const visual = container.querySelector('[aria-hidden="true"] span:last-child')!;
-    expect(visual.textContent).toBe('Novandi');
+    const { container } = render(<ScrambleText text="halo, saya" />);
+    const visual = container.querySelector('[aria-hidden="true"]')!;
+    expect(visual.textContent).toBe('halo, saya');
   });
 
-  it('keeps HeroSection heading accessible immediately on initial render', () => {
+  it('keeps HeroSection heading and bio text accessible immediately on initial render', () => {
     render(
       <LanguageProvider>
         <HeroSection onExploreWorks={() => {}} />
       </LanguageProvider>
     );
 
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Novandi Ahmad Ramdhan' })
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      /Novandi.*Ahmad.*Ramdhan/
+    );
+    expect(screen.getByText(/seorang software engineer/i)).toBeInTheDocument();
   });
 });
