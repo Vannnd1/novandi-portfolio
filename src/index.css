@@ -310,6 +310,56 @@
     radial-gradient(circle at 50% 60%, rgba(0, 217, 255, 0.28) 0%, transparent 58%);
 }
 
+.vice-lava-pink {
+  background-image:
+    radial-gradient(circle at 48% 42%, rgba(255, 59, 154, 0.32) 0%, rgba(255, 138, 76, 0.16) 44%, transparent 72%);
+}
+
+.dark .vice-lava-pink {
+  background-image:
+    radial-gradient(circle at 48% 42%, rgba(255, 59, 154, 0.4) 0%, rgba(255, 138, 76, 0.2) 44%, transparent 72%);
+}
+
+.vice-lava-cyan {
+  background-image:
+    radial-gradient(circle at 52% 46%, rgba(0, 217, 255, 0.28) 0%, rgba(139, 61, 255, 0.14) 46%, transparent 72%);
+}
+
+.dark .vice-lava-cyan {
+  background-image:
+    radial-gradient(circle at 52% 46%, rgba(0, 217, 255, 0.36) 0%, rgba(139, 61, 255, 0.2) 46%, transparent 72%);
+}
+
+.vice-lava-sunset {
+  background-image:
+    radial-gradient(circle at 46% 52%, rgba(255, 138, 76, 0.3) 0%, rgba(255, 59, 154, 0.14) 46%, transparent 72%);
+}
+
+.dark .vice-lava-sunset {
+  background-image:
+    radial-gradient(circle at 46% 52%, rgba(255, 138, 76, 0.36) 0%, rgba(255, 59, 154, 0.18) 46%, transparent 72%);
+}
+
+.vice-lava-violet {
+  background-image:
+    radial-gradient(circle at 54% 48%, rgba(168, 85, 247, 0.28) 0%, rgba(0, 217, 255, 0.12) 46%, transparent 72%);
+}
+
+.dark .vice-lava-violet {
+  background-image:
+    radial-gradient(circle at 54% 48%, rgba(168, 85, 247, 0.38) 0%, rgba(0, 217, 255, 0.18) 46%, transparent 72%);
+}
+
+.vice-lava-amber {
+  background-image:
+    radial-gradient(circle at 50% 44%, rgba(255, 179, 92, 0.3) 0%, rgba(255, 94, 176, 0.13) 44%, transparent 72%);
+}
+
+.dark .vice-lava-amber {
+  background-image:
+    radial-gradient(circle at 50% 44%, rgba(255, 179, 92, 0.36) 0%, rgba(255, 94, 176, 0.18) 44%, transparent 72%);
+}
+
 .animate-radar-ripple {
   animation: radarRipple 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
