@@ -428,7 +428,23 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 </div>
                 <ul className="space-y-2 text-xs sm:text-sm font-space text-[#7b648f] dark:text-[#b4a0ce] pl-4 border-l-2 border-[#ff3b9a]/40">
                   {caseStudy.references.map((ref, i) => (
-                    <li key={i}>{ref}</li>
+                    <li key={i}>
+                      {ref.split(/(https?:\/\/[^\s)]+)/g).map((part, pIdx) =>
+                        /^https?:\/\//.test(part) ? (
+                          <a
+                            key={pIdx}
+                            href={part}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[#ff3b9a] hover:underline break-all"
+                          >
+                            {part}
+                          </a>
+                        ) : (
+                          <React.Fragment key={pIdx}>{part}</React.Fragment>
+                        )
+                      )}
+                    </li>
                   ))}
                 </ul>
               </section>

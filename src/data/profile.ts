@@ -1,11 +1,17 @@
 import type { Language } from './translations';
 
+export interface ExperienceLink {
+  label: string;
+  url: string;
+}
+
 export interface ExperienceItem {
   period: string;
   role: string;
   institution: string;
   description: string;
   highlights: string[];
+  links?: ExperienceLink[];
 }
 
 export interface EducationItem {
@@ -89,6 +95,12 @@ export const profileDataEn: ProfileData = {
         "Underwent rigorous code-by-code review from Dicoding industry experts on every submission, ensuring clean code, production-grade security, and performance standards.",
         "Participated in weekly technical and soft skills mentoring sessions conducted directly by senior technology leaders from Accenture and Dicoding.",
         "Collaborated within a 5-member development team as the Frontend Developer to engineer the official capstone project 'Adaptive Learning Insight'—an educational analytics platform utilizing React 19, Express, Supabase, and automated AI insight generation.",
+      ],
+      links: [
+        {
+          label: "Program Proof — Official Dicoding Blog",
+          url: "https://www.dicoding.com/blog/asah-pelatihan-teknologi-intensif-dari-dicoding-untuk-siapkan-mahasiswa-jadi-tech-talent-siap-karier/",
+        },
       ],
     },
   ],
@@ -174,6 +186,12 @@ export const profileDataId: ProfileData = {
         "Menjalani reviu kode mendalam (code-by-code review) dari praktisi industri Dicoding pada setiap submission untuk memastikan standar clean code, keamanan tingkat produksi, dan efisiensi performa.",
         "Mengikuti sesi mentoring teknis dan soft skills mingguan yang dibimbing langsung oleh pimpinan teknologi senior dari Accenture dan Dicoding.",
         "Berkolaborasi dalam tim pengembang beranggotakan 5 orang dengan peran sebagai Frontend Developer untuk merekayasa proyek capstone resmi 'Adaptive Learning Insight'—platform analitik edukasi berbasis React 19, Express, Supabase, dan generasi insight AI otomatis.",
+      ],
+      links: [
+        {
+          label: "Bukti Program — Artikel Resmi Dicoding Blog",
+          url: "https://www.dicoding.com/blog/asah-pelatihan-teknologi-intensif-dari-dicoding-untuk-siapkan-mahasiswa-jadi-tech-talent-siap-karier/",
+        },
       ],
     },
   ],

@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, BookOpen, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../../context/useLanguage';
+import type { ExperienceLink } from '../../data/profile';
 import { RevealOnScroll } from '../RevealOnScroll';
 import { ScrambleText } from '../ScrambleText';
 
@@ -17,6 +18,7 @@ interface NormalizedTimelineEntry {
   score?: string;
   description: string;
   highlights?: string[];
+  links?: ExperienceLink[];
 }
 
 export const TimelineSection: React.FC<TimelineSectionProps> = ({ type }) => {
@@ -31,6 +33,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ type }) => {
           badgeText: exp.role,
           description: exp.description,
           highlights: exp.highlights,
+          links: exp.links,
         }))
       : profile.education.map((edu, idx) => ({
           key: `edu-${idx}`,
@@ -109,6 +112,30 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ type }) => {
                     </li>
                   ))}
                 </ul>
+              )}
+
+              {entry.links && entry.links.length > 0 && (
+                <div
+                  className={`flex flex-wrap gap-2.5 ${
+                    entry.highlights && entry.highlights.length > 0
+                      ? 'mt-4'
+                      : 'mt-4 pt-3 border-t border-[#f0d8e6]/80 dark:border-[#2f1f4d]'
+                  }`}
+                >
+                  {entry.links.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#fff1f8] dark:bg-[#23153b] hover:bg-[#ff3b9a] hover:dark:bg-[#ff3b9a] text-[#3c1e52] dark:text-[#e9dbf7] hover:text-white border border-[#f0d8e6] dark:border-[#372459] hover:border-[#ff3b9a] font-geist font-semibold text-xs sm:text-sm transition-all duration-200 active:scale-95 shadow-2xs focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#ff3b9a]"
+                    >
+                      <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                      <span>{link.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                    </a>
+                  ))}
+                </div>
               )}
             </div>
           </RevealOnScroll>

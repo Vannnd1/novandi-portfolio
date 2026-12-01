@@ -70,4 +70,20 @@ describe('CaseStudyModal', () => {
     window.dispatchEvent(event);
     expect(document.activeElement).toBe(firstElement);
   });
+
+  it('renders clickable Dicoding blog reference link for Program Asah project', () => {
+    const asahProject = projectsDataEn.find((p) => p.id === 'adaptive-learning-insight')!;
+    const dicodingUrl =
+      'https://www.dicoding.com/blog/asah-pelatihan-teknologi-intensif-dari-dicoding-untuk-siapkan-mahasiswa-jadi-tech-talent-siap-karier/';
+
+    render(
+      <LanguageProvider>
+        <CaseStudyModal project={asahProject} onClose={() => {}} />
+      </LanguageProvider>
+    );
+
+    const link = screen.getByRole('link', { name: dicodingUrl });
+    expect(link).toHaveAttribute('href', dicodingUrl);
+    expect(link).toHaveAttribute('target', '_blank');
+  });
 });
