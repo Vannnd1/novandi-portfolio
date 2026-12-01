@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, act } from '@testing-library/react';
 import { ScrambleText } from '../components/ScrambleText';
 import { HeroSection } from '../components/portfolio/HeroSection';
+import { TimelineSection } from '../components/portfolio/TimelineSection';
 import { LanguageProvider } from '../context/LanguageContext';
 
 let mockReducedMotion = false;
@@ -74,6 +75,38 @@ describe('ScrambleText', () => {
     expect(visual.textContent).toBe('halo, saya');
   });
 
+  it('locks word boxes and keeps narrow letters width-safe while scrambling', () => {
+    vi.useFakeTimers();
+
+    const { container } = render(
+      <ScrambleText text="Ili—uji" className="vice-sunset-text" duration={400} />
+    );
+
+    const wordBoxes = container.querySelectorAll('.scramble-word');
+    expect(wordBoxes).toHaveLength(2);
+    expect(wordBoxes[0]).toHaveAttribute('data-word', 'Ili');
+    expect(wordBoxes[1]).toHaveAttribute('data-word', 'uji');
+    expect(wordBoxes[0].querySelector('.scramble-word-text')).toHaveClass('vice-sunset-text');
+
+    const visual = container.querySelector('[aria-hidden="true"]')!;
+    const scrambled = visual.textContent ?? '';
+    expect(scrambled).toHaveLength('Ili—uji'.length);
+    expect(scrambled[3]).toBe('—');
+    expect('IJL').toContain(scrambled[0]);
+    expect('ijl').toContain(scrambled[1]);
+    expect('ijl').toContain(scrambled[2]);
+    expect('ijl').toContain(scrambled[5]);
+    expect('ijl').toContain(scrambled[6]);
+
+    act(() => {
+      vi.advanceTimersByTime(600);
+    });
+
+    expect(container.querySelectorAll('.scramble-word')).toHaveLength(0);
+    expect(visual.textContent).toBe('Ili—uji');
+    expect(visual).toHaveClass('vice-sunset-text');
+  });
+
   it('keeps HeroSection heading and bio text accessible immediately on initial render', () => {
     render(
       <LanguageProvider>
@@ -85,5 +118,39 @@ describe('ScrambleText', () => {
       /Novandi.*Ahmad.*Ramdhan/
     );
     expect(screen.getByText(/seorang software engineer/i)).toBeInTheDocument();
+  });
+
+  it('applies ScrambleText to experience and education tabs while preserving accessible text', () => {
+    vi.useFakeTimers();
+
+    const { container: expContainer } = render(
+      <LanguageProvider>
+        <TimelineSection type="experience" />
+      </LanguageProvider>
+    );
+
+    expect(screen.getByText(/Terpilih dalam program beasiswa talenta digital/i)).toHaveClass(
+      'sr-only'
+    );
+    expect(expContainer.querySelectorAll('.scramble-word').length).toBeGreaterThan(0);
+
+    act(() => {
+      vi.advanceTimersByTime(1500);
+    });
+    expect(expContainer.querySelectorAll('.scramble-word')).toHaveLength(0);
+
+    const { container: eduContainer } = render(
+      <LanguageProvider>
+        <TimelineSection type="education" />
+      </LanguageProvider>
+    );
+
+    expect(screen.getByText(/Kurikulum sarjana komprehensif/i)).toHaveClass('sr-only');
+    expect(eduContainer.querySelectorAll('.scramble-word').length).toBeGreaterThan(0);
+
+    act(() => {
+      vi.advanceTimersByTime(1500);
+    });
+    expect(eduContainer.querySelectorAll('.scramble-word')).toHaveLength(0);
   });
 });

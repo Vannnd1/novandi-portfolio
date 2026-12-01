@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../../context/useLanguage';
 import { RevealOnScroll } from '../RevealOnScroll';
+import { ScrambleText } from '../ScrambleText';
 
 interface TimelineSectionProps {
   type: 'experience' | 'education';
@@ -83,7 +84,12 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ type }) => {
               </div>
 
               <p className="font-space font-medium text-base text-[#523e63] dark:text-[#b4a0ce] leading-[1.65] m-0 transition-colors">
-                {entry.description}
+                <ScrambleText
+                  key={entry.description}
+                  text={entry.description}
+                  duration={850}
+                  triggerOnView
+                />
               </p>
 
               {entry.highlights && entry.highlights.length > 0 && (
@@ -91,7 +97,15 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ type }) => {
                   {entry.highlights.map((h, hIdx) => (
                     <li key={hIdx} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#ff3b9a] shrink-0 mt-0.5" />
-                      <span className="leading-relaxed">{h}</span>
+                      <span className="leading-relaxed">
+                        <ScrambleText
+                          key={h}
+                          text={h}
+                          delay={80 + hIdx * 60}
+                          duration={750}
+                          triggerOnView
+                        />
+                      </span>
                     </li>
                   ))}
                 </ul>

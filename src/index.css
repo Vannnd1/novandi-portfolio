@@ -107,6 +107,25 @@
   background-image: linear-gradient(95deg, #ff5eb0 0%, #ffb35c 55%, #00d9ff 100%);
 }
 
+/* Lock each scrambling word to its final dimensions so line wraps never shift downward */
+.scramble-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.scramble-word::before {
+  content: attr(data-word);
+  visibility: hidden;
+}
+
+.scramble-word-text {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
 @property --novan-shine {
   syntax: '<number>';
   inherits: true;
