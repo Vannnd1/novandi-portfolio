@@ -59,7 +59,7 @@ export const projectsDataEn: ProjectItem[] = [
     isFlagship: true,
     academicContext: "Undergraduate Thesis (Skripsi), S1 Informatika Universitas Gunadarma",
     summary:
-      "Engineered a medical image cryptography system using composite chaotic maps packaged into a standalone Windows desktop executable (.exe) to protect DICOM/PNG scans, passing 15/15 NIST SP 800-22 statistical randomness tests with 18ms encryption latency.",
+      "A standalone Windows desktop app (.exe) that locks sensitive medical scans like X-rays and MRIs using chaos-based encryption. It encrypts images in 18 ms and passes all 15 NIST security tests.",
     techStack: ["Python 3.10+", "Numba JIT", "NumPy", "Tkinter GUI", "Windows Executable (.exe)", "SciPy", "OpenCV"],
     metrics: [
       { label: "NIST SP 800-22", value: "15/15 Tests Passed (α=0.01)", status: "passed" },
@@ -170,7 +170,7 @@ export const projectsDataEn: ProjectItem[] = [
     year: "2026",
     isFlagship: true,
     summary:
-      "Architected a full-stack enterprise MOM/MES platform (React, Node.js, PostgreSQL) digitizing factory floor workflows, backed by 252 automated tests with 96.6% core logic coverage.",
+      "A web platform that digitizes factory workflows from material purchasing and production tracking to quality checks, verified by 252 automated tests (96.6% core logic coverage).",
     techStack: ["TypeScript 5.5", "React 19", "Express 4.19", "PostgreSQL", "Knex.js", "Tailwind CSS v4", "Zustand", "Vitest"],
     metrics: [
       { label: "Automated Tests", value: "252 Passed (20 Suites)", status: "passed" },
@@ -288,7 +288,7 @@ export const projectsDataEn: ProjectItem[] = [
     year: "2026",
     isFlagship: false,
     summary:
-      "Built an interactive retail analytics web dashboard featuring an in-memory aggregation engine and Google Gemini AI assistant, processing 541,909 transactions with sub-50ms query speeds.",
+      "An interactive sales dashboard that filters 541,909 retail transactions smoothly in the browser, paired with a Google Gemini AI assistant to explain active numbers on demand.",
     techStack: ["React 18", "Vite", "Tailwind CSS", "Recharts", "Google Gemini API", "JavaScript", "Node.js ETL"],
     metrics: [
       { label: "Dataset Scale", value: "541,909 Records", status: "verified" },
@@ -375,7 +375,7 @@ export const projectsDataEn: ProjectItem[] = [
     isFlagship: false,
     academicContext: "Program Asah 2025 — Asah led by Dicoding in association with Accenture (Learning Path: React & Back-End with AI)",
     summary:
-      "A collaborative 5-member team capstone project during the Dicoding × Accenture cohort, where my role was Frontend Developer (React 19, Tailwind CSS, Recharts) responsible for building the learning analytics dashboard, quiz velocity tracking, and AI diagnostic insights.",
+      "A 5-member team capstone project for the Dicoding × Accenture program, where I built the frontend dashboard tracking student study progress, quiz performance, and AI learning tips.",
     techStack: ["React 19", "Node.js", "Express 5", "Supabase", "PostgreSQL", "Recharts", "REST API", "Tailwind CSS", "AI Analytics Engine"],
     metrics: [
       { label: "Team Structure", value: "5 Members (Role: Frontend)", status: "verified" },
@@ -454,7 +454,7 @@ export const projectsDataEn: ProjectItem[] = [
     isFlagship: false,
     academicContext: "Universitas Gunadarma Academic Study (2025)",
     summary:
-      "Built an end-to-end NLP pipeline and interactive Streamlit web app to classify YouTube audience sentiment for the animated film Jumbo, achieving 86% test accuracy with a 15,000-word slang dictionary.",
+      "An interactive web app that automatically sorts YouTube comments on the animated film Jumbo into positive or negative feedback, reaching 86% accuracy even with informal slang.",
     techStack: ["Python", "Streamlit", "Scikit-Learn", "NLTK", "Sastrawi", "InSet Lexicon", "SVM", "TF-IDF N-gram"],
     metrics: [
       { label: "Overall Accuracy", value: "86% Test Set", status: "verified" },
@@ -534,7 +534,7 @@ export const projectsDataEn: ProjectItem[] = [
     year: "2026",
     isFlagship: false,
     summary:
-      "Developed an interactive animal education web app using the Web Audio API, delivering responsive audio-visual flashcards and quizzes with zero external backend dependencies.",
+      "A lightweight, kid-friendly website for learning about animals right in the browser, featuring interactive picture cards, sound effects, background music, and a guessing quiz.",
     techStack: ["HTML5", "CSS3", "Vanilla JavaScript", "Web Audio API", "Interactive UI"],
     metrics: [
       { label: "Architecture", value: "Zero-Dependency Vanilla", status: "neutral" },
@@ -602,7 +602,7 @@ export const projectsDataId: ProjectItem[] = [
     isFlagship: true,
     academicContext: "Skripsi Sarjana S1 Informatika, Universitas Gunadarma",
     summary:
-      "Mengembangkan sistem kriptografi citra medis berbasis composite chaotic maps yang dikompilasi menjadi aplikasi desktop mandiri Windows (.exe) untuk melindungi citra DICOM/PNG, berhasil lulus 15/15 uji keacakan statistik NIST SP 800-22 dengan latensi enkripsi hanya 18 ms.",
+      "Aplikasi desktop Windows (.exe) untuk mengamankan foto medis seperti rontgen dan hasil scan dengan metode pengacakan chaos. Proses enkripsi selesai dalam 18 ms dan lulus semua 15 uji keamanan NIST.",
     techStack: ["Python 3.10+", "Numba JIT", "NumPy", "Tkinter GUI", "Aplikasi Desktop (.exe)", "SciPy", "OpenCV"],
     metrics: [
       { label: "NIST SP 800-22", value: "15/15 Pengujian Lolos (α=0.01)", status: "passed" },
@@ -713,7 +713,7 @@ export const projectsDataId: ProjectItem[] = [
     year: "2026",
     isFlagship: true,
     summary:
-      "Merancang platform MOM/MES full-stack (React, Node.js, PostgreSQL) untuk mendigitalkan alur kerja pabrik dari pesanan kerja hingga kontrol kualitas, teruji melalui 252 automated tests dengan 96.6% core logic coverage.",
+      "Aplikasi web untuk mencatat dan memantau alur kerja pabrik, mulai dari pengadaan bahan, proses produksi, hingga cek kualitas barang. Sudah diuji dengan 252 tes otomatis (96,6% cakupan logika inti).",
     techStack: ["TypeScript 5.5", "React 19", "Express 4.19", "PostgreSQL", "Knex.js", "Tailwind CSS v4", "Zustand", "Vitest"],
     metrics: [
       { label: "Pengujian Otomatis", value: "252 Lolos (20 Test Suites)", status: "passed" },
@@ -831,7 +831,7 @@ export const projectsDataId: ProjectItem[] = [
     year: "2026",
     isFlagship: false,
     summary:
-      "Membangun dashboard analitik retail berbasis web dengan query engine in-memory dan asisten AI Google Gemini, mampu memproses 541.909 transaksi retail secara instan dengan respon sub-50 ms.",
+      "Dasbor web untuk melihat ringkasan penjualan dari 541.909 data transaksi toko secara instan, lengkap dengan asisten AI Google Gemini yang menjawab pertanyaan soal data yang sedang difilter.",
     techStack: ["React 18", "Vite", "Tailwind CSS", "Recharts", "Google Gemini API", "JavaScript", "Node.js ETL"],
     metrics: [
       { label: "Skala Dataset", value: "541.909 Baris Data", status: "verified" },
@@ -918,7 +918,7 @@ export const projectsDataId: ProjectItem[] = [
     isFlagship: false,
     academicContext: "Program Asah 2025 — Asah oleh Dicoding bersama Accenture (Learning Path: React & Back-End with AI)",
     summary:
-      "Proyek capstone tim yang beranggotakan 5 orang pada program beasiswa Dicoding × Accenture, di mana peran saya adalah Frontend Developer (React 19, Tailwind CSS, Recharts) untuk merancang dan membangun antarmuka dasbor analitik belajar adaptif, visualisasi progres kuis, serta integrasi rekomendasi AI.",
+      "Proyek akhir tim 5 orang di program Dicoding × Accenture. Saya berperan sebagai Frontend Developer yang membangun dasbor pantau progres belajar siswa, hasil kuis, dan rekomendasi AI.",
     techStack: ["React 19", "Node.js", "Express 5", "Supabase", "PostgreSQL", "Recharts", "REST API", "Tailwind CSS", "Engine Analitik AI"],
     metrics: [
       { label: "Struktur Tim", value: "5 Orang (Role: Frontend)", status: "verified" },
@@ -997,7 +997,7 @@ export const projectsDataId: ProjectItem[] = [
     isFlagship: false,
     academicContext: "Studi Akademik Universitas Gunadarma (2025)",
     summary:
-      "Membangun pipeline NLP end-to-end dan web app Streamlit untuk mengklasifikasikan sentimen komentar YouTube film Jumbo, meraih akurasi uji 86% dengan normalisasi 15.000 kata gaul dan preservasi negasi.",
+      "Aplikasi web yang membaca dan mengelompokkan komentar YouTube film Jumbo menjadi positif atau negatif secara otomatis. Modelnya mencapai akurasi 86% serta mampu memahami bahasa gaul dan kata penyangkalan.",
     techStack: ["Python", "Streamlit", "Scikit-Learn", "NLTK", "Sastrawi", "InSet Lexicon", "SVM", "TF-IDF N-gram"],
     metrics: [
       { label: "Akurasi Keseluruhan", value: "86% pada Data Uji", status: "verified" },
@@ -1077,7 +1077,7 @@ export const projectsDataId: ProjectItem[] = [
     year: "2026",
     isFlagship: false,
     summary:
-      "Mengembangkan aplikasi web edukasi fauna interaktif anak menggunakan Web Audio API, menyajikan kartu visual bersuara dan kuis edukatif yang responsif tanpa dependensi backend eksternal.",
+      "Website belajar mengenal hewan untuk anak-anak yang ringan dan langsung jalan di browser, dilengkapi kartu gambar, suara, musik latar, serta kuis tebak hewan.",
     techStack: ["HTML5", "CSS3", "Vanilla JavaScript", "Web Audio API", "Interactive UI"],
     metrics: [
       { label: "Arsitektur", value: "Vanilla Zero-Dependency", status: "neutral" },
