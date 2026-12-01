@@ -279,7 +279,7 @@ export const GithubHeatmap: React.FC = () => {
         {/* Scrollable Matrix with Column-Locked Month Labels */}
         <div
           ref={scrollContainerRef}
-          className="flex-1 overflow-x-auto overflow-y-hidden scrollbar-none pb-1 relative"
+          className="flex-1 overflow-x-auto scrollbar-none pb-1 relative"
         >
           {isLoading ? (
             /* Skeleton loading matching exact 53 columns x 7 rows */
@@ -315,27 +315,29 @@ export const GithubHeatmap: React.FC = () => {
             <div className="flex gap-[3.5px] sm:gap-1 min-w-max py-1">
               {weeks.map((week, colIdx) => {
                 const monthLabel = monthMap.get(colIdx);
+                const revealClass = shouldReduceMotion
+                  ? ''
+                  : isGridInView
+                    ? 'github-dot-reveal'
+                    : 'github-dot-pending';
+                const revealStyle =
+                  !shouldReduceMotion && isGridInView
+                    ? { animationDelay: `${colIdx * 12}ms` }
+                    : undefined;
+
                 return (
-                  <motion.div
+                  <div
                     key={colIdx}
                     data-testid="contribution-week-col"
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                    animate={
-                      shouldReduceMotion || isGridInView
-                        ? { opacity: 1, y: 0 }
-                        : { opacity: 0, y: 16 }
-                    }
-                    transition={{
-                      duration: 0.42,
-                      delay: Math.min(colIdx * 0.008, 0.42),
-                      ease: [0.16, 1, 0.3, 1] as const,
-                    }}
                     className="flex flex-col items-center"
                   >
                     {/* Month Label Header Slot: Locked to this exact column */}
                     <div className="h-5 w-full relative mb-1.5">
                       {monthLabel && (
-                        <span className="absolute left-0 top-0 text-[10px] sm:text-[11px] font-sans font-medium text-[#9CA3AF] dark:text-[#71717a] whitespace-nowrap pointer-events-none select-none">
+                        <span
+                          style={revealStyle}
+                          className={`absolute left-0 top-0 text-[10px] sm:text-[11px] font-sans font-medium text-[#9CA3AF] dark:text-[#71717a] whitespace-nowrap pointer-events-none select-none ${revealClass}`}
+                        >
                           {monthLabel}
                         </span>
                       )}
@@ -358,18 +360,19 @@ export const GithubHeatmap: React.FC = () => {
                             tabIndex={0}
                             role="button"
                             aria-label={label}
+                            style={revealStyle}
                             onMouseEnter={() => setHoveredDay(day)}
                             onMouseLeave={() => setHoveredDay(null)}
                             onFocus={() => setHoveredDay(day)}
                             onBlur={() => setHoveredDay(null)}
-                            className={`w-2.5 h-2.5 sm:w-[11px] sm:h-[11px] rounded-full transition-all duration-150 hover:scale-130 focus:scale-130 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#fd4aa6] focus-visible:ring-offset-1 ${getColor(
+                            className={`w-2.5 h-2.5 sm:w-[11px] sm:h-[11px] rounded-full transition-all duration-150 hover:scale-130 focus:scale-130 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#fd4aa6] focus-visible:ring-offset-1 ${revealClass} ${getColor(
                               day.level
                             )}`}
                           />
                         );
                       })}
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>

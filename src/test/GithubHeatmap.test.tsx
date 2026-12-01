@@ -124,7 +124,7 @@ describe('GithubHeatmap', () => {
     expect(abortSignal?.aborted).toBe(true);
   });
 
-  it('animates contribution week columns rising from below when scrolled into view', async () => {
+  it('blooms contribution dots from inside out sequentially left-to-right when in view', async () => {
     sessionStorage.clear();
     let triggerInView: ((entries: IntersectionObserverEntry[]) => void) | null = null;
     const OriginalIO = globalThis.IntersectionObserver;
@@ -151,6 +151,12 @@ describe('GithubHeatmap', () => {
           total: { lastYear: 25 },
           contributions: [
             { date: '2025-01-01', count: 2, level: 1 },
+            { date: '2025-01-02', count: 1, level: 1 },
+            { date: '2025-01-03', count: 0, level: 0 },
+            { date: '2025-01-04', count: 0, level: 0 },
+            { date: '2025-01-05', count: 0, level: 0 },
+            { date: '2025-01-06', count: 0, level: 0 },
+            { date: '2025-01-07', count: 0, level: 0 },
             { date: '2025-01-08', count: 5, level: 3 },
           ],
         }),
@@ -162,19 +168,23 @@ describe('GithubHeatmap', () => {
         </LanguageProvider>
       );
 
-      const cols = await screen.findAllByTestId('contribution-week-col');
-      expect(cols.length).toBeGreaterThan(0);
-      expect(cols[0].style.opacity).toBe('0');
-      expect(cols[0].style.transform).toContain('translateY(16px)');
+      const firstDot = await screen.findByLabelText(/2 kontribusi pada 1 Jan 2025/i);
+      const secondWeekDot = screen.getByLabelText(/5 kontribusi pada 8 Jan 2025/i);
+
+      expect(firstDot).toHaveClass('github-dot-pending');
+      expect(secondWeekDot).toHaveClass('github-dot-pending');
 
       act(() => {
         triggerInView?.([{ isIntersecting: true } as IntersectionObserverEntry]);
       });
 
       await waitFor(() => {
-        expect(cols[0].style.opacity).toBe('1');
-        expect(cols[0].style.transform).toBe('none');
+        expect(firstDot).toHaveClass('github-dot-reveal');
+        expect(secondWeekDot).toHaveClass('github-dot-reveal');
       });
+
+      expect(firstDot.style.animationDelay).toBe('0ms');
+      expect(secondWeekDot.style.animationDelay).toBe('12ms');
     } finally {
       globalThis.IntersectionObserver = OriginalIO;
     }
