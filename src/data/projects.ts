@@ -166,11 +166,11 @@ export const projectsDataEn: ProjectItem[] = [
     title: "Manufacturing Digital Operations System (MOM / MES)",
     subtitle: "Enterprise Manufacturing Operations Management with Strict Segregation of Duties, ACID Ledger, & 5-Stage Lot Genealogy",
     category: "flagship-systems",
-    categoryLabel: "ENTERPRISE SYSTEMS · FULL-STACK ARCHITECTURE",
+    categoryLabel: "PERSONAL PORTFOLIO PROJECT · FULL-STACK ARCHITECTURE",
     year: "2026",
     isFlagship: true,
     summary:
-      "A web platform that digitizes factory workflows from material purchasing and production tracking to quality checks, verified by 252 automated tests (96.6% core logic coverage).",
+      "A personal portfolio project: a web platform that digitizes factory workflows from material purchasing and production tracking to quality checks, verified by 252 automated tests (96.6% core logic coverage).",
     techStack: ["TypeScript 5.5", "React 19", "Express 4.19", "PostgreSQL", "Knex.js", "Tailwind CSS v4", "Zustand", "Vitest"],
     metrics: [
       { label: "Automated Tests", value: "252 Passed (20 Suites)", status: "passed" },
@@ -192,7 +192,7 @@ export const projectsDataEn: ProjectItem[] = [
         "Ensure production-grade observability and enterprise software reliability through decoupled liveness/readiness probes, distributed X-Request-Id tracing, structured JSON logging with automated credential redaction, and 20 automated test suites (252 tests, 96.61% service logic coverage).",
       ],
       roleAndContributions:
-        "Full-Stack Software Engineer & System Architect. Responsible for end-to-end architecture and implementation: engineered the relational schema (PostgreSQL/SQLite) and Knex migrations/seeds; implemented domain service layers and ACID transaction boundaries; created strict RBAC and SoD authorization middleware; designed the React 19 UI with role-tailored operational workflows and Zustand stores; integrated defensive CSV formula sanitization; established decoupled Kubernetes-ready health probes; and authored 20 automated test suites with 252 passing tests achieving 96.61% service logic coverage.",
+        "Personal Portfolio Project — Independent Full-Stack Software Engineer & System Architect. Responsible for end-to-end architecture and implementation: engineered the relational schema (PostgreSQL/SQLite) and Knex migrations/seeds; implemented domain service layers and ACID transaction boundaries; created strict RBAC and SoD authorization middleware; designed the React 19 UI with role-tailored operational workflows and Zustand stores; integrated defensive CSV formula sanitization; established decoupled Kubernetes-ready health probes; and authored 20 automated test suites with 252 passing tests achieving 96.61% service logic coverage.",
       systemArchitecture: {
         overview:
           "Monorepo architecture structured with NPM workspaces (apps/backend and apps/frontend). The backend is structured into decoupled layers: REST Controllers → Domain Services with Knex Transaction Boundaries → Relational Database (PostgreSQL/SQLite). The frontend utilizes React 19 with Vite, Tailwind CSS v4, and Zustand client stores, with an Axios interceptor attaching distributed X-Request-Id correlation tokens to every HTTP cycle.",
@@ -709,11 +709,11 @@ export const projectsDataId: ProjectItem[] = [
     title: "Sistem Operasi Digital Manufaktur (MOM / MES)",
     subtitle: "Manajemen Operasi Manufaktur Enterprise dengan Segregation of Duties Ketat, Ledger ACID, & Silsilah Lot 5-Tahap",
     category: "flagship-systems",
-    categoryLabel: "SISTEM ENTERPRISE · ARSITEKTUR FULL-STACK",
+    categoryLabel: "PROYEK PRIBADI PORTOFOLIO · ARSITEKTUR FULL-STACK",
     year: "2026",
     isFlagship: true,
     summary:
-      "Aplikasi web untuk mencatat dan memantau alur kerja pabrik, mulai dari pengadaan bahan, proses produksi, hingga cek kualitas barang. Sudah diuji dengan 252 tes otomatis (96,6% cakupan logika inti).",
+      "Proyek pribadi untuk portofolio berupa aplikasi web yang mencatat alur kerja pabrik, mulai dari pengadaan bahan, proses produksi, hingga cek kualitas barang. Sudah diuji dengan 252 tes otomatis (96,6% cakupan logika inti).",
     techStack: ["TypeScript 5.5", "React 19", "Express 4.19", "PostgreSQL", "Knex.js", "Tailwind CSS v4", "Zustand", "Vitest"],
     metrics: [
       { label: "Pengujian Otomatis", value: "252 Lolos (20 Test Suites)", status: "passed" },
@@ -735,7 +735,7 @@ export const projectsDataId: ProjectItem[] = [
         "Menjamin observabilitas kelas produksi melalui pemisahan liveness/readiness probe, pelacakan terdistribusi X-Request-Id, logging JSON terstruktur dengan sensor redaksi kredensial otomatis, dan 20 suite pengujian otomatis (252 tes, cakupan service logic 96.61%).",
       ],
       roleAndContributions:
-        "Full-Stack Software Engineer & System Architect. Bertanggung jawab atas arsitektur dan implementasi menyeluruh: merancang skema relasional (PostgreSQL/SQLite) serta migrasi & seed Knex; membangun service layer bisnis dan batas transaksi ACID; menyusun middleware otorisasi RBAC dan SoD; merancang UI React 19 dengan alur kerja spesifik persona dan state management Zustand; mengintegrasikan proteksi injeksi formula CSV; menyiapkan probe kesiapan produksi; dan menyusun 20 suite pengujian otomatis dengan 252 tes yang lulus 100%.",
+        "Proyek Pribadi untuk Portofolio — Full-Stack Software Engineer & System Architect Independen. Bertanggung jawab atas arsitektur dan implementasi menyeluruh: merancang skema relasional (PostgreSQL/SQLite) serta migrasi & seed Knex; membangun service layer bisnis dan batas transaksi ACID; menyusun middleware otorisasi RBAC dan SoD; merancang UI React 19 dengan alur kerja spesifik persona dan state management Zustand; mengintegrasikan proteksi injeksi formula CSV; menyiapkan probe kesiapan produksi; dan menyusun 20 suite pengujian otomatis dengan 252 tes yang lulus 100%.",
       systemArchitecture: {
         overview:
           "Arsitektur monorepo terstruktur dengan NPM workspaces (apps/backend dan apps/frontend). Backend terpisah dalam lapisan: REST Controllers → Domain Services dengan Transaksi Knex → Basis Data Relasional (PostgreSQL/SQLite). Frontend menggunakan React 19 dengan Vite, Tailwind CSS v4, Zustand, dan interceptor Axios yang menyematkan token korelasi X-Request-Id pada setiap siklus HTTP.",
