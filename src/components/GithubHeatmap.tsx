@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { useLanguage } from '../context/useLanguage';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useInView, useReducedMotion } from 'motion/react';
 import { GitHubIcon } from './Icons';
 
 interface ContributionDay {
@@ -73,6 +73,8 @@ export const GithubHeatmap: React.FC = () => {
   const [hasError, setHasError] = useState<boolean>(false);
   const [hoveredDay, setHoveredDay] = useState<ContributionDay | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const isGridInView = useInView(scrollContainerRef, { once: true });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -277,7 +279,7 @@ export const GithubHeatmap: React.FC = () => {
         {/* Scrollable Matrix with Column-Locked Month Labels */}
         <div
           ref={scrollContainerRef}
-          className="flex-1 overflow-x-auto scrollbar-none pb-1 relative"
+          className="flex-1 overflow-x-auto overflow-y-hidden scrollbar-none pb-1 relative"
         >
           {isLoading ? (
             /* Skeleton loading matching exact 53 columns x 7 rows */
@@ -310,11 +312,26 @@ export const GithubHeatmap: React.FC = () => {
             </div>
           ) : (
             /* Main Contribution Grid */
-            <div className="flex gap-[3.5px] sm:gap-1 min-w-max py-0.5">
+            <div className="flex gap-[3.5px] sm:gap-1 min-w-max py-1">
               {weeks.map((week, colIdx) => {
                 const monthLabel = monthMap.get(colIdx);
                 return (
-                  <div key={colIdx} className="flex flex-col items-center">
+                  <motion.div
+                    key={colIdx}
+                    data-testid="contribution-week-col"
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                    animate={
+                      shouldReduceMotion || isGridInView
+                        ? { opacity: 1, y: 0 }
+                        : { opacity: 0, y: 16 }
+                    }
+                    transition={{
+                      duration: 0.42,
+                      delay: Math.min(colIdx * 0.008, 0.42),
+                      ease: [0.16, 1, 0.3, 1] as const,
+                    }}
+                    className="flex flex-col items-center"
+                  >
                     {/* Month Label Header Slot: Locked to this exact column */}
                     <div className="h-5 w-full relative mb-1.5">
                       {monthLabel && (
@@ -352,7 +369,7 @@ export const GithubHeatmap: React.FC = () => {
                         );
                       })}
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>

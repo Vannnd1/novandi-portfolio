@@ -107,7 +107,7 @@ export const NovandiPortfolio: React.FC = () => {
         <TechnicalMetrics />
 
         {/* ── GITHUB CONTRIBUTION HEATMAP ── */}
-        <RevealOnScroll delay={40} distance={18} className="w-full">
+        <RevealOnScroll delay={40} distance={32} duration={650} className="w-full">
           <section aria-label={t.heatmap.ariaLabel} className="w-full">
             <GithubHeatmap />
           </section>
