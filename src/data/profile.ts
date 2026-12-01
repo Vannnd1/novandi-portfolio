@@ -98,7 +98,7 @@ export const profileDataEn: ProfileData = {
       ],
       links: [
         {
-          label: "Program Proof — Official Dicoding Blog",
+          label: "Official Dicoding Blog",
           url: "https://www.dicoding.com/blog/asah-pelatihan-teknologi-intensif-dari-dicoding-untuk-siapkan-mahasiswa-jadi-tech-talent-siap-karier/",
         },
       ],
@@ -189,7 +189,7 @@ export const profileDataId: ProfileData = {
       ],
       links: [
         {
-          label: "Bukti Program — Artikel Resmi Dicoding Blog",
+          label: "Artikel Resmi Dicoding Blog",
           url: "https://www.dicoding.com/blog/asah-pelatihan-teknologi-intensif-dari-dicoding-untuk-siapkan-mahasiswa-jadi-tech-talent-siap-karier/",
         },
       ],
