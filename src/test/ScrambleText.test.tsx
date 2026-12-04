@@ -75,6 +75,28 @@ describe('ScrambleText', () => {
     expect(visual.textContent).toBe('halo, saya');
   });
 
+  it('skips scramble loop on coarse pointer touch devices to save mobile CPU', () => {
+    const matchSpy = vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
+      matches: query === '(pointer: coarse)',
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }));
+
+    try {
+      const { container } = render(<ScrambleText text="halo mobile" duration={400} />);
+      const visual = container.querySelector('[aria-hidden="true"]')!;
+      expect(visual.textContent).toBe('halo mobile');
+      expect(container.querySelectorAll('.scramble-word')).toHaveLength(0);
+    } finally {
+      matchSpy.mockRestore();
+    }
+  });
+
   it('locks word boxes and keeps narrow letters width-safe while scrambling', () => {
     vi.useFakeTimers();
 

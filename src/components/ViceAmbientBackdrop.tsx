@@ -33,6 +33,8 @@ interface LavaBlobSpec {
 
 interface LavaBlobState {
   spec: LavaBlobSpec;
+  hw: number;
+  hh: number;
   x: number;
   y: number;
   vx: number;
@@ -59,8 +61,8 @@ const LAVA_BLOB_SPECS: LavaBlobSpec[] = [
   {
     id: 'lava-lead',
     isLead: true,
-    sizeClass: 'w-[220px] h-[230px] sm:w-[300px] sm:h-[320px]',
-    blurClass: 'blur-[36px] sm:blur-[44px]',
+    sizeClass: 'w-[200px] h-[210px] sm:w-[300px] sm:h-[320px]',
+    blurClass: 'blur-[22px] sm:blur-[44px]',
     colorClass: 'vice-tricolor-blob',
     morphDuration: '8.5s',
     morphDelay: '0s',
@@ -83,8 +85,8 @@ const LAVA_BLOB_SPECS: LavaBlobSpec[] = [
   },
   {
     id: 'lava-pink',
-    sizeClass: 'w-[150px] h-[195px] sm:w-[200px] sm:h-[260px]',
-    blurClass: 'blur-[26px] sm:blur-[34px]',
+    sizeClass: 'w-[145px] h-[185px] sm:w-[200px] sm:h-[260px]',
+    blurClass: 'blur-[18px] sm:blur-[34px]',
     colorClass: 'vice-lava-pink',
     morphDuration: '9.4s',
     morphDelay: '-2.1s',
@@ -107,8 +109,8 @@ const LAVA_BLOB_SPECS: LavaBlobSpec[] = [
   },
   {
     id: 'lava-cyan',
-    sizeClass: 'w-[140px] h-[180px] sm:w-[190px] sm:h-[244px]',
-    blurClass: 'blur-[26px] sm:blur-[34px]',
+    sizeClass: 'w-[135px] h-[175px] sm:w-[190px] sm:h-[244px]',
+    blurClass: 'blur-[18px] sm:blur-[34px]',
     colorClass: 'vice-lava-cyan',
     morphDuration: '10.6s',
     morphDelay: '-4.8s',
@@ -132,7 +134,7 @@ const LAVA_BLOB_SPECS: LavaBlobSpec[] = [
   {
     id: 'lava-sunset',
     sizeClass: 'w-[125px] h-[160px] sm:w-[170px] sm:h-[220px]',
-    blurClass: 'blur-[22px] sm:blur-[30px]',
+    blurClass: 'blur-[20px] sm:blur-[30px]',
     colorClass: 'vice-lava-sunset',
     morphDuration: '8.8s',
     morphDelay: '-6.2s',
@@ -156,7 +158,7 @@ const LAVA_BLOB_SPECS: LavaBlobSpec[] = [
   {
     id: 'lava-violet',
     sizeClass: 'w-[115px] h-[145px] sm:w-[156px] sm:h-[196px]',
-    blurClass: 'blur-[20px] sm:blur-[28px]',
+    blurClass: 'blur-[18px] sm:blur-[28px]',
     colorClass: 'vice-lava-violet',
     morphDuration: '11.2s',
     morphDelay: '-3.5s',
@@ -180,7 +182,7 @@ const LAVA_BLOB_SPECS: LavaBlobSpec[] = [
   {
     id: 'lava-amber',
     sizeClass: 'w-[90px] h-[115px] sm:w-[120px] sm:h-[156px]',
-    blurClass: 'blur-[18px] sm:blur-[24px]',
+    blurClass: 'blur-[16px] sm:blur-[24px]',
     colorClass: 'vice-lava-amber',
     morphDuration: '7.4s',
     morphDelay: '-1.3s',
@@ -214,6 +216,8 @@ function randomBiasDelay(elapsed: number): number {
 function createLavaBlobs(width: number, height: number): LavaBlobState[] {
   return LAVA_BLOB_SPECS.map((spec, idx) => ({
     spec,
+    hw: spec.hw,
+    hh: spec.hh,
     x: width * spec.initXRatio,
     y: height * spec.initYRatio,
     vx: Math.sin(spec.phase) * 14,
@@ -232,11 +236,9 @@ function applyBlobTransform(
   pos: HTMLDivElement | null,
   rot: HTMLDivElement | null
 ) {
-  const hw = rot && rot.offsetWidth > 0 ? rot.offsetWidth / 2 : blob.spec.hw;
-  const hh = rot && rot.offsetHeight > 0 ? rot.offsetHeight / 2 : blob.spec.hh;
   if (pos) {
     // Position layer: translate only so blob center stays pinned to (blob.x, blob.y).
-    pos.style.transform = `translate3d(${(blob.x - hw).toFixed(1)}px, ${(blob.y - hh).toFixed(1)}px, 0)`;
+    pos.style.transform = `translate3d(${(blob.x - blob.hw).toFixed(1)}px, ${(blob.y - blob.hh).toFixed(1)}px, 0)`;
   }
   if (rot) {
     rot.style.transform = `rotate(${blob.rotDeg.toFixed(1)}deg) scale(${blob.scaleX.toFixed(3)}, ${blob.scaleY.toFixed(3)})`;
@@ -388,13 +390,30 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
 
     let { width, height } = getSize();
     const blobs = createLavaBlobs(width, height);
+    const isCoarsePointer =
+      typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+
+    const refreshBlobBounds = () => {
+      for (let i = 0; i < blobs.length; i++) {
+        const rot = rotRefs.current[i];
+        if (rot && rot.offsetWidth > 0) {
+          blobs[i].hw = rot.offsetWidth / 2;
+          blobs[i].hh = rot.offsetHeight / 2;
+        } else {
+          blobs[i].hw = blobs[i].spec.hw;
+          blobs[i].hh = blobs[i].spec.hh;
+        }
+      }
+    };
 
     const syncDom = () => {
-      for (let i = 0; i < blobs.length; i++) {
+      const activeCount = isCoarsePointer ? 3 : blobs.length;
+      for (let i = 0; i < activeCount; i++) {
         applyBlobTransform(blobs[i], posRefs.current[i] ?? null, rotRefs.current[i] ?? null);
       }
     };
 
+    refreshBlobBounds();
     syncDom();
 
     if (shouldReduceMotion) {
@@ -412,15 +431,21 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
     };
 
     let lastTouchAt = -Infinity;
+    let isInView = true;
+    let rafId = 0;
+    let lastTime = performance.now();
+    let elapsed = 0;
 
     const handleResize = () => {
       const next = getSize();
       width = next.width;
       height = next.height;
+      refreshBlobBounds();
       for (let i = 0; i < blobs.length; i++) {
         blobs[i].x = Math.min(width, Math.max(0, blobs[i].x));
         blobs[i].y = Math.min(height, Math.max(0, blobs[i].y));
       }
+      syncDom();
     };
 
     let observer: ResizeObserver | null = null;
@@ -513,16 +538,25 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
     parentTarget.addEventListener('touchcancel', handleTouchEnd, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
 
-    let rafId = 0;
-    let lastTime = performance.now();
-    let elapsed = 0;
-
     const step = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      if (!isInView || document.hidden) {
+        rafId = 0;
+        return;
+      }
+
+      const rawDtMs = now - lastTime;
+      // Throttle passive mobile ambient motion to ~24fps to protect GPU/battery while keeping touch tracking crisp
+      if (isCoarsePointer && !pointer.active && rawDtMs < 40) {
+        rafId = window.requestAnimationFrame(step);
+        return;
+      }
+
+      const dt = Math.min(rawDtMs / 1000, 0.05);
       lastTime = now;
       elapsed += dt;
 
-      for (let i = 0; i < blobs.length; i++) {
+      const activeCount = isCoarsePointer ? 3 : blobs.length;
+      for (let i = 0; i < activeCount; i++) {
         const blob = blobs[i];
         if (pointer.active) {
           applyPointerInfluence(blob, i, pointer, width, height, dt, elapsed);
@@ -536,11 +570,40 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       rafId = window.requestAnimationFrame(step);
     };
 
+    const syncLoopState = () => {
+      const shouldRun = isInView && !document.hidden;
+      if (shouldRun && rafId === 0) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(step);
+      } else if (!shouldRun && rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    let intersectionObserver: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[entries.length - 1];
+          if (entry) {
+            isInView = entry.isIntersecting;
+            syncLoopState();
+          }
+        },
+        { rootMargin: '100px 0px' }
+      );
+      intersectionObserver.observe(parentTarget);
+    }
+
+    document.addEventListener('visibilitychange', syncLoopState);
     rafId = window.requestAnimationFrame(step);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       observer?.disconnect();
+      intersectionObserver?.disconnect();
+      document.removeEventListener('visibilitychange', syncLoopState);
       parentTarget.removeEventListener('mousemove', handleMouseMove);
       parentTarget.removeEventListener('mouseleave', handleMouseLeave);
       parentTarget.removeEventListener('touchstart', handleTouchStart);
@@ -563,14 +626,14 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
           ref={(el) => {
             posRefs.current[idx] = el;
           }}
-          className="absolute top-0 left-0"
+          className={`absolute top-0 left-0${idx >= 3 ? ' hidden sm:block' : ''}`}
           style={{ willChange: 'transform' }}
         >
           <div
             ref={(el) => {
               rotRefs.current[idx] = el;
             }}
-            style={{ transformOrigin: 'center', willChange: 'transform' }}
+            style={{ transformOrigin: 'center' }}
             className={spec.sizeClass}
           >
             <span

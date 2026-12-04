@@ -132,4 +132,45 @@ describe('ViceAmbientBackdrop', () => {
     fireEvent.touchEnd(parent, { touches: [] });
     stepFrames(15, 40);
   });
+
+  it('pauses animation frames when offscreen and resumes when back in view', () => {
+    const { stepFrames } = installMockRaf();
+    let triggerInView: ((entries: IntersectionObserverEntry[]) => void) | null = null;
+    const OriginalIO = globalThis.IntersectionObserver;
+
+    globalThis.IntersectionObserver = class MockIO {
+      constructor(cb: IntersectionObserverCallback) {
+        triggerInView = (entries) => cb(entries, this as unknown as IntersectionObserver);
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+      root = null;
+      rootMargin = '';
+      thresholds = [];
+    } as unknown as typeof IntersectionObserver;
+
+    try {
+      const { container } = render(
+        <div style={{ width: 640, height: 340, position: 'relative' }}>
+          <ViceAmbientBackdrop />
+        </div>
+      );
+
+      const pinkNode = (container.firstChild as HTMLElement).firstChild!.children[1] as HTMLElement;
+      triggerInView?.([{ isIntersecting: false } as IntersectionObserverEntry]);
+      const pausedBefore = pinkNode.style.transform;
+      stepFrames(10, 40);
+      expect(pinkNode.style.transform).toBe(pausedBefore);
+
+      triggerInView?.([{ isIntersecting: true } as IntersectionObserverEntry]);
+      stepFrames(10, 40);
+      expect(pinkNode.style.transform).not.toBe(pausedBefore);
+    } finally {
+      globalThis.IntersectionObserver = OriginalIO;
+    }
+  });
 });

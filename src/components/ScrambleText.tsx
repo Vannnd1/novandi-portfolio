@@ -84,22 +84,25 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
   triggerOnView = false,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const isCoarsePointer =
+    typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+  const skipScramble = shouldReduceMotion || isCoarsePointer;
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
   const shouldStart = !triggerOnView || isInView;
 
   const [prevText, setPrevText] = useState(text);
   const [display, setDisplay] = useState(() =>
-    shouldReduceMotion ? text : scrambleString(text, 0)
+    skipScramble ? text : scrambleString(text, 0)
   );
 
   if (prevText !== text) {
     setPrevText(text);
-    setDisplay(shouldReduceMotion ? text : scrambleString(text, 0));
+    setDisplay(skipScramble ? text : scrambleString(text, 0));
   }
 
   useEffect(() => {
-    if (shouldReduceMotion || !text || !shouldStart) return;
+    if (skipScramble || !text || !shouldStart) return;
 
     let rafId = 0;
     let startTime: number | null = null;
@@ -125,17 +128,17 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
 
     rafId = window.requestAnimationFrame(step);
     return () => window.cancelAnimationFrame(rafId);
-  }, [text, delay, duration, shouldReduceMotion, shouldStart]);
+  }, [text, delay, duration, skipScramble, shouldStart]);
 
-  const visibleText = shouldReduceMotion
+  const visibleText = skipScramble
     ? text
     : display.length === text.length
       ? display
       : scrambleString(text, 0);
-  const isSettled = shouldReduceMotion || visibleText === text;
+  const isSettled = skipScramble || visibleText === text;
   const hasTextClip = /\b(vice-sunset-text|bg-clip-text)\b/.test(className);
 
-  const tokens = useMemo(() => tokenizeText(text), [text]);
+  const tokens = useMemo(() => (isSettled ? [] : tokenizeText(text)), [isSettled, text]);
 
   if (isSettled) {
     return (

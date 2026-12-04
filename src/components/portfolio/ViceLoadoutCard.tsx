@@ -274,8 +274,14 @@ export const ViceLoadoutCard: React.FC = () => {
     let lastTime = performance.now();
     let lane0Speed = 0.16;
     let lane1Speed = -0.11;
+    let isInView = true;
 
     const step = (now: number) => {
+      if (!isInView || document.hidden) {
+        rafId = 0;
+        return;
+      }
+
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       elapsedRef.current += dt;
@@ -316,11 +322,40 @@ export const ViceLoadoutCard: React.FC = () => {
       rafId = window.requestAnimationFrame(step);
     };
 
+    const syncLoopState = () => {
+      const shouldRun = isInView && !document.hidden;
+      if (shouldRun && rafId === 0) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(step);
+      } else if (!shouldRun && rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    let intersectionObserver: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[entries.length - 1];
+          if (entry) {
+            isInView = entry.isIntersecting;
+            syncLoopState();
+          }
+        },
+        { rootMargin: '120px 0px' }
+      );
+      intersectionObserver.observe(stageEl);
+    }
+
+    document.addEventListener('visibilitychange', syncLoopState);
     rafId = window.requestAnimationFrame(step);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       observer?.disconnect();
+      intersectionObserver?.disconnect();
+      document.removeEventListener('visibilitychange', syncLoopState);
     };
   }, [shouldReduceMotion]);
 
@@ -412,7 +447,7 @@ export const ViceLoadoutCard: React.FC = () => {
       {/* Top Loadout Header Bar */}
       <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 px-5 sm:px-7 pt-4 sm:pt-5 pb-2">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 dark:bg-[#18102e]/85 border border-[#ff3b9a]/25 dark:border-[#a855f7]/35 font-space text-[11px] sm:text-xs font-bold text-[#1a1026] dark:text-[#e9d5ff] uppercase tracking-wider shadow-2xs backdrop-blur-md">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 dark:bg-[#18102e]/95 sm:bg-white/80 sm:dark:bg-[#18102e]/85 border border-[#ff3b9a]/25 dark:border-[#a855f7]/35 font-space text-[11px] sm:text-xs font-bold text-[#1a1026] dark:text-[#e9d5ff] uppercase tracking-wider shadow-2xs sm:backdrop-blur-md">
             <Layers className="w-3.5 h-3.5 text-[#ff3b9a]" />
             <span>{t.techLoadout.badge}</span>
           </span>
@@ -422,7 +457,7 @@ export const ViceLoadoutCard: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 dark:bg-[#18102e]/85 border border-[#ff3b9a]/25 dark:border-[#ff3b9a]/35 font-space text-xs font-bold text-[#1a1026] dark:text-[#fdf7ff] shadow-2xs backdrop-blur-md">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 dark:bg-[#18102e]/95 sm:bg-white/85 sm:dark:bg-[#18102e]/85 border border-[#ff3b9a]/25 dark:border-[#ff3b9a]/35 font-space text-xs font-bold text-[#1a1026] dark:text-[#fdf7ff] shadow-2xs sm:backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-[#ff3b9a]" />
             <span>
               {equippedIds.length} / {TECH_POND_ITEMS.length} {t.techLoadout.equippedLabel}
@@ -607,7 +642,7 @@ export const ViceLoadoutCard: React.FC = () => {
                   transition={{ duration: 0.25 }}
                   className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center p-6"
                 >
-                  <div className="px-4 py-2 rounded-full bg-white/95 dark:bg-[#18102e]/95 border border-[#ff3b9a]/45 text-[#ff3b9a] font-space text-xs font-bold uppercase tracking-wider shadow-lg inline-flex items-center gap-1.5 backdrop-blur-md">
+                  <div className="px-4 py-2 rounded-full bg-white/95 dark:bg-[#18102e]/95 border border-[#ff3b9a]/45 text-[#ff3b9a] font-space text-xs font-bold uppercase tracking-wider shadow-lg inline-flex items-center gap-1.5 sm:backdrop-blur-md">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>{t.techLoadout.allEquippedTitle}</span>
                   </div>
@@ -644,7 +679,7 @@ export const ViceLoadoutCard: React.FC = () => {
                     onBlur={() => setOrbHovered(item.id, false)}
                     aria-label={`${t.techLoadout.equipAction} ${item.name}`}
                     title={`${item.name} — ${t.techLoadout.equipAction}`}
-                    className="group/orb relative w-[36px] h-[36px] sm:w-[42px] sm:h-[42px] rounded-full bg-white/90 dark:bg-[#181133]/92 backdrop-blur-md ring-1 ring-[#f0d8e6] dark:ring-[#3a275e] shadow-[0_6px_18px_rgba(139,61,255,0.14)] dark:shadow-[0_6px_18px_rgba(0,0,0,0.48)] hover:ring-2 hover:ring-[#ff3b9a] dark:hover:ring-[#ff3b9a] hover:shadow-[0_0_20px_rgba(255,59,154,0.45)] flex items-center justify-center cursor-pointer transition-[box-shadow] duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#ff3b9a]"
+                    className="group/orb relative w-[36px] h-[36px] sm:w-[42px] sm:h-[42px] rounded-full bg-white/95 dark:bg-[#181133]/95 sm:bg-white/90 sm:dark:bg-[#181133]/92 sm:backdrop-blur-md ring-1 ring-[#f0d8e6] dark:ring-[#3a275e] shadow-[0_6px_18px_rgba(139,61,255,0.14)] dark:shadow-[0_6px_18px_rgba(0,0,0,0.48)] hover:ring-2 hover:ring-[#ff3b9a] dark:hover:ring-[#ff3b9a] hover:shadow-[0_0_20px_rgba(255,59,154,0.45)] flex items-center justify-center cursor-pointer transition-[box-shadow] duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#ff3b9a]"
                   >
                     <TechBrandIcon id={item.id} className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
 
@@ -662,7 +697,7 @@ export const ViceLoadoutCard: React.FC = () => {
         {/* Right: Vice Loadout Inspector & Equipped Chips Deck */}
         <div className="lg:col-span-6 flex flex-col justify-between gap-4">
           {/* Active Tech or Active Sector Inspector */}
-          <div className="rounded-2xl p-4 sm:p-5 bg-white/80 dark:bg-[#120b24]/80 backdrop-blur-md border border-white/80 dark:border-[#362259]/80 shadow-xs min-h-[152px] flex flex-col justify-center transition-colors">
+          <div className="rounded-2xl p-4 sm:p-5 bg-white/95 dark:bg-[#120b24]/95 sm:bg-white/80 sm:dark:bg-[#120b24]/80 sm:backdrop-blur-md border border-white/80 dark:border-[#362259]/80 shadow-xs min-h-[152px] flex flex-col justify-center transition-colors">
             {activeItem ? (
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -725,7 +760,7 @@ export const ViceLoadoutCard: React.FC = () => {
           </div>
 
           {/* Equipped Loadout Slots / Chips */}
-          <div className="rounded-2xl p-4 bg-white/65 dark:bg-[#120b24]/65 backdrop-blur-md border border-white/70 dark:border-[#2f1f4d]/80 min-h-[118px] flex flex-col justify-between gap-2.5 transition-colors">
+          <div className="rounded-2xl p-4 bg-white/90 dark:bg-[#120b24]/90 sm:bg-white/65 sm:dark:bg-[#120b24]/65 sm:backdrop-blur-md border border-white/70 dark:border-[#2f1f4d]/80 min-h-[118px] flex flex-col justify-between gap-2.5 transition-colors">
             <div className="flex items-center justify-between text-[11px] font-space font-bold uppercase tracking-wider text-[#7b648f] dark:text-[#b4a0ce]">
               <span>{t.techLoadout.trayTitle}</span>
               <span>

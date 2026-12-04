@@ -143,6 +143,16 @@ export const GithubHeatmap: React.FC = () => {
     };
   }, []);
 
+  const locale = language === 'id' ? 'id-ID' : 'en-US';
+  const monthFormatter = useMemo(
+    () => new Intl.DateTimeFormat(locale, { month: 'short' }),
+    [locale]
+  );
+  const dateFormatter = useMemo(
+    () => new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric' }),
+    [locale]
+  );
+
   // Map each week column index to its month label when a month starts
   // Avoid overlapping if two month transitions are closer than 3 weeks
   const monthMap = useMemo(() => {
@@ -154,10 +164,7 @@ export const GithubHeatmap: React.FC = () => {
 
     weeks.forEach((col, idx) => {
       if (!col[0]?.date) return;
-      const firstDayDate = new Date(col[0].date);
-      const monthName = firstDayDate.toLocaleString(language === 'id' ? 'id-ID' : 'en-US', {
-        month: 'short',
-      });
+      const monthName = monthFormatter.format(new Date(col[0].date));
       if (monthName !== lastMonth) {
         // Only place label if there is sufficient space from the previous month
         if (idx - lastColIdx >= 3 || lastColIdx === -10) {
@@ -169,7 +176,7 @@ export const GithubHeatmap: React.FC = () => {
     });
 
     return map;
-  }, [weeks, language]);
+  }, [weeks, monthFormatter]);
 
   // Unified Vice City sunset color palette for dots & legend
   const getColor = (level: number) => {
@@ -229,11 +236,7 @@ export const GithubHeatmap: React.FC = () => {
                 <span>
                   {hoveredDay.count === 1 ? t.heatmap.contribution : t.heatmap.contributions}{' '}
                   {t.heatmap.on}{' '}
-                  {new Date(hoveredDay.date).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric',
-                  })}
+                  {dateFormatter.format(new Date(hoveredDay.date))}
                 </span>
               </motion.div>
             ) : (
@@ -282,8 +285,8 @@ export const GithubHeatmap: React.FC = () => {
           className="flex-1 overflow-x-auto scrollbar-none pb-1 relative"
         >
           {isLoading ? (
-            /* Skeleton loading matching exact 53 columns x 7 rows */
-            <div className="flex gap-[3.5px] sm:gap-1 min-w-max py-0.5">
+            /* Skeleton loading matching exact 53 columns x 7 rows with single shared pulse */
+            <div className="flex gap-[3.5px] sm:gap-1 min-w-max py-0.5 animate-pulse">
               {Array.from({ length: 53 }).map((_, colIdx) => (
                 <div key={colIdx} className="flex flex-col items-center">
                   <div className="h-5 w-full mb-1.5" />
@@ -291,7 +294,7 @@ export const GithubHeatmap: React.FC = () => {
                     {Array.from({ length: 7 }).map((_, rowIdx) => (
                       <div
                         key={rowIdx}
-                        className="w-2.5 h-2.5 sm:w-[11px] sm:h-[11px] rounded-full bg-[#E5E7EB] dark:bg-[#27272a] animate-pulse"
+                        className="w-2.5 h-2.5 sm:w-[11px] sm:h-[11px] rounded-full bg-[#E5E7EB] dark:bg-[#27272a]"
                       />
                     ))}
                   </div>
@@ -346,10 +349,7 @@ export const GithubHeatmap: React.FC = () => {
                     {/* Week Column Dots */}
                     <div className="flex flex-col gap-[3.5px] sm:gap-1">
                       {week.map((day, rowIdx) => {
-                        const formattedDate = new Date(day.date).toLocaleDateString(
-                          language === 'id' ? 'id-ID' : 'en-US',
-                          { month: 'short', day: 'numeric', year: 'numeric' }
-                        );
+                        const formattedDate = dateFormatter.format(new Date(day.date));
                         const label = `${day.count} ${
                           day.count === 1 ? t.heatmap.contribution : t.heatmap.contributions
                         } ${t.heatmap.on} ${formattedDate}`;

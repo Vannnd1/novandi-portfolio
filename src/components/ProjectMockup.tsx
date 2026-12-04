@@ -342,9 +342,11 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({ projectId }) => {
           <div className="flex items-center justify-between pb-1 border-b border-sky-200/60">
             <div className="flex items-center gap-1.5">
               <img
-                src="/projects/logoSahabatDunia.png"
+                src="/projects/logoSahabatDunia.webp"
                 alt="Logo Sahabat Dunia"
                 className="h-6 w-auto"
+                loading="lazy"
+                decoding="async"
               />
               <span className="font-bold text-xs text-sky-950">Sahabat Dunia — Belajar Hewan</span>
             </div>
@@ -359,27 +361,33 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({ projectId }) => {
           <div className="grid grid-cols-3 gap-2 pt-0.5">
             <div className="bg-white rounded-lg p-1.5 shadow-sm border border-sky-100 flex flex-col items-center hover:scale-105 transition-transform">
               <img
-                src="/projects/CardUdara.png"
+                src="/projects/CardUdara.webp"
                 alt="Hewan Udara"
                 className="w-full h-16 object-contain rounded"
+                loading="lazy"
+                decoding="async"
               />
               <span className="font-bold text-[9px] text-sky-900 mt-1">Hewan Udara</span>
             </div>
 
             <div className="bg-white rounded-lg p-1.5 shadow-sm border border-sky-100 flex flex-col items-center hover:scale-105 transition-transform">
               <img
-                src="/projects/CardDarat.png"
+                src="/projects/CardDarat.webp"
                 alt="Hewan Darat"
                 className="w-full h-16 object-contain rounded"
+                loading="lazy"
+                decoding="async"
               />
               <span className="font-bold text-[9px] text-sky-900 mt-1">Hewan Darat</span>
             </div>
 
             <div className="bg-white rounded-lg p-1.5 shadow-sm border border-sky-100 flex flex-col items-center hover:scale-105 transition-transform">
               <img
-                src="/projects/CardLaut.png"
+                src="/projects/CardLaut.webp"
                 alt="Hewan Laut"
                 className="w-full h-16 object-contain rounded"
+                loading="lazy"
+                decoding="async"
               />
               <span className="font-bold text-[9px] text-sky-900 mt-1">Hewan Laut</span>
             </div>

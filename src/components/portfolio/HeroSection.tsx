@@ -209,12 +209,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               {/* Main Portrait Frame */}
               <div className="relative w-52 h-68 sm:w-64 sm:h-80 lg:w-72 lg:h-92 xl:w-80 xl:h-100 rounded-2xl sm:rounded-3xl overflow-hidden border-[3px] border-white dark:border-[#322152] shadow-[0_20px_45px_rgba(139,61,255,0.18)] ring-1 ring-[#ff3b9a]/15 dark:ring-white/10 bg-[#fff4fa] dark:bg-[#160d26] transition-colors">
-                <img
-                  src="/profile.jpg"
-                  alt={profile.name}
-                  className="w-full h-full object-cover object-top saturate-[0.92] transition-transform duration-700 group-hover:scale-105"
-                  loading="eager"
-                />
+                <picture className="block w-full h-full">
+                  <source srcSet="/profile.webp" type="image/webp" />
+                  <img
+                    src="/profile.jpg"
+                    alt={profile.name}
+                    className="w-full h-full object-cover object-top saturate-[0.92] transition-transform duration-700 group-hover:scale-105"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                  />
+                </picture>
 
                 {/* Soft edge-only radial dusk vignette so portrait edges blend cleanly into dark Vice cards */}
                 <div
@@ -223,7 +228,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 />
 
                 {/* Bottom Floating Identity Chip */}
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 p-3 rounded-xl bg-white/95 dark:bg-[#140d22]/92 backdrop-blur-md border border-[#f0d8e6] dark:border-[#382659] shadow-sm flex items-center justify-between transition-colors">
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 p-3 rounded-xl bg-white/95 dark:bg-[#140d22]/95 sm:backdrop-blur-md border border-[#f0d8e6] dark:border-[#382659] shadow-sm flex items-center justify-between transition-colors">
                   <div className="font-space text-xs font-bold text-[#1a1026] dark:text-[#fdf7ff] leading-tight">
                     <div>{profile.location}</div>
                     <div className="text-[10px] font-normal text-[#7b648f] dark:text-[#b4a0ce]">

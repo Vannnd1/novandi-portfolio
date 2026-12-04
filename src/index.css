@@ -477,6 +477,23 @@ html.theme-transitioning *::after {
   }
 }
 
+/* Mobile / coarse-pointer GPU relief: skip continuous blurred morph & @property wordmark repaints */
+@media (max-width: 639px), (hover: none) and (pointer: coarse) {
+  .animate-vice-blob {
+    animation: none;
+    border-radius: 46% 54% 52% 48% / 44% 52% 48% 56%;
+  }
+
+  .novan-glossy-wordmark {
+    animation: none;
+    filter: none;
+  }
+
+  .dark .novan-glossy-wordmark {
+    filter: none;
+  }
+}
+
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(root),

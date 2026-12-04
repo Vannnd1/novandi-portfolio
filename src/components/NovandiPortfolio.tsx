@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../context/useLanguage';
 import { ScrollProgress } from './ScrollProgress';
@@ -6,12 +6,19 @@ import { ThemeToggle } from './ThemeToggle';
 import { HeroSection } from './portfolio/HeroSection';
 import { TechnicalMetrics } from './portfolio/TechnicalMetrics';
 import { ProjectShowcase } from './portfolio/ProjectShowcase';
-import { TimelineSection } from './portfolio/TimelineSection';
 import { GithubHeatmap } from './GithubHeatmap';
-import { ViceLoadoutCard } from './portfolio/ViceLoadoutCard';
-import { CaseStudyModal } from './CaseStudyModal';
 import { RevealOnScroll } from './RevealOnScroll';
 import { getMailtoUrl, handleSmartEmailClick } from '../utils/email';
+
+const TimelineSection = lazy(() =>
+  import('./portfolio/TimelineSection').then((m) => ({ default: m.TimelineSection }))
+);
+const ViceLoadoutCard = lazy(() =>
+  import('./portfolio/ViceLoadoutCard').then((m) => ({ default: m.ViceLoadoutCard }))
+);
+const CaseStudyModal = lazy(() =>
+  import('./CaseStudyModal').then((m) => ({ default: m.CaseStudyModal }))
+);
 
 type TabType = 'works' | 'experience' | 'education';
 
@@ -41,7 +48,7 @@ export const NovandiPortfolio: React.FC = () => {
       <ScrollProgress />
 
       {/* 1. Sticky Header with Novandi's brand logo, Theme Toggle & Language Switcher */}
-      <header className="sticky top-0 z-50 backdrop-blur-[18px] bg-[#fff9f6]/80 dark:bg-[#0b0614]/80 border-b border-[#f0d8e6] dark:border-[#2d1d47] transition-colors duration-200">
+      <header className="sticky top-0 z-50 bg-[#fff9f6]/95 dark:bg-[#0b0614]/95 sm:bg-[#fff9f6]/80 sm:dark:bg-[#0b0614]/80 sm:backdrop-blur-[18px] border-b border-[#f0d8e6] dark:border-[#2d1d47] transition-colors duration-200">
         <nav className="max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10 h-[72px] flex items-center justify-between select-none">
           <a
             href="/"
@@ -141,30 +148,42 @@ export const NovandiPortfolio: React.FC = () => {
 
           {/* Dynamic Tab Panels */}
           <div className="pt-2">
-            <AnimatePresence mode="wait">
-              {activeTab === 'works' && (
-                <ProjectShowcase
-                  key="works-showcase"
-                  projects={projects}
-                  onSelectProject={setSelectedProjectId}
-                />
-              )}
+            <Suspense
+              fallback={
+                <div className="h-64 rounded-3xl border border-[#f0d8e6] dark:border-[#2f1f4d] bg-white/50 dark:bg-[#140d22]/50 animate-pulse" />
+              }
+            >
+              <AnimatePresence mode="wait">
+                {activeTab === 'works' && (
+                  <ProjectShowcase
+                    key="works-showcase"
+                    projects={projects}
+                    onSelectProject={setSelectedProjectId}
+                  />
+                )}
 
-              {activeTab === 'experience' && (
-                <TimelineSection key="experience-timeline" type="experience" />
-              )}
+                {activeTab === 'experience' && (
+                  <TimelineSection key="experience-timeline" type="experience" />
+                )}
 
-              {activeTab === 'education' && (
-                <TimelineSection key="education-timeline" type="education" />
-              )}
-            </AnimatePresence>
+                {activeTab === 'education' && (
+                  <TimelineSection key="education-timeline" type="education" />
+                )}
+              </AnimatePresence>
+            </Suspense>
           </div>
         </section>
 
         {/* ── INTERACTIVE VICE STACK LOADOUT WHEEL ── */}
         <RevealOnScroll distance={24} delay={50}>
           <section aria-label={t.techLoadout.ariaLabel}>
-            <ViceLoadoutCard />
+            <Suspense
+              fallback={
+                <div className="h-[460px] rounded-2xl sm:rounded-3xl border border-[#f0d8e6] dark:border-[#2f1f4d] bg-[#fff9fc] dark:bg-[#130b22]" />
+              }
+            >
+              <ViceLoadoutCard />
+            </Suspense>
           </section>
         </RevealOnScroll>
 
@@ -255,15 +274,17 @@ export const NovandiPortfolio: React.FC = () => {
       </footer>
 
       {/* ── MODAL CASE STUDY FOR DEEP ENGINEERING VERIFICATION ── */}
-      <AnimatePresence>
-        {activeProject && (
-          <CaseStudyModal
-            key={activeProject.id}
-            project={activeProject}
-            onClose={() => setSelectedProjectId(null)}
-          />
-        )}
-      </AnimatePresence>
+      <Suspense fallback={null}>
+        <AnimatePresence>
+          {activeProject && (
+            <CaseStudyModal
+              key={activeProject.id}
+              project={activeProject}
+              onClose={() => setSelectedProjectId(null)}
+            />
+          )}
+        </AnimatePresence>
+      </Suspense>
     </div>
   );
 };

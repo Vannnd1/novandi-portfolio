@@ -218,7 +218,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                             setLightboxIndex(0);
                           }}
                           aria-label={language === 'id' ? 'Perbesar gambar proyek' : 'Zoom project screenshot'}
-                          className="absolute bottom-2.5 left-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 hover:bg-[#ff3b9a] backdrop-blur-md border border-white/15 text-[10px] font-mono text-white shadow-sm transition-colors cursor-pointer"
+                          className="absolute bottom-2.5 left-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/80 hover:bg-[#ff3b9a] sm:backdrop-blur-md border border-white/15 text-[10px] font-mono text-white shadow-sm transition-colors cursor-pointer"
                         >
                           <ZoomIn className="w-3 h-3" />
                           <span>{language === 'id' ? 'Perbesar' : 'Zoom'}</span>
@@ -230,7 +230,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                     {project.id === 'chaotic-image-encryption' && (
                       <div
                         onClick={(e) => e.stopPropagation()}
-                        className="absolute inset-0 z-20 bg-[#fff9f6]/96 dark:bg-[#0b0614]/96 backdrop-blur-md p-3 sm:p-3.5 flex flex-col justify-between opacity-0 pointer-events-none group-hover/imageArea:opacity-100 group-hover/imageArea:pointer-events-auto transition-opacity duration-250 select-none overflow-hidden"
+                        className="absolute inset-0 z-20 bg-[#fff9f6]/96 dark:bg-[#0b0614]/96 sm:backdrop-blur-md p-3 sm:p-3.5 flex flex-col justify-between opacity-0 pointer-events-none group-hover/imageArea:opacity-100 group-hover/imageArea:pointer-events-auto transition-opacity duration-250 select-none overflow-hidden"
                       >
                         {/* Header: Desktop App Context */}
                         <div className="flex items-center justify-between pb-2 border-b border-[#f0d8e6] dark:border-[#2f1f4d] text-xs">
