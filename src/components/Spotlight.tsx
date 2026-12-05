@@ -11,7 +11,7 @@ interface SpotlightProps {
 export const Spotlight: React.FC<SpotlightProps> = ({
   children,
   className = '',
-  spotlightColor = 'rgba(255, 59, 154, 0.14)',
+  spotlightColor = 'rgba(0, 217, 255, 0.14)',
   size = 650,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);

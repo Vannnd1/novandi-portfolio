@@ -5,51 +5,46 @@ interface ViceAmbientBackdropProps {
   className?: string;
 }
 
-interface LavaBlobSpec {
+interface AuroraCurtainSpec {
   id: string;
-  isLead?: boolean;
   sizeClass: string;
-  blurClass: string;
   colorClass: string;
-  morphDuration: string;
-  morphDelay: string;
-  hw: number;
-  hh: number;
+  defaultW: number;
+  defaultH: number;
   initXRatio: number;
   initYRatio: number;
-  initHeat: number;
-  riseSpeed: number;
-  sinkSpeed: number;
-  heatRate: number;
-  coolRate: number;
-  swaySpeed: number;
-  swayFreq: number;
+  baseOpacity: number;
+  opacitySwing: number;
+  swaySpeedX: number;
+  swaySpeedY: number;
+  freqX: number;
+  freqY: number;
+  skewRange: number;
+  baseSkew: number;
   phase: number;
-  baseScale: number;
-  attractWeight: number;
-  hoverRadius: number;
-  hoverAngle: number;
+  pointerWeight: number;
 }
 
-interface LavaBlobState {
-  spec: LavaBlobSpec;
+interface AuroraCurtainState {
+  spec: AuroraCurtainSpec;
   hw: number;
   hh: number;
   x: number;
   y: number;
   vx: number;
   vy: number;
-  heat: number;
-  driftBias: number;
-  nextBiasAt: number;
-  rotDeg: number;
+  targetVx: number;
+  targetVy: number;
+  nextWanderAt: number;
+  phaseOffset: number;
+  skewDeg: number;
   scaleX: number;
   scaleY: number;
+  opacity: number;
 }
 
 interface PointerState {
   active: boolean;
-  locked: boolean;
   x: number;
   y: number;
   clientX: number;
@@ -57,331 +52,314 @@ interface PointerState {
   hasClient: boolean;
 }
 
-const LAVA_BLOB_SPECS: LavaBlobSpec[] = [
+const AURORA_CURTAINS: AuroraCurtainSpec[] = [
   {
-    id: 'lava-lead',
-    isLead: true,
-    sizeClass: 'w-[200px] h-[210px] sm:w-[300px] sm:h-[320px]',
-    blurClass: 'blur-[22px] sm:blur-[44px]',
-    colorClass: 'vice-tricolor-blob',
-    morphDuration: '8.5s',
-    morphDelay: '0s',
-    hw: 150,
-    hh: 160,
-    initXRatio: 0.52,
-    initYRatio: 0.48,
-    initHeat: 0.48,
-    riseSpeed: 44,
-    sinkSpeed: 36,
-    heatRate: 0.55,
-    coolRate: 0.5,
-    swaySpeed: 28,
-    swayFreq: 0.58,
-    phase: 0.4,
-    baseScale: 1,
-    attractWeight: 1,
-    hoverRadius: 0,
-    hoverAngle: 0,
-  },
-  {
-    id: 'lava-pink',
-    sizeClass: 'w-[145px] h-[185px] sm:w-[200px] sm:h-[260px]',
-    blurClass: 'blur-[18px] sm:blur-[34px]',
-    colorClass: 'vice-lava-pink',
-    morphDuration: '9.4s',
-    morphDelay: '-2.1s',
-    hw: 100,
-    hh: 130,
-    initXRatio: 0.18,
-    initYRatio: 0.76,
-    initHeat: 0.72,
-    riseSpeed: 48,
-    sinkSpeed: 38,
-    heatRate: 0.62,
-    coolRate: 0.54,
-    swaySpeed: 24,
-    swayFreq: 0.48,
-    phase: 1.5,
-    baseScale: 1,
-    attractWeight: 0.36,
-    hoverRadius: 96,
-    hoverAngle: 0.5,
-  },
-  {
-    id: 'lava-cyan',
-    sizeClass: 'w-[135px] h-[175px] sm:w-[190px] sm:h-[244px]',
-    blurClass: 'blur-[18px] sm:blur-[34px]',
-    colorClass: 'vice-lava-cyan',
-    morphDuration: '10.6s',
-    morphDelay: '-4.8s',
-    hw: 95,
-    hh: 122,
-    initXRatio: 0.82,
-    initYRatio: 0.24,
-    initHeat: -0.68,
-    riseSpeed: 42,
-    sinkSpeed: 36,
-    heatRate: 0.52,
-    coolRate: 0.58,
-    swaySpeed: 22,
-    swayFreq: 0.44,
-    phase: 2.9,
-    baseScale: 1,
-    attractWeight: 0.14,
-    hoverRadius: 120,
-    hoverAngle: 2.4,
-  },
-  {
-    id: 'lava-sunset',
-    sizeClass: 'w-[125px] h-[160px] sm:w-[170px] sm:h-[220px]',
-    blurClass: 'blur-[20px] sm:blur-[30px]',
-    colorClass: 'vice-lava-sunset',
-    morphDuration: '8.8s',
-    morphDelay: '-6.2s',
-    hw: 85,
-    hh: 110,
+    id: 'aurora-cobalt',
+    sizeClass: 'w-[72%] h-[115%] min-w-[340px] min-h-[260px]',
+    colorClass: 'vice-aurora-cobalt',
+    defaultW: 540,
+    defaultH: 420,
     initXRatio: 0.34,
-    initYRatio: 0.26,
-    initHeat: -0.46,
-    riseSpeed: 50,
-    sinkSpeed: 42,
-    heatRate: 0.58,
-    coolRate: 0.52,
-    swaySpeed: 26,
-    swayFreq: 0.62,
-    phase: 4.1,
-    baseScale: 1,
-    attractWeight: 0.1,
-    hoverRadius: 142,
-    hoverAngle: 4.1,
-  },
-  {
-    id: 'lava-violet',
-    sizeClass: 'w-[115px] h-[145px] sm:w-[156px] sm:h-[196px]',
-    blurClass: 'blur-[18px] sm:blur-[28px]',
-    colorClass: 'vice-lava-violet',
-    morphDuration: '11.2s',
-    morphDelay: '-3.5s',
-    hw: 78,
-    hh: 98,
-    initXRatio: 0.74,
-    initYRatio: 0.78,
-    initHeat: 0.56,
-    riseSpeed: 54,
-    sinkSpeed: 44,
-    heatRate: 0.64,
-    coolRate: 0.56,
-    swaySpeed: 24,
-    swayFreq: 0.54,
-    phase: 5.2,
-    baseScale: 1,
-    attractWeight: 0.08,
-    hoverRadius: 158,
-    hoverAngle: 5.4,
-  },
-  {
-    id: 'lava-amber',
-    sizeClass: 'w-[90px] h-[115px] sm:w-[120px] sm:h-[156px]',
-    blurClass: 'blur-[16px] sm:blur-[24px]',
-    colorClass: 'vice-lava-amber',
-    morphDuration: '7.4s',
-    morphDelay: '-1.3s',
-    hw: 60,
-    hh: 78,
-    initXRatio: 0.58,
     initYRatio: 0.62,
-    initHeat: 0.86,
-    riseSpeed: 64,
-    sinkSpeed: 52,
-    heatRate: 0.74,
-    coolRate: 0.68,
-    swaySpeed: 30,
-    swayFreq: 0.72,
-    phase: 0.9,
-    baseScale: 1,
-    attractWeight: 0.44,
-    hoverRadius: 72,
-    hoverAngle: 1.5,
+    baseOpacity: 0.85,
+    opacitySwing: 0.16,
+    swaySpeedX: 26,
+    swaySpeedY: 12,
+    freqX: 0.24,
+    freqY: 0.31,
+    skewRange: 14,
+    baseSkew: -10,
+    phase: 0.4,
+    pointerWeight: 0.12,
+  },
+  {
+    id: 'aurora-teal',
+    sizeClass: 'w-[46%] h-[126%] min-w-[240px] min-h-[280px]',
+    colorClass: 'vice-aurora-teal',
+    defaultW: 360,
+    defaultH: 460,
+    initXRatio: 0.72,
+    initYRatio: 0.56,
+    baseOpacity: 0.88,
+    opacitySwing: 0.22,
+    swaySpeedX: 30,
+    swaySpeedY: 14,
+    freqX: 0.29,
+    freqY: 0.37,
+    skewRange: 18,
+    baseSkew: 8,
+    phase: 1.9,
+    pointerWeight: 0.24,
+  },
+  {
+    id: 'aurora-aqua',
+    sizeClass: 'w-[60%] h-[108%] min-w-[290px] min-h-[240px]',
+    colorClass: 'vice-aurora-aqua',
+    defaultW: 460,
+    defaultH: 380,
+    initXRatio: 0.54,
+    initYRatio: 0.48,
+    baseOpacity: 0.78,
+    opacitySwing: 0.2,
+    swaySpeedX: 24,
+    swaySpeedY: 11,
+    freqX: 0.21,
+    freqY: 0.27,
+    skewRange: 16,
+    baseSkew: -4,
+    phase: 3.4,
+    pointerWeight: 0.18,
+  },
+  {
+    id: 'aurora-violet',
+    sizeClass: 'w-[56%] h-[104%] min-w-[270px] min-h-[230px]',
+    colorClass: 'vice-aurora-violet',
+    defaultW: 420,
+    defaultH: 360,
+    initXRatio: 0.24,
+    initYRatio: 0.46,
+    baseOpacity: 0.72,
+    opacitySwing: 0.18,
+    swaySpeedX: 22,
+    swaySpeedY: 10,
+    freqX: 0.19,
+    freqY: 0.33,
+    skewRange: 15,
+    baseSkew: 12,
+    phase: 4.8,
+    pointerWeight: 0.08,
   },
 ];
 
-function randomDriftBias(): number {
-  return (Math.random() - 0.5) * 2;
+// 6 batched dot styles: [0..2] cool indigo/blue tiers, [3..5] bright aurora cyan/teal tiers
+const DARK_DOT_PALETTE = [
+  'rgba(147, 197, 253, 0.14)',
+  'rgba(147, 197, 253, 0.28)',
+  'rgba(147, 197, 253, 0.46)',
+  'rgba(103, 232, 249, 0.22)',
+  'rgba(103, 232, 249, 0.42)',
+  'rgba(103, 232, 249, 0.62)',
+] as const;
+
+const LIGHT_DOT_PALETTE = [
+  'rgba(99, 102, 241, 0.09)',
+  'rgba(99, 102, 241, 0.16)',
+  'rgba(99, 102, 241, 0.25)',
+  'rgba(8, 145, 178, 0.12)',
+  'rgba(8, 145, 178, 0.21)',
+  'rgba(8, 145, 178, 0.3)',
+] as const;
+
+function createAuroraCurtains(width: number, height: number): AuroraCurtainState[] {
+  return AURORA_CURTAINS.map((spec, idx) => {
+    const jitter = (Math.random() - 0.5) * 0.08;
+    const phaseOffset = Math.random() * Math.PI * 2;
+    return {
+      spec,
+      hw: spec.defaultW / 2,
+      hh: spec.defaultH / 2,
+      x: width * (spec.initXRatio + jitter),
+      y: height * (spec.initYRatio + jitter * 0.5),
+      vx: 0,
+      vy: 0,
+      targetVx: (Math.random() - 0.5) * spec.swaySpeedX,
+      targetVy: (Math.random() - 0.5) * spec.swaySpeedY,
+      nextWanderAt: 1.5 + idx * 0.9 + Math.random() * 2.2,
+      phaseOffset,
+      skewDeg: spec.baseSkew,
+      scaleX: 1,
+      scaleY: 1,
+      opacity: spec.baseOpacity,
+    };
+  });
 }
 
-function randomBiasDelay(elapsed: number): number {
-  return elapsed + 1.4 + Math.random() * 2.2;
+function applyCurtainTransform(curtain: AuroraCurtainState, el: HTMLDivElement | null) {
+  if (!el) return;
+  const tx = (curtain.x - curtain.hw).toFixed(1);
+  const ty = (curtain.y - curtain.hh).toFixed(1);
+  el.style.transform = `translate3d(${tx}px, ${ty}px, 0) skewX(${curtain.skewDeg.toFixed(1)}deg) scale(${curtain.scaleX.toFixed(3)}, ${curtain.scaleY.toFixed(3)})`;
+  el.style.opacity = curtain.opacity.toFixed(3);
 }
 
-function createLavaBlobs(width: number, height: number): LavaBlobState[] {
-  return LAVA_BLOB_SPECS.map((spec, idx) => ({
-    spec,
-    hw: spec.hw,
-    hh: spec.hh,
-    x: width * spec.initXRatio,
-    y: height * spec.initYRatio,
-    vx: Math.sin(spec.phase) * 14,
-    vy: spec.initHeat >= 0 ? -spec.riseSpeed * 0.5 : spec.sinkSpeed * 0.5,
-    heat: spec.initHeat,
-    driftBias: (idx % 2 === 0 ? 1 : -1) * 0.45,
-    nextBiasAt: 1.2 + idx * 0.45,
-    rotDeg: spec.isLead ? 18 : 0,
-    scaleX: 1,
-    scaleY: 1,
-  }));
-}
-
-function applyBlobTransform(
-  blob: LavaBlobState,
-  pos: HTMLDivElement | null,
-  rot: HTMLDivElement | null
-) {
-  if (pos) {
-    // Position layer: translate only so blob center stays pinned to (blob.x, blob.y).
-    pos.style.transform = `translate3d(${(blob.x - blob.hw).toFixed(1)}px, ${(blob.y - blob.hh).toFixed(1)}px, 0)`;
-  }
-  if (rot) {
-    rot.style.transform = `rotate(${blob.rotDeg.toFixed(1)}deg) scale(${blob.scaleX.toFixed(3)}, ${blob.scaleY.toFixed(3)})`;
-  }
-}
-
-function updateThermalConvection(
-  blob: LavaBlobState,
+function updateAuroraCurtain(
+  curtain: AuroraCurtainState,
   width: number,
   height: number,
   dt: number,
-  elapsed: number
+  elapsed: number,
+  pointer: PointerState
 ) {
-  const { spec } = blob;
+  const { spec } = curtain;
+  const p = spec.phase + curtain.phaseOffset;
 
-  if (elapsed >= blob.nextBiasAt) {
-    blob.driftBias = randomDriftBias();
-    blob.nextBiasAt = randomBiasDelay(elapsed);
+  if (elapsed >= curtain.nextWanderAt) {
+    curtain.targetVx = (Math.random() - 0.5) * spec.swaySpeedX * 1.4;
+    curtain.targetVy = (Math.random() - 0.5) * spec.swaySpeedY * 1.3;
+    curtain.nextWanderAt = elapsed + 2.4 + Math.random() * 3.4;
   }
 
-  // Bottom heater zone warms wax upward; top cool zone cools wax downward.
-  const normY = height > 0 ? blob.y / height : 0.5;
-  if (normY > 0.7) {
-    blob.heat += spec.heatRate * dt;
-  } else if (normY < 0.3) {
-    blob.heat -= spec.coolRate * dt;
-  } else {
-    blob.heat += Math.sin(elapsed * 0.65 + spec.phase) * 0.14 * dt;
-    if (Math.abs(blob.heat) < 0.18) {
-      blob.heat += Math.sign(blob.heat || Math.cos(spec.phase) || 1) * 0.25 * dt;
-    }
+  let desiredVx =
+    curtain.targetVx +
+    Math.sin(elapsed * spec.freqX + p) * spec.swaySpeedX +
+    Math.cos(elapsed * spec.freqX * 0.61 + p * 1.3) * (spec.swaySpeedX * 0.45);
+
+  let desiredVy =
+    curtain.targetVy +
+    Math.cos(elapsed * spec.freqY + p) * spec.swaySpeedY +
+    Math.sin(elapsed * spec.freqY * 0.53 + p * 0.8) * (spec.swaySpeedY * 0.4);
+
+  if (pointer.active) {
+    desiredVx += (pointer.x - curtain.x) * spec.pointerWeight * 0.7;
+    desiredVy += (pointer.y - curtain.y) * spec.pointerWeight * 0.45;
   }
-  blob.heat = Math.max(-1, Math.min(1, blob.heat));
 
-  let targetVx =
-    Math.sin(elapsed * spec.swayFreq + spec.phase) * spec.swaySpeed +
-    Math.cos(elapsed * spec.swayFreq * 0.53 + spec.phase * 1.7) * (spec.swaySpeed * 0.5) +
-    blob.driftBias * 24;
-  let targetVy = blob.heat >= 0 ? -blob.heat * spec.riseSpeed : -blob.heat * spec.sinkSpeed;
+  // Soft sky bounds keep curtains drifting across the card without leaving bare corners.
+  const minX = width * 0.14;
+  const maxX = width * 0.86;
+  const minY = height * 0.28;
+  const maxY = height * 0.78;
 
-  const padX = Math.max(40, width * 0.12);
-  const padY = Math.max(36, height * 0.14);
+  if (curtain.x < minX) desiredVx += (minX - curtain.x) * 0.75;
+  else if (curtain.x > maxX) desiredVx -= (curtain.x - maxX) * 0.75;
 
-  if (blob.x < padX) targetVx += ((padX - blob.x) / padX) * 90;
-  else if (blob.x > width - padX) targetVx -= ((blob.x - (width - padX)) / padX) * 90;
+  if (curtain.y < minY) desiredVy += (minY - curtain.y) * 0.85;
+  else if (curtain.y > maxY) desiredVy -= (curtain.y - maxY) * 0.85;
 
-  if (blob.y < padY) targetVy += ((padY - blob.y) / padY) * 85;
-  else if (blob.y > height - padY) targetVy -= ((blob.y - (height - padY)) / padY) * 85;
+  const velBlend = 1 - Math.exp(-1.5 * dt);
+  curtain.vx += (desiredVx - curtain.vx) * velBlend;
+  curtain.vy += (desiredVy - curtain.vy) * velBlend;
+  curtain.x += curtain.vx * dt;
+  curtain.y += curtain.vy * dt;
 
-  const blend = Math.min(1, dt * 2.4);
-  blob.vx += (targetVx - blob.vx) * blend;
-  blob.vy += (targetVy - blob.vy) * blend;
-  blob.x += blob.vx * dt;
-  blob.y += blob.vy * dt;
+  const targetSkew =
+    spec.baseSkew +
+    Math.sin(elapsed * 0.28 + p) * spec.skewRange +
+    Math.max(-10, Math.min(10, curtain.vx * 0.25));
+  const targetScaleX = 1 + Math.sin(elapsed * 0.22 + p * 0.7) * 0.16;
+  const targetScaleY = 1 + Math.cos(elapsed * 0.26 + p * 1.1) * 0.14;
+  const targetOpacity = Math.max(
+    0.35,
+    Math.min(
+      1,
+      spec.baseOpacity +
+        Math.sin(elapsed * 0.42 + p) * spec.opacitySwing +
+        Math.cos(elapsed * 0.19 + p * 1.6) * (spec.opacitySwing * 0.5)
+    )
+  );
+
+  const shapeBlend = 1 - Math.exp(-1.8 * dt);
+  curtain.skewDeg += (targetSkew - curtain.skewDeg) * shapeBlend;
+  curtain.scaleX += (targetScaleX - curtain.scaleX) * shapeBlend;
+  curtain.scaleY += (targetScaleY - curtain.scaleY) * shapeBlend;
+  curtain.opacity += (targetOpacity - curtain.opacity) * shapeBlend;
 }
 
-function applyPointerInfluence(
-  blob: LavaBlobState,
-  idx: number,
+function drawAuroraDotMesh(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  elapsed: number,
+  curtains: AuroraCurtainState[],
   pointer: PointerState,
-  width: number,
-  height: number,
-  dt: number,
-  elapsed: number
+  buckets: number[][],
+  isCoarsePointer: boolean,
+  isDark: boolean
 ) {
-  const { spec } = blob;
+  ctx.clearRect(0, 0, width, height);
+  if (width <= 0 || height <= 0) return;
 
-  if (spec.isLead) {
-    const prevX = blob.x;
-    const prevY = blob.y;
-    const dist = Math.hypot(pointer.x - blob.x, pointer.y - blob.y);
-
-    if (pointer.locked || dist < 4) {
-      pointer.locked = true;
-      blob.x = pointer.x;
-      blob.y = pointer.y;
-    } else {
-      const glideAlpha = 1 - Math.exp(-20 * dt);
-      blob.x += (pointer.x - blob.x) * glideAlpha;
-      blob.y += (pointer.y - blob.y) * glideAlpha;
-    }
-
-    if (dt > 0) {
-      blob.vx = (blob.x - prevX) / dt;
-      blob.vy = (blob.y - prevY) / dt;
-    }
-    return;
+  for (let b = 0; b < buckets.length; b++) {
+    buckets[b].length = 0;
   }
 
-  // Keep buoyant convection alive while drawing neighboring blobs into a loose halo around the pointer.
-  updateThermalConvection(blob, width, height, dt, elapsed);
+  const bandTop = height * 0.18;
+  const bandHeight = height * 0.64;
+  const cols = isCoarsePointer
+    ? Math.min(28, Math.max(14, Math.round(width / 15)))
+    : Math.min(82, Math.max(28, Math.round(width / 12)));
+  const rows = isCoarsePointer
+    ? Math.min(16, Math.max(8, Math.round(bandHeight / 14)))
+    : Math.min(24, Math.max(10, Math.round(bandHeight / 11)));
+  const dotSize = isDark ? 1.5 : 1.4;
 
-  const dir = idx % 2 === 0 ? 1 : -1;
-  const orbitAngle = spec.hoverAngle + elapsed * 0.42 * dir;
-  const targetX = pointer.x + Math.cos(orbitAngle) * spec.hoverRadius;
-  const targetY = pointer.y + Math.sin(orbitAngle) * spec.hoverRadius;
-  const pullAlpha = 1 - Math.exp(-spec.attractWeight * 4.2 * dt);
+  const tealCurtain = curtains[1];
+  const aquaCurtain = curtains[2];
+  const invTealW = 1 / Math.max(80, width * 0.26);
+  const invTealH = 1 / Math.max(80, height * 0.42);
+  const invAquaW = 1 / Math.max(90, width * 0.34);
+  const invAquaH = 1 / Math.max(80, height * 0.38);
 
-  blob.x += (targetX - blob.x) * pullAlpha;
-  blob.y += (targetY - blob.y) * pullAlpha;
-}
+  for (let r = 0; r < rows; r++) {
+    const v = rows > 1 ? r / (rows - 1) : 0.5;
+    const rowFade = Math.sin(v * Math.PI);
+    const baseY = bandTop + v * bandHeight;
 
-function updateBlobDeformation(blob: LavaBlobState, dt: number, elapsed: number) {
-  const { spec } = blob;
-  const scaleBlend = Math.min(1, dt * 3.2);
+    for (let c = 0; c < cols; c++) {
+      const u = cols > 1 ? c / (cols - 1) : 0.5;
+      const colFade = Math.sin(u * Math.PI);
 
-  if (spec.isLead) {
-    blob.rotDeg = (blob.rotDeg + 16 * dt) % 360;
-    const breath = Math.sin(elapsed * 1.35 + spec.phase) * 0.12;
-    const wobble = Math.sin(elapsed * 1.9) * 0.08;
-    const desiredX = Math.max(0.78, Math.min(1.38, spec.baseScale + breath + wobble));
-    const desiredY = Math.max(0.78, Math.min(1.38, spec.baseScale + breath - wobble));
-    blob.scaleX += (desiredX - blob.scaleX) * scaleBlend;
-    blob.scaleY += (desiredY - blob.scaleY) * scaleBlend;
-    return;
+      // Layered traveling waves gently bend the dot matrix like a drifting aurora ribbon.
+      const wave1 = Math.sin(u * 6.2 + elapsed * 0.32 + v * 1.9) * (height * 0.055);
+      const wave2 = Math.cos(u * 10.4 - elapsed * 0.21 + v * 2.8) * (height * 0.028);
+      const waveX = Math.sin(v * 4.4 + elapsed * 0.27 + u * 3.1) * (width * 0.011);
+
+      const x = width * (0.05 + u * 0.9) + waveX;
+      const y = baseY + wave1 + wave2;
+
+      const dTealSq = (x - tealCurtain.x) * invTealW;
+      const dTealYSq = (y - tealCurtain.y) * invTealH;
+      const dAquaSq = (x - aquaCurtain.x) * invAquaW;
+      const dAquaYSq = (y - aquaCurtain.y) * invAquaH;
+
+      const curtainGlow = Math.max(
+        Math.exp(-(dTealSq * dTealSq + dTealYSq * dTealYSq) * 1.6),
+        Math.exp(-(dAquaSq * dAquaSq + dAquaYSq * dAquaYSq) * 1.4) * 0.85
+      );
+
+      let pointerBoost = 0;
+      if (pointer.active) {
+        const dx = x - pointer.x;
+        const dy = y - pointer.y;
+        pointerBoost = Math.exp(-(dx * dx + dy * dy) / (150 * 150)) * 0.32;
+      }
+
+      const foldShimmer = 0.5 + 0.5 * Math.sin(u * 8.4 + elapsed * 0.46 + v * 3.5);
+      const intensity = rowFade * colFade * (0.08 + 0.54 * curtainGlow + 0.22 * foldShimmer + pointerBoost);
+      if (intensity < 0.06) continue;
+
+      const tier = intensity > 0.44 ? 2 : intensity > 0.22 ? 1 : 0;
+      const isTeal = curtainGlow + pointerBoost * 0.5 > 0.44;
+      buckets[(isTeal ? 3 : 0) + tier].push(x, y);
+    }
   }
 
-  // Rising/falling wax elongates vertically; cooling/heating turnaround wax pools wider.
-  const speedRatio = Math.min(1, Math.abs(blob.vy) / 52);
-  const elong = speedRatio * 0.18;
-  const pool = (1 - speedRatio) * 0.1;
-  const breath = Math.sin(elapsed * 1.15 + spec.phase) * 0.06;
-
-  const desiredX = Math.max(0.76, Math.min(1.32, spec.baseScale * (1 - elong * 0.55 + pool + breath)));
-  const desiredY = Math.max(0.76, Math.min(1.36, spec.baseScale * (1 + elong - pool * 0.5 - breath * 0.5)));
-  const targetTilt =
-    Math.max(-22, Math.min(22, blob.vx * 0.38)) + Math.sin(elapsed * 0.6 + spec.phase) * 6;
-
-  blob.scaleX += (desiredX - blob.scaleX) * scaleBlend;
-  blob.scaleY += (desiredY - blob.scaleY) * scaleBlend;
-  blob.rotDeg += (targetTilt - blob.rotDeg) * Math.min(1, dt * 2.6);
+  const palette = isDark ? DARK_DOT_PALETTE : LIGHT_DOT_PALETTE;
+  for (let b = 0; b < buckets.length; b++) {
+    const pts = buckets[b];
+    if (pts.length === 0) continue;
+    ctx.fillStyle = palette[b];
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i += 2) {
+      ctx.rect(pts[i], pts[i + 1], dotSize, dotSize);
+    }
+    ctx.fill();
+  }
 }
 
 export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ className = '' }) => {
   const shouldReduceMotion = useReducedMotion();
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const posRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const rotRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const curtainRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const wrapperEl = wrapperRef.current;
     const parentTarget = wrapperEl?.parentElement;
     if (!wrapperEl || !parentTarget) return;
+
+    const isCoarsePointer =
+      typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
 
     const getSize = () => ({
       width: parentTarget.clientWidth || 760,
@@ -389,46 +367,71 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
     });
 
     let { width, height } = getSize();
-    const blobs = createLavaBlobs(width, height);
-    const isCoarsePointer =
-      typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+    const curtains = createAuroraCurtains(width, height);
+    const activeCount = isCoarsePointer ? 3 : curtains.length;
+    const dotBuckets: number[][] = [[], [], [], [], [], []];
+    const ctx = canvasRef.current?.getContext('2d') ?? null;
 
-    const refreshBlobBounds = () => {
-      for (let i = 0; i < blobs.length; i++) {
-        const rot = rotRefs.current[i];
-        if (rot && rot.offsetWidth > 0) {
-          blobs[i].hw = rot.offsetWidth / 2;
-          blobs[i].hh = rot.offsetHeight / 2;
+    const syncCanvasSize = () => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1 : 1.5);
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      if (ctx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    };
+
+    const refreshBounds = () => {
+      for (let i = 0; i < curtains.length; i++) {
+        const el = curtainRefs.current[i];
+        if (el && el.offsetWidth > 0) {
+          curtains[i].hw = el.offsetWidth / 2;
+          curtains[i].hh = el.offsetHeight / 2;
         } else {
-          blobs[i].hw = blobs[i].spec.hw;
-          blobs[i].hh = blobs[i].spec.hh;
+          curtains[i].hw = curtains[i].spec.defaultW / 2;
+          curtains[i].hh = curtains[i].spec.defaultH / 2;
         }
       }
     };
 
-    const syncDom = () => {
-      const activeCount = isCoarsePointer ? 3 : blobs.length;
-      for (let i = 0; i < activeCount; i++) {
-        applyBlobTransform(blobs[i], posRefs.current[i] ?? null, rotRefs.current[i] ?? null);
-      }
-    };
-
-    refreshBlobBounds();
-    syncDom();
-
-    if (shouldReduceMotion) {
-      return;
-    }
-
     const pointer: PointerState = {
       active: false,
-      locked: false,
       x: width / 2,
       y: height / 2,
       clientX: 0,
       clientY: 0,
       hasClient: false,
     };
+
+    const renderFrame = (elapsedNow: number) => {
+      for (let i = 0; i < activeCount; i++) {
+        applyCurtainTransform(curtains[i], curtainRefs.current[i] ?? null);
+      }
+      if (ctx) {
+        const isDark = document.documentElement.classList.contains('dark');
+        drawAuroraDotMesh(
+          ctx,
+          width,
+          height,
+          elapsedNow,
+          curtains,
+          pointer,
+          dotBuckets,
+          isCoarsePointer,
+          isDark
+        );
+      }
+    };
+
+    syncCanvasSize();
+    refreshBounds();
+    renderFrame(0);
+
+    if (shouldReduceMotion) {
+      return;
+    }
 
     let lastTouchAt = -Infinity;
     let isInView = true;
@@ -440,12 +443,13 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       const next = getSize();
       width = next.width;
       height = next.height;
-      refreshBlobBounds();
-      for (let i = 0; i < blobs.length; i++) {
-        blobs[i].x = Math.min(width, Math.max(0, blobs[i].x));
-        blobs[i].y = Math.min(height, Math.max(0, blobs[i].y));
+      syncCanvasSize();
+      refreshBounds();
+      for (let i = 0; i < curtains.length; i++) {
+        curtains[i].x = Math.min(width, Math.max(0, curtains[i].x));
+        curtains[i].y = Math.min(height, Math.max(0, curtains[i].y));
       }
-      syncDom();
+      renderFrame(elapsed);
     };
 
     let observer: ResizeObserver | null = null;
@@ -454,7 +458,7 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       observer.observe(parentTarget);
     }
 
-    const updatePointerFromClient = (clientX: number, clientY: number, lockLead: boolean) => {
+    const updatePointerFromClient = (clientX: number, clientY: number) => {
       const rect = parentTarget.getBoundingClientRect();
       pointer.clientX = clientX;
       pointer.clientY = clientY;
@@ -462,29 +466,22 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       pointer.x = clientX - rect.left;
       pointer.y = clientY - rect.top;
       pointer.active = true;
-      if (lockLead && pointer.locked) {
-        blobs[0].x = pointer.x;
-        blobs[0].y = pointer.y;
-        applyBlobTransform(blobs[0], posRefs.current[0] ?? null, rotRefs.current[0] ?? null);
-      }
     };
 
     const handleMouseMove = (e: MouseEvent) => {
       if (performance.now() - lastTouchAt < 500) return;
-      updatePointerFromClient(e.clientX, e.clientY, true);
+      updatePointerFromClient(e.clientX, e.clientY);
     };
 
-    const handleMouseLeave = () => {
+    const handlePointerClear = () => {
       pointer.active = false;
-      pointer.locked = false;
     };
 
     const handleTouchStart = (e: TouchEvent) => {
       const touch = e.touches[0];
       if (!touch) return;
       lastTouchAt = performance.now();
-      pointer.locked = false;
-      updatePointerFromClient(touch.clientX, touch.clientY, false);
+      updatePointerFromClient(touch.clientX, touch.clientY);
     };
 
     const handleTouchMove = (e: TouchEvent) => {
@@ -496,10 +493,9 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       const x = touch.clientX - rect.left;
       const y = touch.clientY - rect.top;
       if (!hasBox || (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height)) {
-        updatePointerFromClient(touch.clientX, touch.clientY, true);
+        updatePointerFromClient(touch.clientX, touch.clientY);
       } else {
         pointer.active = false;
-        pointer.locked = false;
       }
     };
 
@@ -507,7 +503,6 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       lastTouchAt = performance.now();
       if (e.touches.length === 0) {
         pointer.active = false;
-        pointer.locked = false;
       }
     };
 
@@ -519,19 +514,13 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
         pointer.x = x;
         pointer.y = y;
-        if (pointer.locked) {
-          blobs[0].x = x;
-          blobs[0].y = y;
-          applyBlobTransform(blobs[0], posRefs.current[0] ?? null, rotRefs.current[0] ?? null);
-        }
       } else {
         pointer.active = false;
-        pointer.locked = false;
       }
     };
 
     parentTarget.addEventListener('mousemove', handleMouseMove, { passive: true });
-    parentTarget.addEventListener('mouseleave', handleMouseLeave);
+    parentTarget.addEventListener('mouseleave', handlePointerClear);
     parentTarget.addEventListener('touchstart', handleTouchStart, { passive: true });
     parentTarget.addEventListener('touchmove', handleTouchMove, { passive: true });
     parentTarget.addEventListener('touchend', handleTouchEnd, { passive: true });
@@ -545,7 +534,7 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       }
 
       const rawDtMs = now - lastTime;
-      // Throttle passive mobile ambient motion to ~24fps to protect GPU/battery while keeping touch tracking crisp
+      // Throttle passive mobile aurora motion to ~24fps to protect GPU/battery while keeping touch tracking responsive.
       if (isCoarsePointer && !pointer.active && rawDtMs < 40) {
         rafId = window.requestAnimationFrame(step);
         return;
@@ -555,18 +544,11 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       lastTime = now;
       elapsed += dt;
 
-      const activeCount = isCoarsePointer ? 3 : blobs.length;
       for (let i = 0; i < activeCount; i++) {
-        const blob = blobs[i];
-        if (pointer.active) {
-          applyPointerInfluence(blob, i, pointer, width, height, dt, elapsed);
-        } else {
-          updateThermalConvection(blob, width, height, dt, elapsed);
-        }
-        updateBlobDeformation(blob, dt, elapsed);
+        updateAuroraCurtain(curtains[i], width, height, dt, elapsed, pointer);
       }
 
-      syncDom();
+      renderFrame(elapsed);
       rafId = window.requestAnimationFrame(step);
     };
 
@@ -605,7 +587,7 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       intersectionObserver?.disconnect();
       document.removeEventListener('visibilitychange', syncLoopState);
       parentTarget.removeEventListener('mousemove', handleMouseMove);
-      parentTarget.removeEventListener('mouseleave', handleMouseLeave);
+      parentTarget.removeEventListener('mouseleave', handlePointerClear);
       parentTarget.removeEventListener('touchstart', handleTouchStart);
       parentTarget.removeEventListener('touchmove', handleTouchMove);
       parentTarget.removeEventListener('touchend', handleTouchEnd);
@@ -620,32 +602,24 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 z-0 overflow-hidden ${className}`}
     >
-      {LAVA_BLOB_SPECS.map((spec, idx) => (
+      {AURORA_CURTAINS.map((spec, idx) => (
         <div
           key={spec.id}
           ref={(el) => {
-            posRefs.current[idx] = el;
+            curtainRefs.current[idx] = el;
           }}
-          className={`absolute top-0 left-0${idx >= 3 ? ' hidden sm:block' : ''}`}
-          style={{ willChange: 'transform' }}
-        >
-          <div
-            ref={(el) => {
-              rotRefs.current[idx] = el;
-            }}
-            style={{ transformOrigin: 'center' }}
-            className={spec.sizeClass}
-          >
-            <span
-              style={{
-                animationDuration: spec.morphDuration,
-                animationDelay: spec.morphDelay,
-              }}
-              className={`block w-full h-full ${spec.blurClass} animate-vice-blob ${spec.colorClass}`}
-            />
-          </div>
-        </div>
+          className={`absolute top-0 left-0 blur-[12px] sm:blur-[26px] ${spec.sizeClass} ${spec.colorClass}${idx >= 3 ? ' hidden sm:block' : ''}`}
+          style={{ transformOrigin: 'center', willChange: 'transform, opacity' }}
+        />
       ))}
+
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full"
+      />
+
+      <div className="vice-aurora-vignette pointer-events-none absolute inset-0" />
     </div>
   );
 };

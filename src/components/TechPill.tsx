@@ -11,24 +11,24 @@ export const TechPill: React.FC<TechPillProps> = ({ name, size = 'base', classNa
 
   const getBadgeClass = (tech: string) => {
     if (tech === 'next.js' || tech.includes('typescript') || tech.includes('fastapi') || tech.includes('express')) {
-      return 'bg-white dark:bg-[#1e1333] text-[#1a1026] dark:text-[#fdf7ff] border-[#dfc4d8] dark:border-[#3e2963]';
+      return 'bg-white dark:bg-[#0d1930] text-[#0c192c] dark:text-[#f0f7ff] border-[#cfe2f5] dark:border-[#1e355c]';
     }
     if (tech === 'react.js' || tech.includes('react') || tech.includes('golang') || tech.includes('frontend')) {
-      return 'bg-[#8be9fd] text-[#0b0614] border-[#22d3ee]';
+      return 'bg-[#bae6fd] text-[#082f49] border-[#38bdf8]';
     }
     if (tech === 'supabase' || tech.includes('sql') || tech.includes('mongo') || tech.includes('node')) {
-      return 'bg-[#3ecf8e] text-[#0b0614] border-[#1f9d68]';
+      return 'bg-[#99f6e4] text-[#042f2e] border-[#2dd4bf]';
     }
     if (tech === 'python' || tech.includes('javascript')) {
-      return 'bg-[#ffb84d] text-[#0b0614] border-[#e08b1b]';
+      return 'bg-[#bfdbfe] text-[#172554] border-[#60a5fa]';
     }
     if (tech === 'xgboost' || tech.includes('numba') || tech.includes('crypto')) {
-      return 'bg-[#f472ff] text-[#0b0614] border-[#c026d3]';
+      return 'bg-[#c7d2fe] text-[#1e1b4b] border-[#818cf8]';
     }
     if (tech === 'nest.js' || tech.includes('tensorflow') || tech.includes('huggingface') || tech.includes('opencv') || tech.includes('nist')) {
-      return 'bg-[#ff5f8f] text-[#0b0614] border-[#e11d74]';
+      return 'bg-[#a5f3fc] text-[#083344] border-[#22d3ee]';
     }
-    return 'bg-white dark:bg-[#1e1333] text-[#1a1026] dark:text-[#fdf7ff] border-[#dfc4d8] dark:border-[#3e2963]';
+    return 'bg-white dark:bg-[#0d1930] text-[#0c192c] dark:text-[#f0f7ff] border-[#cfe2f5] dark:border-[#1e355c]';
   };
 
   const sizeClasses = size === 'sm' ? 'text-xs sm:text-sm px-2.5 py-1' : 'text-base px-3 py-1.5';

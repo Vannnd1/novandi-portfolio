@@ -178,19 +178,19 @@ export const GithubHeatmap: React.FC = () => {
     return map;
   }, [weeks, monthFormatter]);
 
-  // Unified Vice City sunset color palette for dots & legend
+  // Unified Aurora Borealis color palette for dots & legend
   const getColor = (level: number) => {
     switch (level) {
       case 4:
-        return 'bg-gradient-to-br from-[#ff3b9a] to-[#ff8a4c] shadow-[0_0_8px_rgba(255,107,107,0.5)]'; // Vice sunset coral-pink peak
+        return 'bg-gradient-to-br from-[#0284c7] to-[#2dd4bf] dark:from-[#00d9ff] dark:to-[#2dd4bf] shadow-[0_0_8px_rgba(0,217,255,0.48)]'; // Aurora teal-cyan peak
       case 3:
-        return 'bg-[#ff3b9a] shadow-[0_0_6px_rgba(255,59,154,0.45)]'; // Vice electric magenta
+        return 'bg-[#0ea5e9] dark:bg-[#06b6d4] shadow-[0_0_6px_rgba(14,165,233,0.42)]'; // Aurora electric cyan
       case 2:
-        return 'bg-[#f472b6] dark:bg-[#b83280]'; // vibrant dusk rose
+        return 'bg-[#38bdf8] dark:bg-[#0e7490]'; // deep ocean cyan
       case 1:
-        return 'bg-[#fbcfe8] dark:bg-[#5e1f4e]'; // soft Miami blush
+        return 'bg-[#bae6fd] dark:bg-[#133b56]'; // soft arctic ice blue
       default:
-        return 'bg-[#f7eaf2] dark:bg-[#23173a] hover:bg-[#efd8e6] hover:dark:bg-[#312050] border border-[#ff3b9a]/[0.06] dark:border-white/[0.05]';
+        return 'bg-[#eaf4ff] dark:bg-[#111e35] hover:bg-[#d8ecff] hover:dark:bg-[#192b4a] border border-[#0ea5e9]/[0.08] dark:border-white/[0.05]';
     }
   };
 
@@ -202,26 +202,26 @@ export const GithubHeatmap: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-white/95 dark:bg-[#140d22] border border-[#f0d8e6] dark:border-[#2f1f4d] rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xs hover:shadow-sm transition-all duration-300">
+    <div className="w-full bg-white/95 dark:bg-[#0a1222] border border-[#cfe2f5] dark:border-[#182b4a] rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xs hover:shadow-sm transition-all duration-300">
       {/* ── CARD HEADER: Live Status, Identity & Tooltip Bar ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-2 border-b border-[#f5e3ee] dark:border-[#2b1d45]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-2 border-b border-[#e3eef9] dark:border-[#152540]">
         {/* User Identity */}
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#fff1f8] dark:bg-[#1f1436] flex items-center justify-center text-[#ff3b9a] dark:text-[#ff78bc] shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#eaf4ff] dark:bg-[#11203a] flex items-center justify-center text-[#0284c7] dark:text-[#38bdf8] shrink-0">
             <GitHubIcon className="w-4 h-4" />
           </div>
           <div className="flex flex-col">
-            <span className="font-sans font-semibold text-xs sm:text-sm text-[#1a1026] dark:text-[#fdf7ff] tracking-tight">
+            <span className="font-sans font-semibold text-xs sm:text-sm text-[#0c192c] dark:text-[#f0f7ff] tracking-tight">
               Vannnd1
             </span>
-            <span className="text-[10px] text-[#8d74a3] dark:text-[#9c89b8] font-sans">
+            <span className="text-[10px] text-[#577399] dark:text-[#7e9bc2] font-sans">
               GitHub Contribution Graph
             </span>
           </div>
         </div>
 
         {/* Dynamic Tooltip / Active Day Indicator */}
-        <div className="h-6 text-[11px] font-sans text-center sm:text-right text-[#7b648f] dark:text-[#b4a0ce] flex items-center sm:justify-end overflow-hidden">
+        <div className="h-6 text-[11px] font-sans text-center sm:text-right text-[#577399] dark:text-[#8fb0d8] flex items-center sm:justify-end overflow-hidden">
           <AnimatePresence mode="wait">
             {hoveredDay ? (
               <motion.div
@@ -230,9 +230,9 @@ export const GithubHeatmap: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -3 }}
                 transition={{ duration: 0.15 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#fff4fa] dark:bg-[#1f1436] border border-[#f0d8e6] dark:border-[#372459] text-[#1a1026] dark:text-[#fdf7ff] font-medium text-xs"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#eaf4ff] dark:bg-[#11203a] border border-[#cfe2f5] dark:border-[#1e355c] text-[#0c192c] dark:text-[#f0f7ff] font-medium text-xs"
               >
-                <strong className="text-[#ff3b9a] font-semibold">{hoveredDay.count}</strong>{' '}
+                <strong className="text-[#0284c7] dark:text-[#38bdf8] font-semibold">{hoveredDay.count}</strong>{' '}
                 <span>
                   {hoveredDay.count === 1 ? t.heatmap.contribution : t.heatmap.contributions}{' '}
                   {t.heatmap.on}{' '}
@@ -365,7 +365,7 @@ export const GithubHeatmap: React.FC = () => {
                             onMouseLeave={() => setHoveredDay(null)}
                             onFocus={() => setHoveredDay(day)}
                             onBlur={() => setHoveredDay(null)}
-                            className={`w-2.5 h-2.5 sm:w-[11px] sm:h-[11px] rounded-full transition-all duration-150 hover:scale-130 focus:scale-130 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#fd4aa6] focus-visible:ring-offset-1 ${revealClass} ${getColor(
+                            className={`w-2.5 h-2.5 sm:w-[11px] sm:h-[11px] rounded-full transition-all duration-150 hover:scale-130 focus:scale-130 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#00d9ff] focus-visible:ring-offset-1 ${revealClass} ${getColor(
                               day.level
                             )}`}
                           />
@@ -381,12 +381,12 @@ export const GithubHeatmap: React.FC = () => {
       </div>
 
       {/* ── FOOTER: Summary Link & Consistent Legend ── */}
-      <div className="pt-3 mt-2 border-t border-[#f5e3ee] dark:border-[#2b1d45] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#8d74a3] dark:text-[#9c89b8] font-sans select-none">
+      <div className="pt-3 mt-2 border-t border-[#e3eef9] dark:border-[#152540] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#577399] dark:text-[#7e9bc2] font-sans select-none">
         <a
           href="https://github.com/Vannnd1"
           target="_blank"
           rel="noreferrer"
-          className="font-medium text-[#523e63] dark:text-[#d6c7e8] hover:text-[#ff3b9a] dark:hover:text-[#ff78bc] transition-colors inline-flex items-center gap-1.5 group"
+          className="font-medium text-[#243b59] dark:text-[#c7dbf0] hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors inline-flex items-center gap-1.5 group"
         >
           <span>
             {isLoading
@@ -401,11 +401,11 @@ export const GithubHeatmap: React.FC = () => {
         {/* Synchronized Legend with Exact Same Color Tokens */}
         <div className="flex items-center gap-1.5 text-[10px] self-end sm:self-auto">
           <span>{t.heatmap.less}</span>
-          <span className="w-2.5 h-2.5 rounded-full bg-[#f7eaf2] dark:bg-[#23173a] border border-[#ff3b9a]/[0.06] dark:border-white/[0.05]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#fbcfe8] dark:bg-[#5e1f4e]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#f472b6] dark:bg-[#b83280]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ff3b9a]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#ff3b9a] to-[#ff8a4c]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#eaf4ff] dark:bg-[#111e35] border border-[#0ea5e9]/[0.08] dark:border-white/[0.05]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#bae6fd] dark:bg-[#133b56]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#38bdf8] dark:bg-[#0e7490]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] dark:bg-[#06b6d4]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#0284c7] to-[#2dd4bf] dark:from-[#00d9ff] dark:to-[#2dd4bf]" />
           <span>{t.heatmap.more}</span>
         </div>
       </div>

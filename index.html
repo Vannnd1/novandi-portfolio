@@ -8,7 +8,7 @@
     <meta name="description" content="Personal Informatics portfolio of Novandi Ahmad Ramdhan, specializing in Software Engineering, Applied Cryptography (NIST SP 800-22), and Enterprise Systems." />
     <meta name="author" content="Novandi Ahmad Ramdhan" />
     <meta name="keywords" content="Novandi Ahmad Ramdhan, Software Engineer, S1 Informatika, Universitas Gunadarma, React, TypeScript, Cryptography, NIST SP 800-22, Full-Stack Developer, Dicoding Accenture" />
-    <meta name="theme-color" content="#0b0614" />
+    <meta name="theme-color" content="#050914" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -34,7 +34,7 @@
       <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,700;1,9..40,700&family=Geist:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     </noscript>
 
-    <!-- Anti-FOUC Theme Initialization (Defaults to Vice Night Dark Mode) -->
+    <!-- Anti-FOUC Theme Initialization (Defaults to Aurora Night Dark Mode) -->
     <script>
       (function() {
         try {
@@ -42,11 +42,11 @@
           if (saved === 'light') {
             document.documentElement.classList.remove('dark');
             var metaLight = document.querySelector('meta[name="theme-color"]');
-            if (metaLight) metaLight.setAttribute('content', '#fff9f6');
+            if (metaLight) metaLight.setAttribute('content', '#f4f9ff');
           } else {
             document.documentElement.classList.add('dark');
             var metaDark = document.querySelector('meta[name="theme-color"]');
-            if (metaDark) metaDark.setAttribute('content', '#0b0614');
+            if (metaDark) metaDark.setAttribute('content', '#050914');
           }
         } catch (e) {
           document.documentElement.classList.add('dark');
@@ -54,7 +54,7 @@
       })();
     </script>
   </head>
-  <body class="bg-[#fff9f6] dark:bg-[#0b0614] text-[#1a1026] dark:text-[#fdf7ff] antialiased selection:bg-[#ffd1e8] selection:text-[#d61f7a] dark:selection:bg-[#ff3b9a]/35 dark:selection:text-[#ff85c2] min-h-screen transition-colors duration-200">
+  <body class="bg-[#f4f9ff] dark:bg-[#050914] text-[#0c192c] dark:text-[#f0f7ff] antialiased selection:bg-[#cceeff] selection:text-[#0369a1] dark:selection:bg-[#00d9ff]/30 dark:selection:text-[#67e8f9] min-h-screen transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

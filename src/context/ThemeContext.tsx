@@ -34,7 +34,7 @@ function applyThemeToDOM(theme: Theme, isViewTransition = false) {
   // Update mobile browser chrome status bar color
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', theme === 'dark' ? '#0b0614' : '#fff9f6');
+    metaTheme.setAttribute('content', theme === 'dark' ? '#050914' : '#f4f9ff');
   }
 
   if (!isViewTransition) {

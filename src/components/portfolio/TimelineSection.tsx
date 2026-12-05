@@ -54,39 +54,39 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ type }) => {
       className="space-y-10"
     >
       <div className="relative pl-7 sm:pl-9 ml-2 sm:ml-4 space-y-12 transition-colors">
-        {/* Clean vertical Vice Sunset gradient rail */}
+        {/* Clean vertical Aurora Borealis gradient rail */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-gradient-to-b from-[#ff3b9a]/55 via-[#ff8a4c]/45 to-[#00d9ff]/25"
+          className="pointer-events-none absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-gradient-to-b from-[#2563eb]/55 via-[#00d9ff]/45 to-[#2dd4bf]/25"
         />
 
         {entries.map((entry, idx) => (
           <RevealOnScroll key={entry.key} delay={idx * 60} distance={18}>
-            <div className="relative group p-6 sm:p-8 rounded-2xl bg-white/85 dark:bg-[#140d22]/90 hover:bg-white hover:dark:bg-[#1a112d] border border-[#f0d8e6] dark:border-[#2f1f4d] hover:border-[#ff3b9a]/40 hover:dark:border-[#ff3b9a]/45 transition-all duration-300 hover:shadow-md">
+            <div className="relative group p-6 sm:p-8 rounded-2xl bg-white/85 dark:bg-[#0a1222]/90 hover:bg-white hover:dark:bg-[#0f1a30] border border-[#cfe2f5] dark:border-[#182b4a] hover:border-[#0ea5e9]/45 hover:dark:border-[#38bdf8]/45 transition-all duration-300 hover:shadow-md">
               {/* Animated Timeline Node centered directly on the vertical rail */}
-              <span className="absolute -left-[34px] sm:-left-[42px] top-7 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#ff3b9a] to-[#ff8a4c] ring-4 ring-[#fff9f6] dark:ring-[#0b0614] shadow-xs" />
+              <span className="absolute -left-[34px] sm:-left-[42px] top-7 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#0ea5e9] to-[#2dd4bf] ring-4 ring-[#f4f9ff] dark:ring-[#050914] shadow-xs" />
 
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-2">
-                <h3 className="font-hegarty text-2xl sm:text-3xl md:text-4xl text-[#1a1026] dark:text-[#fdf7ff] m-0 leading-tight transition-colors">
+                <h3 className="font-hegarty text-2xl sm:text-3xl md:text-4xl text-[#0c192c] dark:text-[#f0f7ff] m-0 leading-tight transition-colors">
                   {entry.institution}
                 </h3>
-                <time className="font-dm-sans italic font-bold text-xl sm:text-2xl text-[#ff3b9a] shrink-0">
+                <time className="font-dm-sans italic font-bold text-xl sm:text-2xl text-[#0284c7] dark:text-[#38bdf8] shrink-0">
                   {entry.period}
                 </time>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="inline-block px-3 py-1 rounded-full bg-[#fff1f8] dark:bg-[#23153b] text-[#523e63] dark:text-[#e2d4f0] border border-[#f0d8e6] dark:border-[#372459] font-geist font-semibold text-sm transition-colors">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#eaf4ff] dark:bg-[#11203a] text-[#243b59] dark:text-[#d2e4f8] border border-[#cfe2f5] dark:border-[#1e355c] font-geist font-semibold text-sm transition-colors">
                   {entry.badgeText}
                 </span>
                 {entry.score && (
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#ff3b9a]/12 text-[#ff3b9a] border border-[#ff3b9a]/30 font-geist font-bold text-sm">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#0ea5e9]/12 text-[#0284c7] dark:text-[#38bdf8] border border-[#0ea5e9]/30 font-geist font-bold text-sm">
                     {entry.score}
                   </span>
                 )}
               </div>
 
-              <p className="font-space font-medium text-base text-[#523e63] dark:text-[#b4a0ce] leading-[1.65] m-0 transition-colors">
+              <p className="font-space font-medium text-base text-[#2c4466] dark:text-[#8fb0d8] leading-[1.65] m-0 transition-colors">
                 <ScrambleText
                   key={entry.description}
                   text={entry.description}
@@ -96,10 +96,10 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ type }) => {
               </p>
 
               {entry.highlights && entry.highlights.length > 0 && (
-                <ul className="font-space text-sm text-[#523e63] dark:text-[#d6c7e8] space-y-2.5 mt-4 pt-3 border-t border-[#f0d8e6]/80 dark:border-[#2f1f4d] transition-colors">
+                <ul className="font-space text-sm text-[#2c4466] dark:text-[#c7dbf0] space-y-2.5 mt-4 pt-3 border-t border-[#cfe2f5]/80 dark:border-[#182b4a] transition-colors">
                   {entry.highlights.map((h, hIdx) => (
                     <li key={hIdx} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#ff3b9a] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#0284c7] dark:text-[#2dd4bf] shrink-0 mt-0.5" />
                       <span className="leading-relaxed">
                         <ScrambleText
                           key={h}
@@ -119,7 +119,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ type }) => {
                   className={`flex flex-wrap gap-2.5 ${
                     entry.highlights && entry.highlights.length > 0
                       ? 'mt-4'
-                      : 'mt-4 pt-3 border-t border-[#f0d8e6]/80 dark:border-[#2f1f4d]'
+                      : 'mt-4 pt-3 border-t border-[#cfe2f5]/80 dark:border-[#182b4a]'
                   }`}
                 >
                   {entry.links.map((link) => (
@@ -128,7 +128,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ type }) => {
                       href={link.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#fff1f8] dark:bg-[#23153b] hover:bg-[#ff3b9a] hover:dark:bg-[#ff3b9a] text-[#3c1e52] dark:text-[#e9dbf7] hover:text-white border border-[#f0d8e6] dark:border-[#372459] hover:border-[#ff3b9a] font-geist font-semibold text-xs sm:text-sm transition-all duration-200 active:scale-95 shadow-2xs focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#ff3b9a]"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#eaf4ff] dark:bg-[#11203a] hover:bg-[#0284c7] hover:dark:bg-[#0ea5e9] text-[#0f2942] dark:text-[#d9ecff] hover:text-white border border-[#cfe2f5] dark:border-[#1e355c] hover:border-[#0284c7] dark:hover:border-[#0ea5e9] font-geist font-semibold text-xs sm:text-sm transition-all duration-200 active:scale-95 shadow-2xs focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#00d9ff]"
                     >
                       <BookOpen className="w-3.5 h-3.5 shrink-0" />
                       <span>{link.label}</span>

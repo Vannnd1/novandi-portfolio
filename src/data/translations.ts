@@ -152,7 +152,7 @@ export const translations: Record<Language, Translations> = {
     },
     techLoadout: {
       ariaLabel: "Loadout Wheel interaktif ala GTA untuk tech stack",
-      badge: "Vice Stack Loadout",
+      badge: "Aurora Stack Loadout",
       hint: "Pilih peran di Weapon Wheel atau klik ikon mengorbit untuk memasangnya",
       equippedLabel: "Terpasang",
       resetAll: "Reset Loadout",
@@ -251,7 +251,7 @@ export const translations: Record<Language, Translations> = {
     },
     techLoadout: {
       ariaLabel: "Interactive GTA-style tech stack Loadout Wheel",
-      badge: "Vice Stack Loadout",
+      badge: "Aurora Stack Loadout",
       hint: "Filter roles via the Weapon Wheel or click orbiting icons to equip",
       equippedLabel: "Equipped",
       resetAll: "Reset Loadout",

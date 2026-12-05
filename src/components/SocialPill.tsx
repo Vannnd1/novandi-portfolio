@@ -15,15 +15,15 @@ export const SocialPill: React.FC<SocialPillProps> = ({ href, icon, label, varia
   const getVariantStyles = () => {
     switch (variant) {
       case 'github':
-        return 'bg-[#9333ea] hover:bg-[#7e22ce] text-white shadow-[#a855f7]/25';
+        return 'bg-[#1d4ed8] hover:bg-[#1e40af] dark:bg-[#2563eb] dark:hover:bg-[#3b82f6] text-white shadow-[#2563eb]/25';
       case 'twitter':
       case 'linkedin':
-        return 'bg-[#06b6d4] hover:bg-[#0891b2] text-white shadow-[#06b6d4]/25';
+        return 'bg-[#0284c7] hover:bg-[#0369a1] dark:bg-[#0891b2] dark:hover:bg-[#06b6d4] text-white shadow-[#0ea5e9]/25';
       case 'instagram':
       case 'gmail':
-        return 'bg-[#ff3b9a] hover:bg-[#e11d74] text-white shadow-[#ff3b9a]/25';
+        return 'bg-[#0d9488] hover:bg-[#0f766e] dark:bg-[#14b8a6] dark:hover:bg-[#2dd4bf] dark:hover:text-[#042f2e] text-white shadow-[#14b8a6]/25';
       default:
-        return 'bg-[#1a1026] text-white shadow-[#1a1026]/20';
+        return 'bg-[#0c192c] text-white shadow-[#0c192c]/20';
     }
   };
 

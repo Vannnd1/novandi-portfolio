@@ -42,11 +42,11 @@ describe('ViceAmbientBackdrop', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders multiple lava lamp blobs that rise and sink with thermal convection', () => {
+  it('renders aurora curtains, dot-wave canvas, and vignette without lava blobs and drifts organically', () => {
     const { stepFrames } = installMockRaf();
 
     const { container } = render(
-      <div style={{ width: 640, height: 340, position: 'relative' }}>
+      <div style={{ width: 760, height: 400, position: 'relative' }}>
         <ViceAmbientBackdrop />
       </div>
     );
@@ -55,27 +55,66 @@ describe('ViceAmbientBackdrop', () => {
     const backdrop = parent.firstChild as HTMLElement;
 
     expect(backdrop).toHaveAttribute('aria-hidden', 'true');
-    expect(backdrop.children.length).toBe(6);
-    expect(backdrop.querySelector('.vice-tricolor-blob')).toBeInTheDocument();
-    expect(backdrop.querySelector('.vice-lava-pink')).toBeInTheDocument();
-    expect(backdrop.querySelector('.vice-lava-cyan')).toBeInTheDocument();
+    expect(backdrop.querySelector('.vice-aurora-cobalt')).toBeInTheDocument();
+    expect(backdrop.querySelector('.vice-aurora-teal')).toBeInTheDocument();
+    expect(backdrop.querySelector('.vice-aurora-aqua')).toBeInTheDocument();
+    expect(backdrop.querySelector('.vice-aurora-violet')).toBeInTheDocument();
+    expect(backdrop.querySelector('.vice-aurora-vignette')).toBeInTheDocument();
+    expect(backdrop.querySelector('canvas')).toBeInTheDocument();
+    expect(backdrop.querySelector('.vice-tricolor-blob')).not.toBeInTheDocument();
+    expect(backdrop.querySelector('.vice-lava-pink')).not.toBeInTheDocument();
 
-    const pinkNode = backdrop.children[1] as HTMLElement;
-    const cyanNode = backdrop.children[2] as HTMLElement;
-    const initialPink = parseTranslate3d(pinkNode.style.transform);
-    const initialCyan = parseTranslate3d(cyanNode.style.transform);
+    const cobaltNode = backdrop.children[0] as HTMLElement;
+    const tealNode = backdrop.children[1] as HTMLElement;
+    const initialCobalt = parseTranslate3d(cobaltNode.style.transform);
+    const initialTeal = parseTranslate3d(tealNode.style.transform);
 
-    stepFrames(30, 40);
+    stepFrames(40, 45);
 
-    const movedPink = parseTranslate3d(pinkNode.style.transform);
-    const movedCyan = parseTranslate3d(cyanNode.style.transform);
+    const movedCobalt = parseTranslate3d(cobaltNode.style.transform);
+    const movedTeal = parseTranslate3d(tealNode.style.transform);
 
-    // Pink starts warm near bottom -> rises (y decreases); Cyan starts cool near top -> sinks (y increases).
-    expect(movedPink.y).toBeLessThan(initialPink.y);
-    expect(movedCyan.y).toBeGreaterThan(initialCyan.y);
+    expect(movedCobalt.x !== initialCobalt.x || movedCobalt.y !== initialCobalt.y).toBe(true);
+    expect(movedTeal.x !== initialTeal.x || movedTeal.y !== initialTeal.y).toBe(true);
+    expect(tealNode.style.transform).toContain('skewX(');
   });
 
-  it('tracks mouse hover move/leave cleanly without losing multi-blob presence', () => {
+  it('draws undulating dot-matrix mesh onto the canvas when 2D context is available', () => {
+    const { stepFrames } = installMockRaf();
+    const rectSpy = vi.fn();
+    const fillSpy = vi.fn();
+    const clearRectSpy = vi.fn();
+    const setTransformSpy = vi.fn();
+
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
+      () =>
+        ({
+          clearRect: clearRectSpy,
+          beginPath: vi.fn(),
+          rect: rectSpy,
+          fill: fillSpy,
+          setTransform: setTransformSpy,
+          fillStyle: '',
+        }) as unknown as CanvasRenderingContext2D
+    );
+
+    render(
+      <div style={{ width: 760, height: 400, position: 'relative' }}>
+        <ViceAmbientBackdrop />
+      </div>
+    );
+
+    expect(setTransformSpy).toHaveBeenCalled();
+    expect(clearRectSpy).toHaveBeenCalled();
+    expect(rectSpy.mock.calls.length).toBeGreaterThan(20);
+    expect(fillSpy).toHaveBeenCalled();
+
+    const callsBefore = rectSpy.mock.calls.length;
+    stepFrames(5, 40);
+    expect(rectSpy.mock.calls.length).toBeGreaterThan(callsBefore);
+  });
+
+  it('handles mouse and touch pointer events gently without locking curtains to cursor', () => {
     const { stepFrames } = installMockRaf();
 
     const { container } = render(
@@ -86,51 +125,24 @@ describe('ViceAmbientBackdrop', () => {
 
     const parent = container.firstChild as HTMLElement;
     const backdrop = parent.firstChild as HTMLElement;
-    const leadNode = backdrop.children[0] as HTMLElement;
+    const tealNode = backdrop.children[1] as HTMLElement;
 
     fireEvent.mouseMove(parent, { clientX: 520, clientY: 90 });
-    stepFrames(25, 30);
-
-    // Lead blob center (x - hw=150, y - hh=160) should converge to (520 - 150, 90 - 160) = (370, -70)
-    const hoveredLead = parseTranslate3d(leadNode.style.transform);
-    expect(Math.abs(hoveredLead.x - 370)).toBeLessThan(5);
-    expect(Math.abs(hoveredLead.y - -70)).toBeLessThan(5);
+    stepFrames(20, 35);
+    const afterMouseMove = parseTranslate3d(tealNode.style.transform);
 
     fireEvent.mouseLeave(parent);
-    stepFrames(20, 40);
-
-    // After mouse leaves, lead blob drifts back toward natural thermal motion
-    const releasedLead = parseTranslate3d(leadNode.style.transform);
-    expect(releasedLead.y).not.toBe(hoveredLead.y);
-  });
-
-  it('preserves touch start/move/end gestures cleanly', () => {
-    const { stepFrames } = installMockRaf();
-
-    const { container } = render(
-      <div style={{ width: 640, height: 340, position: 'relative' }}>
-        <ViceAmbientBackdrop />
-      </div>
-    );
-
-    const parent = container.firstChild as HTMLElement;
-    const backdrop = parent.firstChild as HTMLElement;
-    const leadNode = backdrop.children[0] as HTMLElement;
-
-    fireEvent.touchStart(parent, {
-      touches: [{ clientX: 180, clientY: 210 }],
-    });
-    fireEvent.touchMove(parent, {
-      touches: [{ clientX: 200, clientY: 220 }],
-    });
-    stepFrames(25, 30);
-
-    const touchedLead = parseTranslate3d(leadNode.style.transform);
-    expect(Math.abs(touchedLead.x - (200 - 150))).toBeLessThan(5);
-    expect(Math.abs(touchedLead.y - (220 - 160))).toBeLessThan(5);
+    fireEvent.touchStart(parent, { touches: [{ clientX: 180, clientY: 210 }] });
+    fireEvent.touchMove(parent, { touches: [{ clientX: 220, clientY: 180 }] });
+    stepFrames(20, 35);
+    const afterTouchMove = parseTranslate3d(tealNode.style.transform);
 
     fireEvent.touchEnd(parent, { touches: [] });
     stepFrames(15, 40);
+    const afterRelease = parseTranslate3d(tealNode.style.transform);
+
+    expect(afterMouseMove).not.toEqual(afterTouchMove);
+    expect(afterRelease).not.toEqual(afterTouchMove);
   });
 
   it('pauses animation frames when offscreen and resumes when back in view', () => {
@@ -160,15 +172,15 @@ describe('ViceAmbientBackdrop', () => {
         </div>
       );
 
-      const pinkNode = (container.firstChild as HTMLElement).firstChild!.children[1] as HTMLElement;
+      const tealNode = (container.firstChild as HTMLElement).firstChild!.children[1] as HTMLElement;
       triggerInView?.([{ isIntersecting: false } as IntersectionObserverEntry]);
-      const pausedBefore = pinkNode.style.transform;
+      const pausedBefore = tealNode.style.transform;
       stepFrames(10, 40);
-      expect(pinkNode.style.transform).toBe(pausedBefore);
+      expect(tealNode.style.transform).toBe(pausedBefore);
 
       triggerInView?.([{ isIntersecting: true } as IntersectionObserverEntry]);
       stepFrames(10, 40);
-      expect(pinkNode.style.transform).not.toBe(pausedBefore);
+      expect(tealNode.style.transform).not.toBe(pausedBefore);
     } finally {
       globalThis.IntersectionObserver = OriginalIO;
     }

@@ -58,11 +58,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="relative rounded-3xl border border-[#f0d8e6] dark:border-[#332152] bg-[#fff9fc] dark:bg-[#130b22] shadow-[0_6px_32px_rgba(168,85,247,0.06)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.5)] overflow-hidden transition-colors">
-      {/* Interactive Vice Ambient Glow inside Profile Card */}
+    <div className="relative rounded-3xl border border-[#cfe2f5] dark:border-[#1c3052] bg-[#f7fbff] dark:bg-[#081020] shadow-[0_6px_32px_rgba(14,165,233,0.06)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.55)] overflow-hidden transition-colors">
+      {/* Interactive Aurora Borealis Backdrop inside Profile Card */}
       <ViceAmbientBackdrop />
 
-      {/* Subtle Ocean Drive Skyline & Palm Horizon softly framing the dusk atmosphere */}
+      {/* Subtle Northern Horizon & Pine Ridge softly framing the aurora sky */}
       <ViceHorizonSilhouette className="absolute inset-x-0 bottom-0 h-44 sm:h-56 z-0 opacity-50 dark:opacity-80" />
 
       <div className="relative z-10 p-6 sm:p-10 lg:p-12 xl:p-14">
@@ -76,28 +76,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="flex-1 space-y-6 text-left w-full">
           {/* Technical Status & Availability Badges */}
           <motion.div variants={heroItemVariants} className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ff3b9a]/10 dark:bg-white/[0.06] border border-[#ff3b9a]/25 dark:border-[#a855f7]/35 font-space text-xs font-semibold text-[#3c1e52] dark:text-[#f5ecff] tracking-wide transition-colors">
-              <span className="w-2 h-2 rounded-full bg-[#ff3b9a]" />
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0ea5e9]/10 dark:bg-white/[0.06] border border-[#0ea5e9]/25 dark:border-[#38bdf8]/35 font-space text-xs font-semibold text-[#0f2942] dark:text-[#e6f3ff] tracking-wide transition-colors">
+              <span className="w-2 h-2 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]" />
               <span>{t.hero.discipline}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-950/45 text-cyan-800 dark:text-cyan-300 border border-cyan-300/70 dark:border-cyan-500/35 font-space text-xs font-semibold transition-colors">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00d9ff]" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/45 text-teal-800 dark:text-teal-300 border border-teal-300/70 dark:border-teal-500/35 font-space text-xs font-semibold transition-colors">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#14b8a6] dark:bg-[#2dd4bf]" />
               <span>{t.hero.statusAvailable}</span>
             </span>
           </motion.div>
 
-          {/* Main Headline with Oversized Editorial Typography + Subtle Sunset Kicker */}
+          {/* Main Headline with Oversized Editorial Typography + Subtle Aurora Kicker */}
           <motion.div variants={heroItemVariants} className="space-y-1.5">
             <p className="font-hegarty text-2xl sm:text-3xl m-0 inline-block">
               <ScrambleText
                 key={t.hero.helloIm}
                 text={t.hero.helloIm}
-                className="vice-sunset-text"
+                className="aurora-gradient-text"
                 duration={600}
               />
             </p>
-            <h1 className="font-hegarty text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] text-[#1a1026] dark:text-[#fdf7ff] stroke-title m-0 tracking-tight leading-[1.04] transition-colors">
+            <h1 className="font-hegarty text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] text-[#0c192c] dark:text-[#f0f7ff] stroke-title m-0 tracking-tight leading-[1.04] transition-colors">
               {t.hero.name.split(' ').map((word, wIdx) => (
                 <motion.span
                   key={wIdx}
@@ -108,7 +108,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     delay: 0.12 + wIdx * 0.08,
                     ease: [0.16, 1, 0.3, 1] as const,
                   }}
-                  className="inline-block mr-3 hover:text-[#ff3b9a] transition-colors cursor-default"
+                  className="inline-block mr-3 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors cursor-default"
                 >
                   {word}
                 </motion.span>
@@ -117,14 +117,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </motion.div>
 
           {/* Narrative Bio Paragraph with Integrated Verified Social Channels */}
-          <motion.p variants={heroItemVariants} className="font-space text-base sm:text-lg text-[#2c1e3d] dark:text-[#e2d4f0] font-normal leading-[1.8] max-w-[720px] m-0 transition-colors">
+          <motion.p variants={heroItemVariants} className="font-space text-base sm:text-lg text-[#1e3554] dark:text-[#d2e4f8] font-normal leading-[1.8] max-w-[720px] m-0 transition-colors">
             <ScrambleText
               key={`before-${t.hero.leadBefore}`}
               text={t.hero.leadBefore}
               delay={120}
               duration={750}
             />{' '}
-            <span className="text-[#7b648f] dark:text-[#a894c4]">
+            <span className="text-[#577399] dark:text-[#86a7cf]">
               <ScrambleText
                 key={`muted-${t.hero.leadMuted}`}
                 text={t.hero.leadMuted}
@@ -180,7 +180,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={onExploreWorks}
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#ff3b9a] to-[#ff8a4c] hover:brightness-110 text-white font-hegarty text-sm sm:text-base transition-all duration-200 cursor-pointer shadow-lg shadow-[#ff3b9a]/25 hover:shadow-[#ff3b9a]/40 hover:shadow-xl active:scale-95 group"
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#2563eb] to-[#0891b2] dark:from-[#0284c7] dark:to-[#14b8a6] hover:brightness-110 text-white font-hegarty text-sm sm:text-base transition-all duration-200 cursor-pointer shadow-lg shadow-[#0ea5e9]/25 hover:shadow-[#00d9ff]/35 hover:shadow-xl active:scale-95 group"
               >
                 <span>{t.hero.exploreWorks}</span>
                 <ArrowDown className="w-4 h-4 text-white transition-transform duration-200 group-hover:translate-y-0.5" />
@@ -191,10 +191,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <a
                 href={getMailtoUrl(profile.email)}
                 onClick={(e) => handleSmartEmailClick(e, profile.email)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white dark:bg-[#1b122e] hover:bg-[#fff4fa] hover:dark:bg-[#261940] border border-[#e7cbe0] dark:border-[#3a265c] hover:border-[#ff3b9a]/50 dark:hover:border-[#ff3b9a]/50 text-[#1a1026] dark:text-[#fdf7ff] font-hegarty text-sm sm:text-base transition-all duration-200 cursor-pointer shadow-xs active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white dark:bg-[#0d1930] hover:bg-[#eaf4ff] hover:dark:bg-[#142544] border border-[#cfe2f5] dark:border-[#243d66] hover:border-[#0ea5e9]/50 dark:hover:border-[#38bdf8]/50 text-[#0c192c] dark:text-[#f0f7ff] font-hegarty text-sm sm:text-base transition-all duration-200 cursor-pointer shadow-xs active:scale-95"
               >
                 <span>{t.hero.contactMe}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#7b648f] dark:text-[#b4a0ce]" />
+                <ArrowUpRight className="w-4 h-4 text-[#577399] dark:text-[#8fb0d8]" />
               </a>
             </Magnetic>
           </motion.div>
@@ -204,11 +204,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <motion.div variants={heroPhotoVariants} className="shrink-0 relative group">
           <TiltCard maxTilt={8} scale={1.03}>
             <div className="relative">
-              {/* Subtle Vice Sunset Glow Ring behind portrait */}
-              <div className="absolute -inset-1.5 bg-gradient-to-tr from-[#ff3b9a]/45 via-[#ff8a4c]/30 to-[#00d9ff]/45 rounded-[28px] sm:rounded-[36px] blur-sm opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
+              {/* Subtle Aurora Glow Ring behind portrait */}
+              <div className="absolute -inset-1.5 bg-gradient-to-tr from-[#2563eb]/45 via-[#00d9ff]/35 to-[#2dd4bf]/45 rounded-[28px] sm:rounded-[36px] blur-sm opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
 
               {/* Main Portrait Frame */}
-              <div className="relative w-52 h-68 sm:w-64 sm:h-80 lg:w-72 lg:h-92 xl:w-80 xl:h-100 rounded-2xl sm:rounded-3xl overflow-hidden border-[3px] border-white dark:border-[#322152] shadow-[0_20px_45px_rgba(139,61,255,0.18)] ring-1 ring-[#ff3b9a]/15 dark:ring-white/10 bg-[#fff4fa] dark:bg-[#160d26] transition-colors">
+              <div className="relative w-52 h-68 sm:w-64 sm:h-80 lg:w-72 lg:h-92 xl:w-80 xl:h-100 rounded-2xl sm:rounded-3xl overflow-hidden border-[3px] border-white dark:border-[#1e355c] shadow-[0_20px_45px_rgba(14,165,233,0.18)] ring-1 ring-[#0ea5e9]/15 dark:ring-white/10 bg-[#eaf4ff] dark:bg-[#091224] transition-colors">
                 <picture className="block w-full h-full">
                   <source srcSet="/profile.webp" type="image/webp" />
                   <img
@@ -221,17 +221,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   />
                 </picture>
 
-                {/* Soft edge-only radial dusk vignette so portrait edges blend cleanly into dark Vice cards */}
+                {/* Soft edge-only radial dusk vignette so portrait edges blend cleanly into dark Aurora cards */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_52%,rgba(26,16,38,0.22)_85%,rgba(19,11,34,0.48)_100%)] dark:bg-[radial-gradient(ellipse_at_50%_40%,transparent_50%,rgba(19,11,34,0.42)_84%,rgba(11,6,20,0.78)_100%)]"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_52%,rgba(12,25,44,0.2)_85%,rgba(8,16,32,0.44)_100%)] dark:bg-[radial-gradient(ellipse_at_50%_40%,transparent_50%,rgba(8,16,32,0.42)_84%,rgba(5,9,20,0.78)_100%)]"
                 />
 
                 {/* Bottom Floating Identity Chip */}
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 p-3 rounded-xl bg-white/95 dark:bg-[#140d22]/95 sm:backdrop-blur-md border border-[#f0d8e6] dark:border-[#382659] shadow-sm flex items-center justify-between transition-colors">
-                  <div className="font-space text-xs font-bold text-[#1a1026] dark:text-[#fdf7ff] leading-tight">
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 p-3 rounded-xl bg-white/95 dark:bg-[#0a1324]/95 sm:backdrop-blur-md border border-[#cfe2f5] dark:border-[#1e355c] shadow-sm flex items-center justify-between transition-colors">
+                  <div className="font-space text-xs font-bold text-[#0c192c] dark:text-[#f0f7ff] leading-tight">
                     <div>{profile.location}</div>
-                    <div className="text-[10px] font-normal text-[#7b648f] dark:text-[#b4a0ce]">
+                    <div className="text-[10px] font-normal text-[#577399] dark:text-[#8fb0d8]">
                       Universitas Gunadarma
                     </div>
                   </div>

@@ -136,7 +136,7 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
       ? display
       : scrambleString(text, 0);
   const isSettled = skipScramble || visibleText === text;
-  const hasTextClip = /\b(vice-sunset-text|bg-clip-text)\b/.test(className);
+  const hasTextClip = /\b(aurora-gradient-text|vice-sunset-text|bg-clip-text)\b/.test(className);
 
   const tokens = useMemo(() => (isSettled ? [] : tokenizeText(text)), [isSettled, text]);
 

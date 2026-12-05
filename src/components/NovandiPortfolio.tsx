@@ -37,22 +37,22 @@ export const NovandiPortfolio: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#fff9f6] dark:bg-[#0b0614] text-[#1a1026] dark:text-[#fdf7ff] selection:bg-[#ffd1e8] selection:text-[#d61f7a] dark:selection:bg-[#ff3b9a]/35 dark:selection:text-[#ff85c2] relative transition-colors duration-200">
-      {/* Subtle Static Vice City Sunset Horizon Aura */}
+    <div className="min-h-screen bg-[#f4f9ff] dark:bg-[#050914] text-[#0c192c] dark:text-[#f0f7ff] selection:bg-[#cceeff] selection:text-[#0369a1] dark:selection:bg-[#00d9ff]/30 dark:selection:text-[#67e8f9] relative transition-colors duration-200">
+      {/* Subtle Static Aurora Borealis Horizon Aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 h-[460px] z-0 bg-[radial-gradient(ellipse_85%_55%_at_50%_-10%,rgba(255,59,154,0.12),rgba(255,138,76,0.06),transparent)] dark:bg-[radial-gradient(ellipse_85%_60%_at_50%_-10%,rgba(255,59,154,0.22),rgba(139,61,255,0.14),transparent)]"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[460px] z-0 bg-[radial-gradient(ellipse_85%_55%_at_50%_-10%,rgba(14,165,233,0.12),rgba(20,184,166,0.06),transparent)] dark:bg-[radial-gradient(ellipse_85%_60%_at_50%_-10%,rgba(0,217,255,0.16),rgba(37,99,235,0.14),transparent)]"
       />
 
       {/* 0. Top Thin Scroll Progress Bar */}
       <ScrollProgress />
 
       {/* 1. Sticky Header with Novandi's brand logo, Theme Toggle & Language Switcher */}
-      <header className="sticky top-0 z-50 bg-[#fff9f6]/95 dark:bg-[#0b0614]/95 sm:bg-[#fff9f6]/80 sm:dark:bg-[#0b0614]/80 sm:backdrop-blur-[18px] border-b border-[#f0d8e6] dark:border-[#2d1d47] transition-colors duration-200">
+      <header className="sticky top-0 z-50 bg-[#f4f9ff]/95 dark:bg-[#050914]/95 sm:bg-[#f4f9ff]/80 sm:dark:bg-[#050914]/80 sm:backdrop-blur-[18px] border-b border-[#cfe2f5] dark:border-[#182b4a] transition-colors duration-200">
         <nav className="max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10 h-[72px] flex items-center justify-between select-none">
           <a
             href="/"
-            className="font-hegarty text-[30px] sm:text-[32px] text-[#1a1026] dark:text-[#fdf7ff] stroke-title no-underline hover:opacity-85 transition-opacity flex items-center gap-2"
+            className="font-hegarty text-[30px] sm:text-[32px] text-[#0c192c] dark:text-[#f0f7ff] stroke-title no-underline hover:opacity-85 transition-opacity flex items-center gap-2"
             aria-label={t.nav.homeAria}
           >
             <motion.span
@@ -70,13 +70,13 @@ export const NovandiPortfolio: React.FC = () => {
 
             {/* Interactive Language Switcher Toggle */}
             <div
-              className="relative grid grid-cols-2 p-1 bg-[#fff1f8] dark:bg-[#160f26] rounded-full border border-[#f0d8e6] dark:border-[#2f1f4d] text-xs font-space transition-colors select-none"
+              className="relative grid grid-cols-2 p-1 bg-[#eaf4ff] dark:bg-[#0c1528] rounded-full border border-[#cfe2f5] dark:border-[#1b3154] text-xs font-space transition-colors select-none"
               role="group"
               aria-label={t.nav.langSwitchAria}
             >
               {/* Sliding indicator pill: uses pure relative X transform, completely immune to sticky header scroll offset */}
               <motion.span
-                className="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-gradient-to-r from-[#ff3b9a] to-[#ff8a4c] rounded-full shadow-xs pointer-events-none"
+                className="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-gradient-to-r from-[#2563eb] to-[#0891b2] rounded-full shadow-xs pointer-events-none"
                 initial={false}
                 animate={{
                   x: language === 'id' ? 0 : '100%',
@@ -92,7 +92,7 @@ export const NovandiPortfolio: React.FC = () => {
                   className={`relative z-10 px-3 py-1 min-w-[38px] text-center rounded-full font-bold transition-colors duration-200 cursor-pointer uppercase select-none ${
                     language === langKey
                       ? 'text-white'
-                      : 'text-[#7b648f] dark:text-[#b4a0ce] hover:text-[#1a1026] dark:hover:text-white'
+                      : 'text-[#577399] dark:text-[#8fb0d8] hover:text-[#0c192c] dark:hover:text-white'
                   }`}
                   title={langKey === 'id' ? 'Bahasa Indonesia' : 'English'}
                 >
@@ -122,7 +122,7 @@ export const NovandiPortfolio: React.FC = () => {
 
         {/* ── PORTFOLIO TABS NAVIGATION ── */}
         <section id="portfolio-tabs" className="space-y-8 scroll-mt-24">
-          <div className="flex items-end gap-9 border-b border-[#f0d8e6] dark:border-[#2f1f4d] overflow-x-auto select-none transition-colors">
+          <div className="flex items-end gap-9 border-b border-[#cfe2f5] dark:border-[#182b4a] overflow-x-auto select-none transition-colors">
             {(['works', 'experience', 'education'] as const).map((tab) => (
               <button
                 key={tab}
@@ -130,15 +130,15 @@ export const NovandiPortfolio: React.FC = () => {
                 onClick={() => setActiveTab(tab)}
                 className={`relative font-hegarty text-2xl pb-3.5 transition-colors cursor-pointer leading-none capitalize ${
                   activeTab === tab
-                    ? 'text-[#1a1026] dark:text-[#fdf7ff]'
-                    : 'text-[#7b648f] dark:text-[#9c89b8] hover:text-[#ff3b9a] dark:hover:text-[#ff78bc]'
+                    ? 'text-[#0c192c] dark:text-[#f0f7ff]'
+                    : 'text-[#577399] dark:text-[#7e9bc2] hover:text-[#0284c7] dark:hover:text-[#38bdf8]'
                 }`}
               >
                 {t.tabs[tab]}
                 {activeTab === tab && (
                   <motion.span
                     layoutId="activeTabUnderline"
-                    className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#ff3b9a] via-[#ff8a4c] to-[#00d9ff]"
+                    className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#2563eb] via-[#00d9ff] to-[#2dd4bf]"
                     transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                   />
                 )}
@@ -150,7 +150,7 @@ export const NovandiPortfolio: React.FC = () => {
           <div className="pt-2">
             <Suspense
               fallback={
-                <div className="h-64 rounded-3xl border border-[#f0d8e6] dark:border-[#2f1f4d] bg-white/50 dark:bg-[#140d22]/50 animate-pulse" />
+                <div className="h-64 rounded-3xl border border-[#cfe2f5] dark:border-[#182b4a] bg-white/50 dark:bg-[#0a1222]/50 animate-pulse" />
               }
             >
               <AnimatePresence mode="wait">
@@ -179,7 +179,7 @@ export const NovandiPortfolio: React.FC = () => {
           <section aria-label={t.techLoadout.ariaLabel}>
             <Suspense
               fallback={
-                <div className="h-[460px] rounded-2xl sm:rounded-3xl border border-[#f0d8e6] dark:border-[#2f1f4d] bg-[#fff9fc] dark:bg-[#130b22]" />
+                <div className="h-[460px] rounded-2xl sm:rounded-3xl border border-[#cfe2f5] dark:border-[#182b4a] bg-[#f7fbff] dark:bg-[#081020]" />
               }
             >
               <ViceLoadoutCard />
@@ -205,7 +205,7 @@ export const NovandiPortfolio: React.FC = () => {
                   }}
                   whileHover={{
                     scale: 1.05,
-                    color: '#ff3b9a',
+                    color: '#00d9ff',
                     y: -4,
                     transition: { duration: 0.2 },
                   }}
@@ -221,11 +221,11 @@ export const NovandiPortfolio: React.FC = () => {
       </main>
 
       {/* ── DARK FOOTER BAR ── */}
-      <footer className="relative z-10 w-full bg-[#140b24] dark:bg-[#07040e] border-t border-[#ff3b9a]/25 text-[#fdf7ff] py-8 sm:h-[135px] select-none flex items-center transition-colors">
+      <footer className="relative z-10 w-full bg-[#071121] dark:bg-[#03060d] border-t border-[#00d9ff]/20 text-[#f0f7ff] py-8 sm:h-[135px] select-none flex items-center transition-colors">
         <div className="max-w-[1180px] w-full mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-hegarty text-sm sm:text-[0.95rem] text-[#fdf7ff] flex items-center gap-4 m-0">
+          <p className="font-hegarty text-sm sm:text-[0.95rem] text-[#f0f7ff] flex items-center gap-4 m-0">
             <span>@novandi ahmad ramdhan</span>
-            <span aria-hidden="true" className="text-[#ff3b9a]">•</span>
+            <span aria-hidden="true" className="text-[#00d9ff]">•</span>
             <span>{t.footer.rights}</span>
           </p>
 
@@ -236,7 +236,7 @@ export const NovandiPortfolio: React.FC = () => {
               rel="noreferrer"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="text-[#c084fc] hover:underline no-underline inline-block transition-transform"
+              className="text-[#60a5fa] hover:underline no-underline inline-block transition-transform"
             >
               github
             </motion.a>
@@ -256,7 +256,7 @@ export const NovandiPortfolio: React.FC = () => {
               rel="noreferrer"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="text-[#ff4da6] hover:underline no-underline inline-block transition-transform"
+              className="text-[#2dd4bf] hover:underline no-underline inline-block transition-transform"
             >
               instagram
             </motion.a>
@@ -265,7 +265,7 @@ export const NovandiPortfolio: React.FC = () => {
               onClick={(e) => handleSmartEmailClick(e, profile.email)}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="text-[#ffb35c] hover:underline no-underline inline-block transition-transform"
+              className="text-[#93c5fd] hover:underline no-underline inline-block transition-transform"
             >
               email
             </motion.a>

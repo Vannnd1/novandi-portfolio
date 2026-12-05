@@ -41,7 +41,7 @@ export const TECH_ROLE_SECTORS: TechRoleSector[] = [
     id: 'backend',
     label: { id: 'Backend & DB', en: 'Backend & DB' },
     shortLabel: 'Backend',
-    color: '#a855f7',
+    color: '#3b82f6',
     summary: {
       id: 'RESTful API, otorisasi RBAC/SoD, transaksi ACID, dan pipeline data.',
       en: 'RESTful APIs, RBAC/SoD authorization, ACID transactions, and ETL pipelines.',
@@ -51,7 +51,7 @@ export const TECH_ROLE_SECTORS: TechRoleSector[] = [
     id: 'ai-data',
     label: { id: 'AI, Data & ML', en: 'AI, Data & ML' },
     shortLabel: 'AI & Data',
-    color: '#ff3b9a',
+    color: '#2dd4bf',
     summary: {
       id: 'Kriptografi citra medis, analitik retail, NLP bahasa Indonesia, dan LLM.',
       en: 'Medical image cryptography, retail analytics, Indonesian NLP, and LLM integration.',
@@ -61,7 +61,7 @@ export const TECH_ROLE_SECTORS: TechRoleSector[] = [
     id: 'tooling',
     label: { id: 'Build, Test & Git', en: 'Build, Test & Git' },
     shortLabel: 'Test & Git',
-    color: '#ffb35c',
+    color: '#818cf8',
     summary: {
       id: 'Pengujian otomatis (252 tes), bundling cepat, dan kolaborasi Git tim.',
       en: 'Automated testing (252 tests), fast production builds, and team Git workflows.',
