@@ -330,52 +330,52 @@
 
 .dark .vice-aurora-vignette {
   background-image:
-    linear-gradient(180deg, rgba(6, 4, 14, 0.58) 0%, rgba(6, 4, 14, 0.16) 28%, transparent 62%),
-    radial-gradient(ellipse 92% 78% at 50% 62%, transparent 48%, rgba(6, 4, 14, 0.56) 100%);
+    linear-gradient(180deg, rgba(4, 7, 15, 0.52) 0%, rgba(4, 7, 15, 0.14) 30%, transparent 62%),
+    radial-gradient(ellipse 96% 84% at 50% 60%, transparent 52%, rgba(4, 7, 15, 0.48) 100%);
 }
 
 .vice-aurora-cobalt {
   background-image:
-    radial-gradient(ellipse 68% 54% at 48% 54%, rgba(37, 99, 235, 0.18) 0%, rgba(56, 189, 248, 0.1) 42%, transparent 74%),
-    radial-gradient(ellipse 48% 66% at 62% 48%, rgba(99, 102, 241, 0.14) 0%, transparent 68%);
+    radial-gradient(ellipse 68% 54% at 48% 54%, rgba(37, 99, 235, 0.14) 0%, rgba(56, 189, 248, 0.07) 42%, transparent 74%),
+    radial-gradient(ellipse 48% 66% at 62% 48%, rgba(99, 102, 241, 0.1) 0%, transparent 68%);
 }
 
 .dark .vice-aurora-cobalt {
   background-image:
-    radial-gradient(ellipse 70% 56% at 48% 55%, rgba(29, 78, 216, 0.42) 0%, rgba(37, 99, 235, 0.22) 44%, transparent 75%),
-    radial-gradient(ellipse 50% 66% at 62% 48%, rgba(56, 189, 248, 0.18) 0%, transparent 68%);
+    radial-gradient(ellipse 70% 56% at 48% 55%, rgba(29, 78, 216, 0.26) 0%, rgba(37, 99, 235, 0.13) 44%, transparent 75%),
+    radial-gradient(ellipse 50% 66% at 62% 48%, rgba(56, 189, 248, 0.11) 0%, transparent 68%);
 }
 
 .vice-aurora-teal {
   background-image:
-    radial-gradient(ellipse 46% 74% at 52% 52%, rgba(20, 184, 166, 0.2) 0%, rgba(0, 217, 255, 0.14) 40%, transparent 72%),
-    linear-gradient(175deg, transparent 10%, rgba(0, 217, 255, 0.12) 48%, rgba(45, 212, 191, 0.08) 76%, transparent 95%);
+    radial-gradient(ellipse 46% 74% at 52% 52%, rgba(20, 184, 166, 0.14) 0%, rgba(0, 217, 255, 0.09) 40%, transparent 72%),
+    linear-gradient(175deg, transparent 10%, rgba(0, 217, 255, 0.08) 48%, rgba(45, 212, 191, 0.05) 76%, transparent 95%);
 }
 
 .dark .vice-aurora-teal {
   background-image:
-    radial-gradient(ellipse 48% 76% at 52% 52%, rgba(45, 212, 191, 0.34) 0%, rgba(0, 217, 255, 0.22) 42%, transparent 72%),
-    linear-gradient(175deg, transparent 8%, rgba(0, 217, 255, 0.22) 46%, rgba(20, 184, 166, 0.16) 76%, transparent 96%);
+    radial-gradient(ellipse 48% 76% at 52% 52%, rgba(45, 212, 191, 0.21) 0%, rgba(0, 217, 255, 0.13) 42%, transparent 72%),
+    linear-gradient(175deg, transparent 8%, rgba(0, 217, 255, 0.12) 46%, rgba(20, 184, 166, 0.09) 76%, transparent 96%);
 }
 
 .vice-aurora-violet {
   background-image:
-    radial-gradient(ellipse 62% 58% at 50% 50%, rgba(59, 130, 246, 0.14) 0%, rgba(99, 102, 241, 0.08) 46%, transparent 74%);
+    radial-gradient(ellipse 62% 58% at 50% 50%, rgba(59, 130, 246, 0.11) 0%, rgba(99, 102, 241, 0.06) 46%, transparent 74%);
 }
 
 .dark .vice-aurora-violet {
   background-image:
-    radial-gradient(ellipse 64% 60% at 50% 50%, rgba(30, 64, 175, 0.34) 0%, rgba(99, 102, 241, 0.14) 46%, transparent 74%);
+    radial-gradient(ellipse 64% 60% at 50% 50%, rgba(30, 64, 175, 0.22) 0%, rgba(99, 102, 241, 0.09) 46%, transparent 74%);
 }
 
 .vice-aurora-aqua {
   background-image:
-    radial-gradient(ellipse 58% 48% at 50% 52%, rgba(56, 189, 248, 0.16) 0%, rgba(45, 212, 191, 0.1) 44%, transparent 72%);
+    radial-gradient(ellipse 58% 48% at 50% 52%, rgba(56, 189, 248, 0.12) 0%, rgba(45, 212, 191, 0.07) 44%, transparent 72%);
 }
 
 .dark .vice-aurora-aqua {
   background-image:
-    radial-gradient(ellipse 60% 50% at 50% 52%, rgba(14, 165, 233, 0.3) 0%, rgba(20, 184, 166, 0.2) 46%, transparent 72%);
+    radial-gradient(ellipse 60% 50% at 50% 52%, rgba(14, 165, 233, 0.18) 0%, rgba(20, 184, 166, 0.11) 46%, transparent 72%);
 }
 
 .animate-radar-ripple {

@@ -57,118 +57,107 @@ interface DotCell {
   by: number;
   u: number;
   v: number;
-  edgeFade: number;
-  phase: number;
-  speed: number;
-  bias: number;
-  hueBucket: 0 | 1 | 2;
+  softMask: number;
+  organicDrift: number;
 }
 
 const AURORA_CURTAINS: AuroraCurtainSpec[] = [
   {
     id: 'aurora-cobalt',
-    sizeClass: 'w-[72%] h-[115%] min-w-[340px] min-h-[260px]',
+    sizeClass: 'w-[76%] h-[120%] min-w-[340px] min-h-[260px]',
     colorClass: 'vice-aurora-cobalt',
     defaultW: 540,
     defaultH: 420,
     initXRatio: 0.34,
     initYRatio: 0.62,
-    baseOpacity: 0.62,
-    opacitySwing: 0.14,
-    swaySpeedX: 26,
-    swaySpeedY: 12,
-    freqX: 0.24,
-    freqY: 0.31,
-    skewRange: 14,
-    baseSkew: -10,
+    baseOpacity: 0.56,
+    opacitySwing: 0.1,
+    swaySpeedX: 13,
+    swaySpeedY: 6,
+    freqX: 0.13,
+    freqY: 0.17,
+    skewRange: 10,
+    baseSkew: -8,
     phase: 0.4,
-    pointerWeight: 0.12,
+    pointerWeight: 0.08,
   },
   {
     id: 'aurora-teal',
-    sizeClass: 'w-[46%] h-[126%] min-w-[240px] min-h-[280px]',
+    sizeClass: 'w-[48%] h-[128%] min-w-[240px] min-h-[280px]',
     colorClass: 'vice-aurora-teal',
     defaultW: 360,
     defaultH: 460,
     initXRatio: 0.72,
     initYRatio: 0.56,
-    baseOpacity: 0.66,
-    opacitySwing: 0.18,
-    swaySpeedX: 30,
-    swaySpeedY: 14,
-    freqX: 0.29,
-    freqY: 0.37,
-    skewRange: 18,
-    baseSkew: 8,
+    baseOpacity: 0.6,
+    opacitySwing: 0.12,
+    swaySpeedX: 15,
+    swaySpeedY: 7,
+    freqX: 0.15,
+    freqY: 0.19,
+    skewRange: 12,
+    baseSkew: 6,
     phase: 1.9,
-    pointerWeight: 0.24,
+    pointerWeight: 0.14,
   },
   {
     id: 'aurora-aqua',
-    sizeClass: 'w-[60%] h-[108%] min-w-[290px] min-h-[240px]',
+    sizeClass: 'w-[64%] h-[112%] min-w-[290px] min-h-[240px]',
     colorClass: 'vice-aurora-aqua',
     defaultW: 460,
     defaultH: 380,
-    initXRatio: 0.54,
+    initXRatio: 0.52,
     initYRatio: 0.48,
-    baseOpacity: 0.58,
-    opacitySwing: 0.16,
-    swaySpeedX: 24,
-    swaySpeedY: 11,
-    freqX: 0.21,
-    freqY: 0.27,
-    skewRange: 16,
+    baseOpacity: 0.52,
+    opacitySwing: 0.1,
+    swaySpeedX: 12,
+    swaySpeedY: 5,
+    freqX: 0.11,
+    freqY: 0.15,
+    skewRange: 10,
     baseSkew: -4,
     phase: 3.4,
-    pointerWeight: 0.18,
+    pointerWeight: 0.1,
   },
   {
     id: 'aurora-violet',
-    sizeClass: 'w-[56%] h-[104%] min-w-[270px] min-h-[230px]',
+    sizeClass: 'w-[58%] h-[108%] min-w-[270px] min-h-[230px]',
     colorClass: 'vice-aurora-violet',
     defaultW: 420,
     defaultH: 360,
     initXRatio: 0.24,
-    initYRatio: 0.46,
-    baseOpacity: 0.52,
-    opacitySwing: 0.14,
-    swaySpeedX: 22,
-    swaySpeedY: 10,
-    freqX: 0.19,
-    freqY: 0.33,
-    skewRange: 15,
-    baseSkew: 12,
+    initYRatio: 0.48,
+    baseOpacity: 0.46,
+    opacitySwing: 0.1,
+    swaySpeedX: 11,
+    swaySpeedY: 5,
+    freqX: 0.1,
+    freqY: 0.16,
+    skewRange: 9,
+    baseSkew: 9,
     phase: 4.8,
-    pointerWeight: 0.08,
+    pointerWeight: 0.05,
   },
 ];
 
-// Batched circle fill styles:
-// 0: resting base circles, 1..3: cobalt/cyan/teal medium glow, 4..6: cobalt/cyan/teal bright lit, 7..9: soft outer halos
+// Calm, understated aurora circle palette:
+// [0]: subtle resting full-card dots
+// [1..2]: soft cobalt/blue aurora wave tiers
+// [3..4]: calm teal/cyan aurora wave tiers
 const DARK_DOT_STYLES = [
-  'rgba(148, 197, 255, 0.13)',
-  'rgba(96, 165, 250, 0.42)',
-  'rgba(56, 189, 248, 0.46)',
-  'rgba(45, 212, 191, 0.46)',
-  'rgba(147, 197, 253, 0.88)',
-  'rgba(103, 232, 249, 0.94)',
-  'rgba(94, 234, 212, 0.92)',
-  'rgba(59, 130, 246, 0.2)',
-  'rgba(0, 217, 255, 0.24)',
-  'rgba(45, 212, 191, 0.22)',
+  'rgba(125, 175, 235, 0.075)',
+  'rgba(96, 165, 250, 0.17)',
+  'rgba(125, 211, 252, 0.28)',
+  'rgba(45, 212, 191, 0.2)',
+  'rgba(103, 232, 249, 0.34)',
 ] as const;
 
 const LIGHT_DOT_STYLES = [
-  'rgba(59, 130, 246, 0.1)',
-  'rgba(37, 99, 235, 0.26)',
-  'rgba(2, 132, 199, 0.28)',
-  'rgba(13, 148, 136, 0.28)',
-  'rgba(29, 78, 216, 0.56)',
-  'rgba(8, 145, 178, 0.62)',
-  'rgba(15, 118, 110, 0.6)',
+  'rgba(37, 99, 235, 0.055)',
   'rgba(37, 99, 235, 0.12)',
-  'rgba(14, 165, 233, 0.15)',
-  'rgba(20, 184, 166, 0.14)',
+  'rgba(2, 132, 199, 0.21)',
+  'rgba(13, 148, 136, 0.14)',
+  'rgba(8, 145, 178, 0.24)',
 ] as const;
 
 function createAuroraCurtains(width: number, height: number): AuroraCurtainState[] {
@@ -185,7 +174,7 @@ function createAuroraCurtains(width: number, height: number): AuroraCurtainState
       vy: 0,
       targetVx: (Math.random() - 0.5) * spec.swaySpeedX,
       targetVy: (Math.random() - 0.5) * spec.swaySpeedY,
-      nextWanderAt: 1.5 + idx * 0.9 + Math.random() * 2.2,
+      nextWanderAt: 2.5 + idx * 1.1 + Math.random() * 3.0,
       phaseOffset,
       skewDeg: spec.baseSkew,
       scaleX: 1,
@@ -198,42 +187,30 @@ function createAuroraCurtains(width: number, height: number): AuroraCurtainState
 function createDotGrid(width: number, height: number, isCoarsePointer: boolean): DotCell[] {
   if (width <= 0 || height <= 0) return [];
 
-  const spacing = isCoarsePointer ? 13 : 10;
-  const padX = width * 0.04;
-  const bandTop = height * 0.09;
-  const bandHeight = height * 0.82;
-  const cols = Math.min(isCoarsePointer ? 34 : 92, Math.max(12, Math.floor((width - padX * 2) / spacing)));
-  const rows = Math.min(isCoarsePointer ? 30 : 40, Math.max(8, Math.floor(bandHeight / spacing)));
-  const stepX = cols > 1 ? (width - padX * 2) / (cols - 1) : 0;
-  const stepY = rows > 1 ? bandHeight / (rows - 1) : 0;
+  const spacing = isCoarsePointer ? 12.5 : 10;
+  const cols = Math.min(isCoarsePointer ? 36 : 112, Math.max(12, Math.ceil(width / spacing) + 1));
+  const rows = Math.min(isCoarsePointer ? 34 : 56, Math.max(8, Math.ceil(height / spacing) + 1));
+  const stepX = cols > 1 ? width / (cols - 1) : width;
+  const stepY = rows > 1 ? height / (rows - 1) : height;
 
   const cells: DotCell[] = [];
   for (let r = 0; r < rows; r++) {
     const v = rows > 1 ? r / (rows - 1) : 0.5;
-    const rowFade = Math.pow(Math.sin(v * Math.PI), 0.65);
-    const stagger = (r % 2) * (stepX * 0.45);
-    const by = bandTop + r * stepY;
+    // Softly calm the upper sky edge while keeping dense circles full edge-to-edge across the box.
+    const topCalm = 0.52 + 0.48 * Math.min(1, v / 0.25);
+    const stagger = (r % 2) * (stepX * 0.5) - stepX * 0.25;
+    const by = r * stepY;
 
     for (let c = 0; c < cols; c++) {
       const u = cols > 1 ? c / (cols - 1) : 0.5;
-      const colFade = Math.pow(Math.sin(u * Math.PI), 0.65);
-      const edgeFade = rowFade * colFade;
-      if (edgeFade < 0.08) continue;
-
-      const bx = padX + c * stepX + stagger * (1 - u * 0.3);
-      const hueRoll = Math.random();
-      const hueBucket: 0 | 1 | 2 = hueRoll < 0.34 ? 0 : hueRoll < 0.72 ? 1 : 2;
-
+      const bx = c * stepX + stagger;
       cells.push({
         bx,
         by,
         u,
         v,
-        edgeFade,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.75 + Math.random() * 1.55,
-        bias: Math.random(),
-        hueBucket,
+        softMask: topCalm,
+        organicDrift: Math.random() * Math.PI * 2,
       });
     }
   }
@@ -260,39 +237,39 @@ function updateAuroraCurtain(
   const p = spec.phase + curtain.phaseOffset;
 
   if (elapsed >= curtain.nextWanderAt) {
-    curtain.targetVx = (Math.random() - 0.5) * spec.swaySpeedX * 1.4;
-    curtain.targetVy = (Math.random() - 0.5) * spec.swaySpeedY * 1.3;
-    curtain.nextWanderAt = elapsed + 2.4 + Math.random() * 3.4;
+    curtain.targetVx = (Math.random() - 0.5) * spec.swaySpeedX * 1.3;
+    curtain.targetVy = (Math.random() - 0.5) * spec.swaySpeedY * 1.2;
+    curtain.nextWanderAt = elapsed + 3.6 + Math.random() * 4.4;
   }
 
   let desiredVx =
     curtain.targetVx +
     Math.sin(elapsed * spec.freqX + p) * spec.swaySpeedX +
-    Math.cos(elapsed * spec.freqX * 0.61 + p * 1.3) * (spec.swaySpeedX * 0.45);
+    Math.cos(elapsed * spec.freqX * 0.61 + p * 1.3) * (spec.swaySpeedX * 0.4);
 
   let desiredVy =
     curtain.targetVy +
     Math.cos(elapsed * spec.freqY + p) * spec.swaySpeedY +
-    Math.sin(elapsed * spec.freqY * 0.53 + p * 0.8) * (spec.swaySpeedY * 0.4);
+    Math.sin(elapsed * spec.freqY * 0.53 + p * 0.8) * (spec.swaySpeedY * 0.35);
 
   if (pointer.active) {
-    desiredVx += (pointer.x - curtain.x) * spec.pointerWeight * 0.7;
-    desiredVy += (pointer.y - curtain.y) * spec.pointerWeight * 0.45;
+    desiredVx += (pointer.x - curtain.x) * spec.pointerWeight * 0.5;
+    desiredVy += (pointer.y - curtain.y) * spec.pointerWeight * 0.35;
   }
 
-  // Soft sky bounds keep curtains drifting across the card without leaving bare corners.
+  // Soft sky bounds keep curtains drifting calmly across the card.
   const minX = width * 0.14;
   const maxX = width * 0.86;
   const minY = height * 0.28;
   const maxY = height * 0.78;
 
-  if (curtain.x < minX) desiredVx += (minX - curtain.x) * 0.75;
-  else if (curtain.x > maxX) desiredVx -= (curtain.x - maxX) * 0.75;
+  if (curtain.x < minX) desiredVx += (minX - curtain.x) * 0.55;
+  else if (curtain.x > maxX) desiredVx -= (curtain.x - maxX) * 0.55;
 
-  if (curtain.y < minY) desiredVy += (minY - curtain.y) * 0.85;
-  else if (curtain.y > maxY) desiredVy -= (curtain.y - maxY) * 0.85;
+  if (curtain.y < minY) desiredVy += (minY - curtain.y) * 0.65;
+  else if (curtain.y > maxY) desiredVy -= (curtain.y - maxY) * 0.65;
 
-  const velBlend = 1 - Math.exp(-1.5 * dt);
+  const velBlend = 1 - Math.exp(-0.9 * dt);
   curtain.vx += (desiredVx - curtain.vx) * velBlend;
   curtain.vy += (desiredVy - curtain.vy) * velBlend;
   curtain.x += curtain.vx * dt;
@@ -300,21 +277,21 @@ function updateAuroraCurtain(
 
   const targetSkew =
     spec.baseSkew +
-    Math.sin(elapsed * 0.28 + p) * spec.skewRange +
-    Math.max(-10, Math.min(10, curtain.vx * 0.25));
-  const targetScaleX = 1 + Math.sin(elapsed * 0.22 + p * 0.7) * 0.16;
-  const targetScaleY = 1 + Math.cos(elapsed * 0.26 + p * 1.1) * 0.14;
+    Math.sin(elapsed * 0.14 + p) * spec.skewRange +
+    Math.max(-6, Math.min(6, curtain.vx * 0.18));
+  const targetScaleX = 1 + Math.sin(elapsed * 0.12 + p * 0.7) * 0.12;
+  const targetScaleY = 1 + Math.cos(elapsed * 0.14 + p * 1.1) * 0.1;
   const targetOpacity = Math.max(
-    0.28,
+    0.26,
     Math.min(
-      0.85,
+      0.74,
       spec.baseOpacity +
-        Math.sin(elapsed * 0.42 + p) * spec.opacitySwing +
-        Math.cos(elapsed * 0.19 + p * 1.6) * (spec.opacitySwing * 0.5)
+        Math.sin(elapsed * 0.22 + p) * spec.opacitySwing +
+        Math.cos(elapsed * 0.11 + p * 1.6) * (spec.opacitySwing * 0.5)
     )
   );
 
-  const shapeBlend = 1 - Math.exp(-1.8 * dt);
+  const shapeBlend = 1 - Math.exp(-1.1 * dt);
   curtain.skewDeg += (targetSkew - curtain.skewDeg) * shapeBlend;
   curtain.scaleX += (targetScaleX - curtain.scaleX) * shapeBlend;
   curtain.scaleY += (targetScaleY - curtain.scaleY) * shapeBlend;
@@ -340,71 +317,76 @@ function drawAuroraDotMesh(
     buckets[b].length = 0;
   }
 
+  const cobaltCurtain = curtains[0];
   const tealCurtain = curtains[1];
   const aquaCurtain = curtains[2];
-  const invTealW = 1 / Math.max(80, width * 0.28);
-  const invTealH = 1 / Math.max(80, height * 0.42);
-  const invAquaW = 1 / Math.max(90, width * 0.34);
-  const invAquaH = 1 / Math.max(80, height * 0.38);
+
+  const invCobaltW = 1 / Math.max(100, width * 0.34);
+  const invCobaltH = 1 / Math.max(80, height * 0.42);
+  const invTealW = 1 / Math.max(90, width * 0.24);
+  const invTealH = 1 / Math.max(90, height * 0.48);
+  const invAquaW = 1 / Math.max(100, width * 0.32);
+  const invAquaH = 1 / Math.max(80, height * 0.4);
 
   const baseR = isCoarsePointer ? 1.85 : 1.95;
-  const midR = isCoarsePointer ? 2.25 : 2.35;
-  const litR = isCoarsePointer ? 2.75 : 2.9;
-  const haloR = isCoarsePointer ? 5.2 : 6.0;
-  const waveAmpY = height * 0.032;
-  const waveAmpX = width * 0.008;
+  const midR = isCoarsePointer ? 2.05 : 2.15;
+  const peakR = isCoarsePointer ? 2.25 : 2.35;
+  const waveAmpY = height * 0.02;
+  const waveAmpX = width * 0.006;
 
   for (let i = 0; i < cells.length; i++) {
     const cell = cells[i];
-    const x = cell.bx + Math.sin(cell.v * 4.2 + elapsed * 0.35 + cell.u * 2.8) * waveAmpX;
+    // Slow, relaxed undulation like gentle aurora silk drifting across the full box.
+    const x = cell.bx + Math.sin(cell.v * 3.6 + elapsed * 0.16 + cell.u * 2.4) * waveAmpX;
     const y =
       cell.by +
-      Math.sin(cell.u * 5.6 + elapsed * 0.32 + cell.v * 1.8) * waveAmpY +
-      Math.cos(cell.u * 8.4 - elapsed * 0.22 + cell.v * 2.4) * (waveAmpY * 0.45);
+      Math.sin(cell.u * 4.8 + elapsed * 0.15 + cell.v * 1.6) * waveAmpY +
+      Math.cos(cell.u * 7.2 - elapsed * 0.11 + cell.v * 2.1) * (waveAmpY * 0.45);
 
+    const dxCobalt = (x - cobaltCurtain.x) * invCobaltW;
+    const dyCobalt = (y - cobaltCurtain.y) * invCobaltH;
     const dxTeal = (x - tealCurtain.x) * invTealW;
     const dyTeal = (y - tealCurtain.y) * invTealH;
     const dxAqua = (x - aquaCurtain.x) * invAquaW;
     const dyAqua = (y - aquaCurtain.y) * invAquaH;
 
-    const curtainGlow = Math.max(
-      Math.exp(-(dxTeal * dxTeal + dyTeal * dyTeal) * 1.5),
-      Math.exp(-(dxAqua * dxAqua + dyAqua * dyAqua) * 1.35) * 0.85
+    const cobaltGlow = Math.exp(-(dxCobalt * dxCobalt + dyCobalt * dyCobalt) * 1.35);
+    const tealGlow = Math.max(
+      Math.exp(-(dxTeal * dxTeal + dyTeal * dyTeal) * 1.65),
+      Math.exp(-(dxAqua * dxAqua + dyAqua * dyAqua) * 1.4) * 0.78
     );
 
-    let pointerBoost = 0;
+    // Broad calm drifting mist modulation so patches of circles gently swell and fade together.
+    const mistWave =
+      0.5 +
+      0.5 *
+        Math.sin(
+          cell.u * 3.8 - elapsed * 0.14 + Math.cos(cell.v * 3.1 + elapsed * 0.11) + cell.organicDrift * 0.12
+        );
+
+    let pointerSoftGlow = 0;
     if (pointer.active) {
       const dx = x - pointer.x;
       const dy = y - pointer.y;
-      pointerBoost = Math.exp(-(dx * dx + dy * dy) / (140 * 140)) * 0.45;
+      pointerSoftGlow = Math.exp(-(dx * dx + dy * dy) / (155 * 155)) * 0.24;
     }
 
-    // Independent per-circle random pulse + aurora flare create organic random glowing dots.
-    const rawTwinkle = Math.sin(elapsed * cell.speed + cell.phase);
-    const sparkle = rawTwinkle > 0 ? rawTwinkle * rawTwinkle * rawTwinkle : 0;
-    const secondaryPulse = 0.5 + 0.5 * Math.sin(elapsed * (cell.speed * 0.47) + cell.phase * 1.7);
+    const combined =
+      cell.softMask * (Math.max(cobaltGlow * 0.78, tealGlow) * 0.72 + mistWave * 0.24 + pointerSoftGlow);
 
-    const energy =
-      cell.edgeFade *
-      (0.14 + sparkle * (0.44 + cell.bias * 0.42) + secondaryPulse * 0.14 + curtainGlow * 0.34 + pointerBoost);
-
-    if (energy >= 0.58) {
-      buckets[4 + cell.hueBucket].push(x, y);
-      buckets[7 + cell.hueBucket].push(x, y);
-    } else if (energy >= 0.32) {
-      buckets[1 + cell.hueBucket].push(x, y);
-    } else {
+    if (combined < 0.27) {
       buckets[0].push(x, y);
+    } else if (tealGlow + pointerSoftGlow * 0.6 > cobaltGlow * 0.85) {
+      buckets[combined >= 0.56 ? 4 : 3].push(x, y);
+    } else {
+      buckets[combined >= 0.52 ? 2 : 1].push(x, y);
     }
   }
 
   const styles = isDark ? DARK_DOT_STYLES : LIGHT_DOT_STYLES;
-  const radii = [baseR, midR, midR, midR, litR, litR, litR, haloR, haloR, haloR];
+  const radii = [baseR, midR, peakR, midR, peakR];
 
-  // Draw soft outer halos first so crisp glowing circle cores sit cleanly on top.
-  const drawOrder = [0, 7, 8, 9, 1, 2, 3, 4, 5, 6];
-  for (let idx = 0; idx < drawOrder.length; idx++) {
-    const b = drawOrder[idx];
+  for (let b = 0; b < buckets.length; b++) {
     const pts = buckets[b];
     if (pts.length === 0) continue;
 
@@ -444,7 +426,7 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
     const curtains = createAuroraCurtains(width, height);
     let dotCells = createDotGrid(width, height, isCoarsePointer);
     const activeCount = isCoarsePointer ? 3 : curtains.length;
-    const dotBuckets: number[][] = [[], [], [], [], [], [], [], [], [], []];
+    const dotBuckets: number[][] = [[], [], [], [], []];
     const ctx = canvasRef.current?.getContext('2d') ?? null;
 
     const syncCanvasSize = () => {
