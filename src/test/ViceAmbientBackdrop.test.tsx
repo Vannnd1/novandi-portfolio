@@ -79,9 +79,10 @@ describe('ViceAmbientBackdrop', () => {
     expect(tealNode.style.transform).toContain('skewX(');
   });
 
-  it('draws undulating dot-matrix mesh onto the canvas when 2D context is available', () => {
+  it('draws dense, larger randomly glowing circles onto the canvas when 2D context is available', () => {
     const { stepFrames } = installMockRaf();
-    const rectSpy = vi.fn();
+    const arcSpy = vi.fn();
+    const moveToSpy = vi.fn();
     const fillSpy = vi.fn();
     const clearRectSpy = vi.fn();
     const setTransformSpy = vi.fn();
@@ -91,7 +92,8 @@ describe('ViceAmbientBackdrop', () => {
         ({
           clearRect: clearRectSpy,
           beginPath: vi.fn(),
-          rect: rectSpy,
+          moveTo: moveToSpy,
+          arc: arcSpy,
           fill: fillSpy,
           setTransform: setTransformSpy,
           fillStyle: '',
@@ -106,12 +108,15 @@ describe('ViceAmbientBackdrop', () => {
 
     expect(setTransformSpy).toHaveBeenCalled();
     expect(clearRectSpy).toHaveBeenCalled();
-    expect(rectSpy.mock.calls.length).toBeGreaterThan(20);
+    expect(moveToSpy).toHaveBeenCalled();
+    expect(arcSpy.mock.calls.length).toBeGreaterThan(200);
+    // Circle radii should be >= 1.8px (larger round dots rather than 1.5px square specks)
+    expect(arcSpy.mock.calls.every((args) => args[2] >= 1.8)).toBe(true);
     expect(fillSpy).toHaveBeenCalled();
 
-    const callsBefore = rectSpy.mock.calls.length;
+    const callsBefore = arcSpy.mock.calls.length;
     stepFrames(5, 40);
-    expect(rectSpy.mock.calls.length).toBeGreaterThan(callsBefore);
+    expect(arcSpy.mock.calls.length).toBeGreaterThan(callsBefore);
   });
 
   it('handles mouse and touch pointer events gently without locking curtains to cursor', () => {

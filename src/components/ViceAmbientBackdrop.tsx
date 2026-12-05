@@ -52,6 +52,18 @@ interface PointerState {
   hasClient: boolean;
 }
 
+interface DotCell {
+  bx: number;
+  by: number;
+  u: number;
+  v: number;
+  edgeFade: number;
+  phase: number;
+  speed: number;
+  bias: number;
+  hueBucket: 0 | 1 | 2;
+}
+
 const AURORA_CURTAINS: AuroraCurtainSpec[] = [
   {
     id: 'aurora-cobalt',
@@ -61,8 +73,8 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     defaultH: 420,
     initXRatio: 0.34,
     initYRatio: 0.62,
-    baseOpacity: 0.85,
-    opacitySwing: 0.16,
+    baseOpacity: 0.62,
+    opacitySwing: 0.14,
     swaySpeedX: 26,
     swaySpeedY: 12,
     freqX: 0.24,
@@ -80,8 +92,8 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     defaultH: 460,
     initXRatio: 0.72,
     initYRatio: 0.56,
-    baseOpacity: 0.88,
-    opacitySwing: 0.22,
+    baseOpacity: 0.66,
+    opacitySwing: 0.18,
     swaySpeedX: 30,
     swaySpeedY: 14,
     freqX: 0.29,
@@ -99,8 +111,8 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     defaultH: 380,
     initXRatio: 0.54,
     initYRatio: 0.48,
-    baseOpacity: 0.78,
-    opacitySwing: 0.2,
+    baseOpacity: 0.58,
+    opacitySwing: 0.16,
     swaySpeedX: 24,
     swaySpeedY: 11,
     freqX: 0.21,
@@ -118,8 +130,8 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     defaultH: 360,
     initXRatio: 0.24,
     initYRatio: 0.46,
-    baseOpacity: 0.72,
-    opacitySwing: 0.18,
+    baseOpacity: 0.52,
+    opacitySwing: 0.14,
     swaySpeedX: 22,
     swaySpeedY: 10,
     freqX: 0.19,
@@ -131,23 +143,32 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
   },
 ];
 
-// 6 batched dot styles: [0..2] cool indigo/blue tiers, [3..5] bright aurora cyan/teal tiers
-const DARK_DOT_PALETTE = [
-  'rgba(147, 197, 253, 0.14)',
-  'rgba(147, 197, 253, 0.28)',
-  'rgba(147, 197, 253, 0.46)',
-  'rgba(103, 232, 249, 0.22)',
-  'rgba(103, 232, 249, 0.42)',
-  'rgba(103, 232, 249, 0.62)',
+// Batched circle fill styles:
+// 0: resting base circles, 1..3: cobalt/cyan/teal medium glow, 4..6: cobalt/cyan/teal bright lit, 7..9: soft outer halos
+const DARK_DOT_STYLES = [
+  'rgba(148, 197, 255, 0.13)',
+  'rgba(96, 165, 250, 0.42)',
+  'rgba(56, 189, 248, 0.46)',
+  'rgba(45, 212, 191, 0.46)',
+  'rgba(147, 197, 253, 0.88)',
+  'rgba(103, 232, 249, 0.94)',
+  'rgba(94, 234, 212, 0.92)',
+  'rgba(59, 130, 246, 0.2)',
+  'rgba(0, 217, 255, 0.24)',
+  'rgba(45, 212, 191, 0.22)',
 ] as const;
 
-const LIGHT_DOT_PALETTE = [
-  'rgba(99, 102, 241, 0.09)',
-  'rgba(99, 102, 241, 0.16)',
-  'rgba(99, 102, 241, 0.25)',
-  'rgba(8, 145, 178, 0.12)',
-  'rgba(8, 145, 178, 0.21)',
-  'rgba(8, 145, 178, 0.3)',
+const LIGHT_DOT_STYLES = [
+  'rgba(59, 130, 246, 0.1)',
+  'rgba(37, 99, 235, 0.26)',
+  'rgba(2, 132, 199, 0.28)',
+  'rgba(13, 148, 136, 0.28)',
+  'rgba(29, 78, 216, 0.56)',
+  'rgba(8, 145, 178, 0.62)',
+  'rgba(15, 118, 110, 0.6)',
+  'rgba(37, 99, 235, 0.12)',
+  'rgba(14, 165, 233, 0.15)',
+  'rgba(20, 184, 166, 0.14)',
 ] as const;
 
 function createAuroraCurtains(width: number, height: number): AuroraCurtainState[] {
@@ -172,6 +193,51 @@ function createAuroraCurtains(width: number, height: number): AuroraCurtainState
       opacity: spec.baseOpacity,
     };
   });
+}
+
+function createDotGrid(width: number, height: number, isCoarsePointer: boolean): DotCell[] {
+  if (width <= 0 || height <= 0) return [];
+
+  const spacing = isCoarsePointer ? 13 : 10;
+  const padX = width * 0.04;
+  const bandTop = height * 0.09;
+  const bandHeight = height * 0.82;
+  const cols = Math.min(isCoarsePointer ? 34 : 92, Math.max(12, Math.floor((width - padX * 2) / spacing)));
+  const rows = Math.min(isCoarsePointer ? 30 : 40, Math.max(8, Math.floor(bandHeight / spacing)));
+  const stepX = cols > 1 ? (width - padX * 2) / (cols - 1) : 0;
+  const stepY = rows > 1 ? bandHeight / (rows - 1) : 0;
+
+  const cells: DotCell[] = [];
+  for (let r = 0; r < rows; r++) {
+    const v = rows > 1 ? r / (rows - 1) : 0.5;
+    const rowFade = Math.pow(Math.sin(v * Math.PI), 0.65);
+    const stagger = (r % 2) * (stepX * 0.45);
+    const by = bandTop + r * stepY;
+
+    for (let c = 0; c < cols; c++) {
+      const u = cols > 1 ? c / (cols - 1) : 0.5;
+      const colFade = Math.pow(Math.sin(u * Math.PI), 0.65);
+      const edgeFade = rowFade * colFade;
+      if (edgeFade < 0.08) continue;
+
+      const bx = padX + c * stepX + stagger * (1 - u * 0.3);
+      const hueRoll = Math.random();
+      const hueBucket: 0 | 1 | 2 = hueRoll < 0.34 ? 0 : hueRoll < 0.72 ? 1 : 2;
+
+      cells.push({
+        bx,
+        by,
+        u,
+        v,
+        edgeFade,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.75 + Math.random() * 1.55,
+        bias: Math.random(),
+        hueBucket,
+      });
+    }
+  }
+  return cells;
 }
 
 function applyCurtainTransform(curtain: AuroraCurtainState, el: HTMLDivElement | null) {
@@ -239,9 +305,9 @@ function updateAuroraCurtain(
   const targetScaleX = 1 + Math.sin(elapsed * 0.22 + p * 0.7) * 0.16;
   const targetScaleY = 1 + Math.cos(elapsed * 0.26 + p * 1.1) * 0.14;
   const targetOpacity = Math.max(
-    0.35,
+    0.28,
     Math.min(
-      1,
+      0.85,
       spec.baseOpacity +
         Math.sin(elapsed * 0.42 + p) * spec.opacitySwing +
         Math.cos(elapsed * 0.19 + p * 1.6) * (spec.opacitySwing * 0.5)
@@ -260,6 +326,7 @@ function drawAuroraDotMesh(
   width: number,
   height: number,
   elapsed: number,
+  cells: DotCell[],
   curtains: AuroraCurtainState[],
   pointer: PointerState,
   buckets: number[][],
@@ -267,81 +334,88 @@ function drawAuroraDotMesh(
   isDark: boolean
 ) {
   ctx.clearRect(0, 0, width, height);
-  if (width <= 0 || height <= 0) return;
+  if (width <= 0 || height <= 0 || cells.length === 0) return;
 
   for (let b = 0; b < buckets.length; b++) {
     buckets[b].length = 0;
   }
 
-  const bandTop = height * 0.18;
-  const bandHeight = height * 0.64;
-  const cols = isCoarsePointer
-    ? Math.min(28, Math.max(14, Math.round(width / 15)))
-    : Math.min(82, Math.max(28, Math.round(width / 12)));
-  const rows = isCoarsePointer
-    ? Math.min(16, Math.max(8, Math.round(bandHeight / 14)))
-    : Math.min(24, Math.max(10, Math.round(bandHeight / 11)));
-  const dotSize = isDark ? 1.5 : 1.4;
-
   const tealCurtain = curtains[1];
   const aquaCurtain = curtains[2];
-  const invTealW = 1 / Math.max(80, width * 0.26);
+  const invTealW = 1 / Math.max(80, width * 0.28);
   const invTealH = 1 / Math.max(80, height * 0.42);
   const invAquaW = 1 / Math.max(90, width * 0.34);
   const invAquaH = 1 / Math.max(80, height * 0.38);
 
-  for (let r = 0; r < rows; r++) {
-    const v = rows > 1 ? r / (rows - 1) : 0.5;
-    const rowFade = Math.sin(v * Math.PI);
-    const baseY = bandTop + v * bandHeight;
+  const baseR = isCoarsePointer ? 1.85 : 1.95;
+  const midR = isCoarsePointer ? 2.25 : 2.35;
+  const litR = isCoarsePointer ? 2.75 : 2.9;
+  const haloR = isCoarsePointer ? 5.2 : 6.0;
+  const waveAmpY = height * 0.032;
+  const waveAmpX = width * 0.008;
 
-    for (let c = 0; c < cols; c++) {
-      const u = cols > 1 ? c / (cols - 1) : 0.5;
-      const colFade = Math.sin(u * Math.PI);
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i];
+    const x = cell.bx + Math.sin(cell.v * 4.2 + elapsed * 0.35 + cell.u * 2.8) * waveAmpX;
+    const y =
+      cell.by +
+      Math.sin(cell.u * 5.6 + elapsed * 0.32 + cell.v * 1.8) * waveAmpY +
+      Math.cos(cell.u * 8.4 - elapsed * 0.22 + cell.v * 2.4) * (waveAmpY * 0.45);
 
-      // Layered traveling waves gently bend the dot matrix like a drifting aurora ribbon.
-      const wave1 = Math.sin(u * 6.2 + elapsed * 0.32 + v * 1.9) * (height * 0.055);
-      const wave2 = Math.cos(u * 10.4 - elapsed * 0.21 + v * 2.8) * (height * 0.028);
-      const waveX = Math.sin(v * 4.4 + elapsed * 0.27 + u * 3.1) * (width * 0.011);
+    const dxTeal = (x - tealCurtain.x) * invTealW;
+    const dyTeal = (y - tealCurtain.y) * invTealH;
+    const dxAqua = (x - aquaCurtain.x) * invAquaW;
+    const dyAqua = (y - aquaCurtain.y) * invAquaH;
 
-      const x = width * (0.05 + u * 0.9) + waveX;
-      const y = baseY + wave1 + wave2;
+    const curtainGlow = Math.max(
+      Math.exp(-(dxTeal * dxTeal + dyTeal * dyTeal) * 1.5),
+      Math.exp(-(dxAqua * dxAqua + dyAqua * dyAqua) * 1.35) * 0.85
+    );
 
-      const dTealSq = (x - tealCurtain.x) * invTealW;
-      const dTealYSq = (y - tealCurtain.y) * invTealH;
-      const dAquaSq = (x - aquaCurtain.x) * invAquaW;
-      const dAquaYSq = (y - aquaCurtain.y) * invAquaH;
+    let pointerBoost = 0;
+    if (pointer.active) {
+      const dx = x - pointer.x;
+      const dy = y - pointer.y;
+      pointerBoost = Math.exp(-(dx * dx + dy * dy) / (140 * 140)) * 0.45;
+    }
 
-      const curtainGlow = Math.max(
-        Math.exp(-(dTealSq * dTealSq + dTealYSq * dTealYSq) * 1.6),
-        Math.exp(-(dAquaSq * dAquaSq + dAquaYSq * dAquaYSq) * 1.4) * 0.85
-      );
+    // Independent per-circle random pulse + aurora flare create organic random glowing dots.
+    const rawTwinkle = Math.sin(elapsed * cell.speed + cell.phase);
+    const sparkle = rawTwinkle > 0 ? rawTwinkle * rawTwinkle * rawTwinkle : 0;
+    const secondaryPulse = 0.5 + 0.5 * Math.sin(elapsed * (cell.speed * 0.47) + cell.phase * 1.7);
 
-      let pointerBoost = 0;
-      if (pointer.active) {
-        const dx = x - pointer.x;
-        const dy = y - pointer.y;
-        pointerBoost = Math.exp(-(dx * dx + dy * dy) / (150 * 150)) * 0.32;
-      }
+    const energy =
+      cell.edgeFade *
+      (0.14 + sparkle * (0.44 + cell.bias * 0.42) + secondaryPulse * 0.14 + curtainGlow * 0.34 + pointerBoost);
 
-      const foldShimmer = 0.5 + 0.5 * Math.sin(u * 8.4 + elapsed * 0.46 + v * 3.5);
-      const intensity = rowFade * colFade * (0.08 + 0.54 * curtainGlow + 0.22 * foldShimmer + pointerBoost);
-      if (intensity < 0.06) continue;
-
-      const tier = intensity > 0.44 ? 2 : intensity > 0.22 ? 1 : 0;
-      const isTeal = curtainGlow + pointerBoost * 0.5 > 0.44;
-      buckets[(isTeal ? 3 : 0) + tier].push(x, y);
+    if (energy >= 0.58) {
+      buckets[4 + cell.hueBucket].push(x, y);
+      buckets[7 + cell.hueBucket].push(x, y);
+    } else if (energy >= 0.32) {
+      buckets[1 + cell.hueBucket].push(x, y);
+    } else {
+      buckets[0].push(x, y);
     }
   }
 
-  const palette = isDark ? DARK_DOT_PALETTE : LIGHT_DOT_PALETTE;
-  for (let b = 0; b < buckets.length; b++) {
+  const styles = isDark ? DARK_DOT_STYLES : LIGHT_DOT_STYLES;
+  const radii = [baseR, midR, midR, midR, litR, litR, litR, haloR, haloR, haloR];
+
+  // Draw soft outer halos first so crisp glowing circle cores sit cleanly on top.
+  const drawOrder = [0, 7, 8, 9, 1, 2, 3, 4, 5, 6];
+  for (let idx = 0; idx < drawOrder.length; idx++) {
+    const b = drawOrder[idx];
     const pts = buckets[b];
     if (pts.length === 0) continue;
-    ctx.fillStyle = palette[b];
+
+    const r = radii[b];
+    ctx.fillStyle = styles[b];
     ctx.beginPath();
     for (let i = 0; i < pts.length; i += 2) {
-      ctx.rect(pts[i], pts[i + 1], dotSize, dotSize);
+      const cx = pts[i];
+      const cy = pts[i + 1];
+      ctx.moveTo(cx + r, cy);
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
     }
     ctx.fill();
   }
@@ -368,8 +442,9 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
 
     let { width, height } = getSize();
     const curtains = createAuroraCurtains(width, height);
+    let dotCells = createDotGrid(width, height, isCoarsePointer);
     const activeCount = isCoarsePointer ? 3 : curtains.length;
-    const dotBuckets: number[][] = [[], [], [], [], [], []];
+    const dotBuckets: number[][] = [[], [], [], [], [], [], [], [], [], []];
     const ctx = canvasRef.current?.getContext('2d') ?? null;
 
     const syncCanvasSize = () => {
@@ -416,6 +491,7 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
           width,
           height,
           elapsedNow,
+          dotCells,
           curtains,
           pointer,
           dotBuckets,
@@ -445,6 +521,7 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       height = next.height;
       syncCanvasSize();
       refreshBounds();
+      dotCells = createDotGrid(width, height, isCoarsePointer);
       for (let i = 0; i < curtains.length; i++) {
         curtains[i].x = Math.min(width, Math.max(0, curtains[i].x));
         curtains[i].y = Math.min(height, Math.max(0, curtains[i].y));
