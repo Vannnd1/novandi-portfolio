@@ -54,6 +54,40 @@ const SECTOR_GEOMETRIES: SectorGeometry[] = [
   { id: 'tooling', startDeg: 229, endDeg: 311, midDeg: 270 },
 ];
 
+interface SectorVisualClasses {
+  wedgeIdle: string;
+  wedgeSelected: string;
+  accentText: string;
+  accentDot: string;
+}
+
+const SECTOR_VISUALS: Record<TechRoleId, SectorVisualClasses> = {
+  frontend: {
+    wedgeIdle: 'fill-[#0284c7]/16 stroke-[#0284c7]/65 dark:fill-[#00d9ff]/16 dark:stroke-[#00d9ff]/60',
+    wedgeSelected: 'fill-[#0284c7]/30 stroke-[#0284c7] dark:fill-[#00d9ff]/30 dark:stroke-[#00d9ff]',
+    accentText: 'text-[#0369a1] dark:text-[#38bdf8]',
+    accentDot: 'bg-[#0284c7] dark:bg-[#00d9ff]',
+  },
+  backend: {
+    wedgeIdle: 'fill-[#2563eb]/16 stroke-[#2563eb]/65 dark:fill-[#3b82f6]/18 dark:stroke-[#60a5fa]/60',
+    wedgeSelected: 'fill-[#2563eb]/30 stroke-[#2563eb] dark:fill-[#3b82f6]/32 dark:stroke-[#60a5fa]',
+    accentText: 'text-[#1d4ed8] dark:text-[#60a5fa]',
+    accentDot: 'bg-[#2563eb] dark:bg-[#3b82f6]',
+  },
+  'ai-data': {
+    wedgeIdle: 'fill-[#0d9488]/16 stroke-[#0d9488]/65 dark:fill-[#2dd4bf]/16 dark:stroke-[#2dd4bf]/60',
+    wedgeSelected: 'fill-[#0d9488]/30 stroke-[#0d9488] dark:fill-[#2dd4bf]/30 dark:stroke-[#2dd4bf]',
+    accentText: 'text-[#0f766e] dark:text-[#2dd4bf]',
+    accentDot: 'bg-[#0d9488] dark:bg-[#2dd4bf]',
+  },
+  tooling: {
+    wedgeIdle: 'fill-[#4f46e5]/16 stroke-[#4f46e5]/65 dark:fill-[#818cf8]/18 dark:stroke-[#818cf8]/60',
+    wedgeSelected: 'fill-[#4f46e5]/30 stroke-[#4f46e5] dark:fill-[#818cf8]/32 dark:stroke-[#818cf8]',
+    accentText: 'text-[#4338ca] dark:text-[#a5b4fc]',
+    accentDot: 'bg-[#4f46e5] dark:bg-[#818cf8]',
+  },
+};
+
 function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
   const rad = ((angleDeg - 90) * Math.PI) / 180;
   return {
@@ -538,8 +572,8 @@ export const ViceLoadoutCard: React.FC = () => {
               className="pointer-events-none absolute inset-0 w-full h-full"
             >
               {SECTOR_GEOMETRIES.map((geom) => {
-                const sector = TECH_ROLE_SECTORS.find((s) => s.id === geom.id)!;
                 const isSelected = selectedRole === geom.id;
+                const visual = SECTOR_VISUALS[geom.id];
                 const pathD = describeSectorPath(
                   WHEEL_SVG_CENTER,
                   WHEEL_SVG_CENTER,
@@ -550,16 +584,19 @@ export const ViceLoadoutCard: React.FC = () => {
                 );
 
                 return (
-                  <path
-                    key={geom.id}
-                    d={pathD}
-                    fill={sector.color}
-                    fillOpacity={isSelected ? 0.28 : 0.08}
-                    stroke={sector.color}
-                    strokeWidth={isSelected ? 2 : 1.1}
-                    strokeOpacity={isSelected ? 0.95 : 0.35}
-                    className="transition-all duration-200"
-                  />
+                  <g key={geom.id}>
+                    <path
+                      d={pathD}
+                      className="fill-white/90 dark:fill-[#0a1428]/90 transition-colors duration-200"
+                    />
+                    <path
+                      d={pathD}
+                      strokeWidth={isSelected ? 2 : 1.3}
+                      className={`transition-all duration-200 ${
+                        isSelected ? visual.wedgeSelected : visual.wedgeIdle
+                      }`}
+                    />
+                  </g>
                 );
               })}
             </svg>
@@ -567,6 +604,7 @@ export const ViceLoadoutCard: React.FC = () => {
             {/* Accessible Interactive Sector Buttons Positioned on the 4 Quadrants */}
             {SECTOR_GEOMETRIES.map((geom) => {
               const sector = TECH_ROLE_SECTORS.find((s) => s.id === geom.id)!;
+              const visual = SECTOR_VISUALS[geom.id];
               const isSelected = selectedRole === geom.id;
               const midR = (WHEEL_INNER_R + WHEEL_OUTER_R) / 2;
               const posPct = polarToCartesian(50, 50, (midR / 360) * 100, geom.midDeg);
@@ -582,14 +620,13 @@ export const ViceLoadoutCard: React.FC = () => {
                   style={{ left: `${posPct.x}%`, top: `${posPct.y}%` }}
                   className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 px-2 py-1 rounded-lg font-space text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-wide leading-none cursor-pointer transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#00d9ff] ${
                     isSelected
-                      ? 'text-[#0c192c] dark:text-white scale-105'
-                      : 'text-[#2c4466] dark:text-[#b8cfe8] hover:text-[#0c192c] dark:hover:text-white'
+                      ? 'text-[#081324] dark:text-white scale-105'
+                      : 'text-[#0f223d] dark:text-[#e6f1fc] hover:text-[#081324] dark:hover:text-white'
                   }`}
                 >
                   <span className="block whitespace-nowrap">{sector.shortLabel}</span>
                   <span
-                    style={{ color: sector.color }}
-                    className="block text-[9px] font-mono font-bold mt-0.5"
+                    className={`block text-[9.5px] font-mono font-bold mt-0.5 ${visual.accentText}`}
                   >
                     {countInSector}
                   </span>
@@ -603,15 +640,16 @@ export const ViceLoadoutCard: React.FC = () => {
               onClick={() => setSelectedRole('all')}
               aria-label={t.techLoadout.showAll}
               title={t.techLoadout.showAll}
-              className="relative z-20 w-[74px] h-[74px] sm:w-[82px] sm:h-[82px] rounded-full bg-white/95 dark:bg-[#0b162c]/95 border-2 border-[#0ea5e9]/40 dark:border-[#00d9ff]/45 shadow-[0_0_24px_rgba(14,165,233,0.22)] flex flex-col items-center justify-center text-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#00d9ff]"
+              className="relative z-20 w-[74px] h-[74px] sm:w-[82px] sm:h-[82px] rounded-full bg-white/95 dark:bg-[#0b162c]/95 border-2 border-[#0ea5e9]/45 dark:border-[#00d9ff]/45 shadow-[0_0_24px_rgba(14,165,233,0.22)] flex flex-col items-center justify-center text-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#00d9ff]"
             >
               <span
-                style={activeSector ? { color: activeSector.color } : undefined}
-                className="font-hegarty text-[10px] sm:text-[11px] uppercase tracking-wider text-[#0c192c] dark:text-[#f0f7ff] leading-tight px-1"
+                className={`font-hegarty text-[10px] sm:text-[11px] uppercase tracking-wider leading-tight px-1 ${
+                  activeSector ? SECTOR_VISUALS[activeSector.id].accentText : 'text-[#0c192c] dark:text-[#f0f7ff]'
+                }`}
               >
                 {activeSector ? activeSector.shortLabel : t.techLoadout.allLabel}
               </span>
-              <span className="font-mono text-[10px] font-bold text-[#577399] dark:text-[#8fb0d8] mt-0.5">
+              <span className="font-mono text-[10px] font-bold text-[#3d5a80] dark:text-[#9eb9db] mt-0.5">
                 {activeSectorOrbitCount} {t.techLoadout.orbitUnit}
               </span>
             </button>
@@ -727,12 +765,10 @@ export const ViceLoadoutCard: React.FC = () => {
             ) : activeSector ? (
               <div className="space-y-2 text-left">
                 <div
-                  style={{ color: activeSector.color }}
-                  className="inline-flex items-center gap-1.5 font-space text-xs font-bold uppercase tracking-wider"
+                  className={`inline-flex items-center gap-1.5 font-space text-xs font-bold uppercase tracking-wider ${SECTOR_VISUALS[activeSector.id].accentText}`}
                 >
                   <span
-                    style={{ backgroundColor: activeSector.color }}
-                    className="w-2 h-2 rounded-full"
+                    className={`w-2 h-2 rounded-full ${SECTOR_VISUALS[activeSector.id].accentDot}`}
                   />
                   <span>{activeSector.label[language]}</span>
                 </div>
@@ -760,8 +796,8 @@ export const ViceLoadoutCard: React.FC = () => {
           </div>
 
           {/* Equipped Loadout Slots / Chips */}
-          <div className="rounded-2xl p-4 bg-white/90 dark:bg-[#091326]/90 sm:bg-white/65 sm:dark:bg-[#091326]/65 sm:backdrop-blur-md border border-white/70 dark:border-[#182b4a]/80 min-h-[118px] flex flex-col justify-between gap-2.5 transition-colors">
-            <div className="flex items-center justify-between text-[11px] font-space font-bold uppercase tracking-wider text-[#577399] dark:text-[#8fb0d8]">
+          <div className="rounded-2xl p-4 bg-white/92 dark:bg-[#091326]/92 sm:bg-white/82 sm:dark:bg-[#091326]/82 sm:backdrop-blur-md border border-white/80 dark:border-[#182b4a]/80 min-h-[118px] flex flex-col justify-between gap-2.5 transition-colors">
+            <div className="flex items-center justify-between text-[11px] font-space font-bold uppercase tracking-wider text-[#3d5a80] dark:text-[#9eb9db]">
               <span>{t.techLoadout.trayTitle}</span>
               <span>
                 {equippedItems.length}/{TECH_POND_ITEMS.length}
@@ -769,7 +805,7 @@ export const ViceLoadoutCard: React.FC = () => {
             </div>
 
             {equippedItems.length === 0 ? (
-              <p className="font-space text-xs text-[#647fa3] dark:text-[#6f8db5] m-0">
+              <p className="font-space text-xs text-[#425f85] dark:text-[#8faad0] m-0">
                 {t.techLoadout.trayPlaceholder}
               </p>
             ) : (
