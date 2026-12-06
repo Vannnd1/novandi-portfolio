@@ -117,17 +117,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </motion.div>
 
           {/* Narrative Bio Paragraph with Integrated Verified Social Channels */}
-          <motion.p
-            variants={heroItemVariants}
-            className="font-space text-base sm:text-lg text-[#0c192c] dark:text-[#f0f7ff] dark:[text-shadow:0_1px_8px_rgba(4,8,18,0.55)] font-normal leading-[1.8] max-w-[720px] m-0 rounded-2xl bg-[#f7fbff]/88 dark:bg-[#060d1b]/88 sm:bg-[#f7fbff]/76 sm:dark:bg-[#060d1b]/76 sm:backdrop-blur-[6px] border border-[#cfe2f5]/75 dark:border-[#1e355c]/70 px-4 py-3.5 sm:px-5 sm:py-4 shadow-xs transition-colors"
-          >
+          <div className="relative max-w-[720px]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-6 -inset-y-4 bg-[radial-gradient(ellipse_at_45%_50%,rgba(247,251,255,0.68)_0%,rgba(247,251,255,0.3)_55%,transparent_82%)] dark:bg-[radial-gradient(ellipse_at_45%_50%,rgba(5,10,22,0.62)_0%,rgba(5,10,22,0.28)_55%,transparent_82%)]"
+            />
+            <motion.p
+              variants={heroItemVariants}
+              className="relative font-space text-base sm:text-lg text-[#081324] dark:text-[#f8fbff] [text-shadow:0_1px_10px_rgba(247,251,255,0.9)] dark:[text-shadow:0_1px_2px_rgba(3,7,18,0.9),0_2px_16px_rgba(4,9,20,0.85)] font-medium leading-[1.8] m-0 transition-colors"
+            >
             <ScrambleText
               key={`before-${t.hero.leadBefore}`}
               text={t.hero.leadBefore}
               delay={120}
               duration={750}
             />{' '}
-            <span className="text-[#355478] dark:text-[#bdd6f2]">
+            <span className="text-[#28466b] dark:text-[#cce2fa]">
               <ScrambleText
                 key={`muted-${t.hero.leadMuted}`}
                 text={t.hero.leadMuted}
@@ -175,7 +180,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               tilt={1.8}
             />
             .
-          </motion.p>
+            </motion.p>
+          </div>
 
           {/* Primary Call-to-Actions with Magnetic Physics */}
           <motion.div variants={heroItemVariants} className="pt-2 flex flex-wrap items-center gap-4">
