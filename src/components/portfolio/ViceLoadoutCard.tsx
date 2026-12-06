@@ -485,9 +485,6 @@ export const ViceLoadoutCard: React.FC = () => {
             <Layers className="w-3.5 h-3.5 text-[#0284c7] dark:text-[#38bdf8]" />
             <span>{t.techLoadout.badge}</span>
           </span>
-          <span className="hidden md:inline-block font-space text-xs text-[#2c4466] dark:text-[#8fb0d8] font-medium">
-            {t.techLoadout.hint}
-          </span>
         </div>
 
         <div className="flex items-center gap-2">
