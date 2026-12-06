@@ -117,14 +117,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </motion.div>
 
           {/* Narrative Bio Paragraph with Integrated Verified Social Channels */}
-          <motion.p variants={heroItemVariants} className="font-space text-base sm:text-lg text-[#1e3554] dark:text-[#d2e4f8] font-normal leading-[1.8] max-w-[720px] m-0 transition-colors">
+          <motion.p
+            variants={heroItemVariants}
+            className="font-space text-base sm:text-lg text-[#0c192c] dark:text-[#f0f7ff] dark:[text-shadow:0_1px_8px_rgba(4,8,18,0.55)] font-normal leading-[1.8] max-w-[720px] m-0 rounded-2xl bg-[#f7fbff]/88 dark:bg-[#060d1b]/88 sm:bg-[#f7fbff]/76 sm:dark:bg-[#060d1b]/76 sm:backdrop-blur-[6px] border border-[#cfe2f5]/75 dark:border-[#1e355c]/70 px-4 py-3.5 sm:px-5 sm:py-4 shadow-xs transition-colors"
+          >
             <ScrambleText
               key={`before-${t.hero.leadBefore}`}
               text={t.hero.leadBefore}
               delay={120}
               duration={750}
             />{' '}
-            <span className="text-[#577399] dark:text-[#86a7cf]">
+            <span className="text-[#355478] dark:text-[#bdd6f2]">
               <ScrambleText
                 key={`muted-${t.hero.leadMuted}`}
                 text={t.hero.leadMuted}
