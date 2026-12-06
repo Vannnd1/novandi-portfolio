@@ -52,22 +52,16 @@ interface PointerState {
   hasClient: boolean;
 }
 
-interface HexCell {
-  bx: number;
-  by: number;
-  u: number;
-  v: number;
-  softMask: number;
-  organicDrift: number;
-}
-
-interface HexGrid {
-  cells: HexCell[];
-  pitchR: number;
-}
-
 const SQRT3 = Math.sqrt(3);
 const SQRT3_HALF = SQRT3 / 2;
+
+// Micro-honeycomb tile geometry: ~4.3px wide x 5.0px tall hexagons with ~0.55px seams.
+const HEX_PITCH_R = 2.5;
+const HEX_DRAW_R = HEX_PITCH_R - 0.32;
+const HEX_TILE_COLS = 12;
+const HEX_TILE_ROWS = 16; // Even row count keeps staggered honeycomb seamless vertically.
+const HEX_TILE_W = Math.round(HEX_TILE_COLS * SQRT3 * HEX_PITCH_R);
+const HEX_TILE_H = Math.round(HEX_TILE_ROWS * 1.5 * HEX_PITCH_R);
 
 const AURORA_CURTAINS: AuroraCurtainSpec[] = [
   {
@@ -148,25 +142,32 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
   },
 ];
 
-// Tightly packed honeycomb hexagon aurora palette:
-// [0]: subtle resting full-card hexagons
-// [1..2]: soft cobalt/blue aurora wave tiers
-// [3..4]: calm teal/cyan aurora wave tiers
-const DARK_HEX_STYLES = [
-  'rgba(125, 175, 235, 0.065)',
-  'rgba(96, 165, 250, 0.14)',
-  'rgba(125, 211, 252, 0.23)',
-  'rgba(45, 212, 191, 0.17)',
-  'rgba(103, 232, 249, 0.27)',
-] as const;
+interface AuroraFieldPalette {
+  base: string;
+  cobalt: string;
+  teal: string;
+  aqua: string;
+  mist: string;
+  pointer: string;
+}
 
-const LIGHT_HEX_STYLES = [
-  'rgba(37, 99, 235, 0.045)',
-  'rgba(37, 99, 235, 0.1)',
-  'rgba(2, 132, 199, 0.17)',
-  'rgba(13, 148, 136, 0.12)',
-  'rgba(8, 145, 178, 0.2)',
-] as const;
+const DARK_FIELD_PALETTE: AuroraFieldPalette = {
+  base: 'rgba(125, 175, 235, 0.075)',
+  cobalt: 'rgba(96, 165, 250, 0.24)',
+  teal: 'rgba(45, 212, 191, 0.26)',
+  aqua: 'rgba(103, 232, 249, 0.23)',
+  mist: 'rgba(125, 211, 252, 0.1)',
+  pointer: 'rgba(103, 232, 249, 0.22)',
+};
+
+const LIGHT_FIELD_PALETTE: AuroraFieldPalette = {
+  base: 'rgba(37, 99, 235, 0.05)',
+  cobalt: 'rgba(37, 99, 235, 0.16)',
+  teal: 'rgba(13, 148, 136, 0.18)',
+  aqua: 'rgba(8, 145, 178, 0.16)',
+  mist: 'rgba(2, 132, 199, 0.07)',
+  pointer: 'rgba(2, 132, 199, 0.15)',
+};
 
 function createAuroraCurtains(width: number, height: number): AuroraCurtainState[] {
   return AURORA_CURTAINS.map((spec, idx) => {
@@ -192,44 +193,66 @@ function createAuroraCurtains(width: number, height: number): AuroraCurtainState
   });
 }
 
-function createHexGrid(width: number, height: number, isCoarsePointer: boolean): HexGrid {
-  if (width <= 0 || height <= 0) return { cells: [], pitchR: 0 };
+function createHexPattern(ctx: CanvasRenderingContext2D, dpr: number): CanvasPattern | null {
+  const tileCanvas = document.createElement('canvas');
+  tileCanvas.width = Math.max(1, Math.round(HEX_TILE_W * dpr));
+  tileCanvas.height = Math.max(1, Math.round(HEX_TILE_H * dpr));
 
-  const minPitch = isCoarsePointer ? 8.2 : 6.4;
-  const maxCells = isCoarsePointer ? 1500 : 5200;
-  const areaPerHex = 1.5 * SQRT3 * minPitch * minPitch;
-  const pitchR =
-    width * height <= areaPerHex * maxCells
-      ? minPitch
-      : Math.sqrt((width * height) / (1.5 * SQRT3 * maxCells));
+  const tileCtx = tileCanvas.getContext('2d');
+  if (!tileCtx) return null;
 
-  const stepX = SQRT3 * pitchR;
-  const stepY = 1.5 * pitchR;
-  const cols = Math.ceil(width / stepX) + 2;
-  const rows = Math.ceil(height / stepY) + 1;
+  const scaleX = tileCanvas.width / HEX_TILE_W;
+  const scaleY = tileCanvas.height / HEX_TILE_H;
+  tileCtx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
 
-  const cells: HexCell[] = [];
-  for (let r = 0; r < rows; r++) {
-    const by = r * stepY;
-    const v = Math.min(1, Math.max(0, by / height));
-    // Softly calm the upper sky edge while keeping dense hexagons full edge-to-edge across the box.
-    const topCalm = 0.52 + 0.48 * Math.min(1, v / 0.25);
-    const stagger = r % 2 === 1 ? -stepX * 0.5 : 0;
+  const stepX = HEX_TILE_W / HEX_TILE_COLS;
+  const stepY = HEX_TILE_H / HEX_TILE_ROWS;
+  const dx = HEX_DRAW_R * SQRT3_HALF;
+  const dy = HEX_DRAW_R * 0.5;
 
-    for (let c = 0; c < cols; c++) {
-      const bx = c * stepX + stagger;
-      const u = Math.min(1, Math.max(0, bx / width));
-      cells.push({
-        bx,
-        by,
-        u,
-        v,
-        softMask: topCalm,
-        organicDrift: Math.random() * Math.PI * 2,
-      });
+  tileCtx.fillStyle = '#000';
+  tileCtx.beginPath();
+  for (let r = -1; r <= HEX_TILE_ROWS; r++) {
+    const cy = r * stepY;
+    const stagger = (r & 1) === 1 ? -stepX * 0.5 : 0;
+    for (let c = -1; c <= HEX_TILE_COLS + 1; c++) {
+      const cx = c * stepX + stagger;
+      tileCtx.moveTo(cx, cy - HEX_DRAW_R);
+      tileCtx.lineTo(cx + dx, cy - dy);
+      tileCtx.lineTo(cx + dx, cy + dy);
+      tileCtx.lineTo(cx, cy + HEX_DRAW_R);
+      tileCtx.lineTo(cx - dx, cy + dy);
+      tileCtx.lineTo(cx - dx, cy - dy);
+      tileCtx.closePath();
     }
   }
-  return { cells, pitchR };
+  tileCtx.fill();
+
+  const pattern = ctx.createPattern(tileCanvas, 'repeat');
+  if (pattern && typeof DOMMatrix !== 'undefined' && typeof pattern.setTransform === 'function') {
+    pattern.setTransform(new DOMMatrix().scale(1 / scaleX, 1 / scaleY));
+  }
+  return pattern;
+}
+
+function drawEllipticalGlow(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  color: string
+) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(rx, ry);
+  const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  grad.addColorStop(0, color);
+  grad.addColorStop(0.6, color.replace(/[\d.]+\)$/, (m) => `${(parseFloat(m) * 0.35).toFixed(3)})`));
+  grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(-1, -1, 2, 2);
+  ctx.restore();
 }
 
 function applyCurtainTransform(curtain: AuroraCurtainState, el: HTMLDivElement | null) {
@@ -318,106 +341,69 @@ function drawAuroraHexMesh(
   width: number,
   height: number,
   elapsed: number,
-  hexGrid: HexGrid,
+  hexPattern: CanvasPattern | null,
   curtains: AuroraCurtainState[],
   pointer: PointerState,
-  buckets: number[][],
   isDark: boolean
 ) {
+  ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(0, 0, width, height);
-  const { cells, pitchR } = hexGrid;
-  if (width <= 0 || height <= 0 || cells.length === 0 || pitchR <= 0) return;
+  if (width <= 0 || height <= 0 || !hexPattern) return;
 
-  for (let b = 0; b < buckets.length; b++) {
-    buckets[b].length = 0;
-  }
+  const palette = isDark ? DARK_FIELD_PALETTE : LIGHT_FIELD_PALETTE;
+  ctx.fillStyle = palette.base;
+  ctx.fillRect(0, 0, width, height);
 
   const cobaltCurtain = curtains[0];
   const tealCurtain = curtains[1];
   const aquaCurtain = curtains[2];
 
-  const invCobaltW = 1 / Math.max(100, width * 0.34);
-  const invCobaltH = 1 / Math.max(80, height * 0.42);
-  const invTealW = 1 / Math.max(90, width * 0.24);
-  const invTealH = 1 / Math.max(90, height * 0.48);
-  const invAquaW = 1 / Math.max(100, width * 0.32);
-  const invAquaH = 1 / Math.max(80, height * 0.4);
+  drawEllipticalGlow(
+    ctx,
+    cobaltCurtain.x,
+    cobaltCurtain.y,
+    Math.max(120, width * 0.38),
+    Math.max(95, height * 0.46),
+    palette.cobalt
+  );
+  drawEllipticalGlow(
+    ctx,
+    tealCurtain.x,
+    tealCurtain.y,
+    Math.max(105, width * 0.28),
+    Math.max(105, height * 0.52),
+    palette.teal
+  );
+  drawEllipticalGlow(
+    ctx,
+    aquaCurtain.x,
+    aquaCurtain.y,
+    Math.max(115, width * 0.34),
+    Math.max(95, height * 0.42),
+    palette.aqua
+  );
 
-  // Tight honeycomb insets (~0.7px - 1.0px seam between adjacent hex edges) so tiles stay crisp without overlapping.
-  const baseR = pitchR - 0.6;
-  const midR = pitchR - 0.5;
-  const peakR = pitchR - 0.4;
+  // Broad slow drifting mist wave so distant patches subtly swell and fade.
+  const mistX = width * (0.5 + 0.34 * Math.sin(elapsed * 0.14));
+  const mistY = height * (0.52 + 0.22 * Math.cos(elapsed * 0.11));
+  drawEllipticalGlow(ctx, mistX, mistY, width * 0.36, height * 0.42, palette.mist);
 
-  for (let i = 0; i < cells.length; i++) {
-    const cell = cells[i];
-    const x = cell.bx;
-    const y = cell.by;
-
-    const dxCobalt = (x - cobaltCurtain.x) * invCobaltW;
-    const dyCobalt = (y - cobaltCurtain.y) * invCobaltH;
-    const dxTeal = (x - tealCurtain.x) * invTealW;
-    const dyTeal = (y - tealCurtain.y) * invTealH;
-    const dxAqua = (x - aquaCurtain.x) * invAquaW;
-    const dyAqua = (y - aquaCurtain.y) * invAquaH;
-
-    const cobaltGlow = Math.exp(-(dxCobalt * dxCobalt + dyCobalt * dyCobalt) * 1.35);
-    const tealGlow = Math.max(
-      Math.exp(-(dxTeal * dxTeal + dyTeal * dyTeal) * 1.65),
-      Math.exp(-(dxAqua * dxAqua + dyAqua * dyAqua) * 1.4) * 0.78
-    );
-
-    // Broad calm drifting mist modulation so patches of hexagons gently swell and fade together.
-    const mistWave =
-      0.5 +
-      0.5 *
-        Math.sin(
-          cell.u * 3.8 - elapsed * 0.14 + Math.cos(cell.v * 3.1 + elapsed * 0.11) + cell.organicDrift * 0.12
-        );
-
-    let pointerSoftGlow = 0;
-    if (pointer.active) {
-      const dx = x - pointer.x;
-      const dy = y - pointer.y;
-      pointerSoftGlow = Math.exp(-(dx * dx + dy * dy) / (155 * 155)) * 0.24;
-    }
-
-    const combined =
-      cell.softMask * (Math.max(cobaltGlow * 0.78, tealGlow) * 0.72 + mistWave * 0.24 + pointerSoftGlow);
-
-    if (combined < 0.27) {
-      buckets[0].push(x, y);
-    } else if (tealGlow + pointerSoftGlow * 0.6 > cobaltGlow * 0.85) {
-      buckets[combined >= 0.56 ? 4 : 3].push(x, y);
-    } else {
-      buckets[combined >= 0.52 ? 2 : 1].push(x, y);
-    }
+  if (pointer.active) {
+    drawEllipticalGlow(ctx, pointer.x, pointer.y, 155, 155, palette.pointer);
   }
 
-  const styles = isDark ? DARK_HEX_STYLES : LIGHT_HEX_STYLES;
-  const radii = [baseR, midR, peakR, midR, peakR];
+  // Softly calm the upper edge, then mask everything through the micro-honeycomb pattern.
+  ctx.globalCompositeOperation = 'destination-in';
+  const topCalmMask = ctx.createLinearGradient(0, 0, 0, height);
+  topCalmMask.addColorStop(0, 'rgba(0, 0, 0, 0.52)');
+  topCalmMask.addColorStop(0.25, 'rgba(0, 0, 0, 1)');
+  topCalmMask.addColorStop(1, 'rgba(0, 0, 0, 1)');
+  ctx.fillStyle = topCalmMask;
+  ctx.fillRect(0, 0, width, height);
 
-  for (let b = 0; b < buckets.length; b++) {
-    const pts = buckets[b];
-    if (pts.length === 0) continue;
-
-    const r = radii[b];
-    const dx = r * SQRT3_HALF;
-    const dy = r * 0.5;
-    ctx.fillStyle = styles[b];
-    ctx.beginPath();
-    for (let i = 0; i < pts.length; i += 2) {
-      const cx = pts[i];
-      const cy = pts[i + 1];
-      ctx.moveTo(cx, cy - r);
-      ctx.lineTo(cx + dx, cy - dy);
-      ctx.lineTo(cx + dx, cy + dy);
-      ctx.lineTo(cx, cy + r);
-      ctx.lineTo(cx - dx, cy + dy);
-      ctx.lineTo(cx - dx, cy - dy);
-      ctx.closePath();
-    }
-    ctx.fill();
-  }
+  ctx.fillStyle = hexPattern;
+  ctx.fillRect(0, 0, width, height);
+  ctx.globalCompositeOperation = 'source-over';
 }
 
 export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ className = '' }) => {
@@ -441,19 +427,23 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
 
     let { width, height } = getSize();
     const curtains = createAuroraCurtains(width, height);
-    let hexGrid = createHexGrid(width, height, isCoarsePointer);
     const activeCount = isCoarsePointer ? 3 : curtains.length;
-    const hexBuckets: number[][] = [[], [], [], [], []];
     const ctx = canvasRef.current?.getContext('2d') ?? null;
+    let hexPattern: CanvasPattern | null = null;
+    let patternDpr = 0;
 
     const syncCanvasSize = () => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1 : 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       if (ctx) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!hexPattern || patternDpr !== dpr) {
+          hexPattern = createHexPattern(ctx, dpr);
+          patternDpr = dpr;
+        }
       }
     };
 
@@ -490,10 +480,9 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
           width,
           height,
           elapsedNow,
-          hexGrid,
+          hexPattern,
           curtains,
           pointer,
-          hexBuckets,
           isDark
         );
       }
@@ -519,7 +508,6 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       height = next.height;
       syncCanvasSize();
       refreshBounds();
-      hexGrid = createHexGrid(width, height, isCoarsePointer);
       for (let i = 0; i < curtains.length; i++) {
         curtains[i].x = Math.min(width, Math.max(0, curtains[i].x));
         curtains[i].y = Math.min(height, Math.max(0, curtains[i].y));

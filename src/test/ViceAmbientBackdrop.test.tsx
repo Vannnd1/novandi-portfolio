@@ -79,15 +79,18 @@ describe('ViceAmbientBackdrop', () => {
     expect(tealNode.style.transform).toContain('skewX(');
   });
 
-  it('draws a tightly packed honeycomb of hexagons onto the canvas when 2D context is available', () => {
+  it('draws a micro-packed honeycomb of tiny hexagons onto the canvas when 2D context is available', () => {
     const { stepFrames } = installMockRaf();
     const arcSpy = vi.fn();
     const moveToSpy = vi.fn();
     const lineToSpy = vi.fn();
     const closePathSpy = vi.fn();
     const fillSpy = vi.fn();
+    const fillRectSpy = vi.fn();
     const clearRectSpy = vi.fn();
     const setTransformSpy = vi.fn();
+    const createPatternSpy = vi.fn(() => ({}) as CanvasPattern);
+    const mockGradient = () => ({ addColorStop: vi.fn() }) as unknown as CanvasGradient;
 
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
       () =>
@@ -99,7 +102,16 @@ describe('ViceAmbientBackdrop', () => {
           closePath: closePathSpy,
           arc: arcSpy,
           fill: fillSpy,
+          fillRect: fillRectSpy,
+          save: vi.fn(),
+          restore: vi.fn(),
+          translate: vi.fn(),
+          scale: vi.fn(),
+          createPattern: createPatternSpy,
+          createRadialGradient: vi.fn(mockGradient),
+          createLinearGradient: vi.fn(mockGradient),
           setTransform: setTransformSpy,
+          globalCompositeOperation: 'source-over',
           fillStyle: '',
         }) as unknown as CanvasRenderingContext2D
     );
@@ -113,19 +125,22 @@ describe('ViceAmbientBackdrop', () => {
     expect(setTransformSpy).toHaveBeenCalled();
     expect(clearRectSpy).toHaveBeenCalled();
     expect(arcSpy).not.toHaveBeenCalled();
-    expect(moveToSpy.mock.calls.length).toBeGreaterThan(2000);
-    // Each hexagon has 1 moveTo + 5 lineTo + 1 closePath
+    expect(createPatternSpy).toHaveBeenCalledTimes(1);
+    expect(moveToSpy.mock.calls.length).toBeGreaterThan(100);
+    // Each hexagon in the tile pattern has 1 moveTo + 5 lineTo + 1 closePath
     expect(lineToSpy.mock.calls.length).toBe(moveToSpy.mock.calls.length * 5);
     expect(closePathSpy.mock.calls.length).toBe(moveToSpy.mock.calls.length);
-    // Verify tight honeycomb hexagon height (2 * r >= 11px for ~6.4px pitch with <= 0.6px inset)
+    // Verify micro-hexagon height (2 * r < 5px)
     const firstMoveY = moveToSpy.mock.calls[0][1] as number;
     const fourthVertexY = lineToSpy.mock.calls[2][1] as number;
-    expect(fourthVertexY - firstMoveY).toBeGreaterThanOrEqual(11);
+    expect(fourthVertexY - firstMoveY).toBeLessThan(5);
+    expect(fourthVertexY - firstMoveY).toBeGreaterThan(3.5);
     expect(fillSpy).toHaveBeenCalled();
+    expect(fillRectSpy).toHaveBeenCalled();
 
-    const callsBefore = moveToSpy.mock.calls.length;
+    const fillRectsBefore = fillRectSpy.mock.calls.length;
     stepFrames(5, 40);
-    expect(moveToSpy.mock.calls.length).toBeGreaterThan(callsBefore);
+    expect(fillRectSpy.mock.calls.length).toBeGreaterThan(fillRectsBefore);
   });
 
   it('handles mouse and touch pointer events gently without locking curtains to cursor', () => {
