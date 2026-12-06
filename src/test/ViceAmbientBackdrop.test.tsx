@@ -79,10 +79,12 @@ describe('ViceAmbientBackdrop', () => {
     expect(tealNode.style.transform).toContain('skewX(');
   });
 
-  it('draws dense, larger randomly glowing circles onto the canvas when 2D context is available', () => {
+  it('draws a tightly packed honeycomb of hexagons onto the canvas when 2D context is available', () => {
     const { stepFrames } = installMockRaf();
     const arcSpy = vi.fn();
     const moveToSpy = vi.fn();
+    const lineToSpy = vi.fn();
+    const closePathSpy = vi.fn();
     const fillSpy = vi.fn();
     const clearRectSpy = vi.fn();
     const setTransformSpy = vi.fn();
@@ -93,6 +95,8 @@ describe('ViceAmbientBackdrop', () => {
           clearRect: clearRectSpy,
           beginPath: vi.fn(),
           moveTo: moveToSpy,
+          lineTo: lineToSpy,
+          closePath: closePathSpy,
           arc: arcSpy,
           fill: fillSpy,
           setTransform: setTransformSpy,
@@ -108,15 +112,20 @@ describe('ViceAmbientBackdrop', () => {
 
     expect(setTransformSpy).toHaveBeenCalled();
     expect(clearRectSpy).toHaveBeenCalled();
-    expect(moveToSpy).toHaveBeenCalled();
-    expect(arcSpy.mock.calls.length).toBeGreaterThan(200);
-    // Circle radii should be >= 1.8px (larger round dots rather than 1.5px square specks)
-    expect(arcSpy.mock.calls.every((args) => args[2] >= 1.8)).toBe(true);
+    expect(arcSpy).not.toHaveBeenCalled();
+    expect(moveToSpy.mock.calls.length).toBeGreaterThan(2000);
+    // Each hexagon has 1 moveTo + 5 lineTo + 1 closePath
+    expect(lineToSpy.mock.calls.length).toBe(moveToSpy.mock.calls.length * 5);
+    expect(closePathSpy.mock.calls.length).toBe(moveToSpy.mock.calls.length);
+    // Verify tight honeycomb hexagon height (2 * r >= 11px for ~6.4px pitch with <= 0.6px inset)
+    const firstMoveY = moveToSpy.mock.calls[0][1] as number;
+    const fourthVertexY = lineToSpy.mock.calls[2][1] as number;
+    expect(fourthVertexY - firstMoveY).toBeGreaterThanOrEqual(11);
     expect(fillSpy).toHaveBeenCalled();
 
-    const callsBefore = arcSpy.mock.calls.length;
+    const callsBefore = moveToSpy.mock.calls.length;
     stepFrames(5, 40);
-    expect(arcSpy.mock.calls.length).toBeGreaterThan(callsBefore);
+    expect(moveToSpy.mock.calls.length).toBeGreaterThan(callsBefore);
   });
 
   it('handles mouse and touch pointer events gently without locking curtains to cursor', () => {

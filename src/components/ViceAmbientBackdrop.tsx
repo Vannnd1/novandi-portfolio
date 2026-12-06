@@ -52,7 +52,7 @@ interface PointerState {
   hasClient: boolean;
 }
 
-interface DotCell {
+interface HexCell {
   bx: number;
   by: number;
   u: number;
@@ -60,6 +60,14 @@ interface DotCell {
   softMask: number;
   organicDrift: number;
 }
+
+interface HexGrid {
+  cells: HexCell[];
+  pitchR: number;
+}
+
+const SQRT3 = Math.sqrt(3);
+const SQRT3_HALF = SQRT3 / 2;
 
 const AURORA_CURTAINS: AuroraCurtainSpec[] = [
   {
@@ -140,24 +148,24 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
   },
 ];
 
-// Calm, understated aurora circle palette:
-// [0]: subtle resting full-card dots
+// Tightly packed honeycomb hexagon aurora palette:
+// [0]: subtle resting full-card hexagons
 // [1..2]: soft cobalt/blue aurora wave tiers
 // [3..4]: calm teal/cyan aurora wave tiers
-const DARK_DOT_STYLES = [
-  'rgba(125, 175, 235, 0.075)',
-  'rgba(96, 165, 250, 0.17)',
-  'rgba(125, 211, 252, 0.28)',
-  'rgba(45, 212, 191, 0.2)',
-  'rgba(103, 232, 249, 0.34)',
+const DARK_HEX_STYLES = [
+  'rgba(125, 175, 235, 0.065)',
+  'rgba(96, 165, 250, 0.14)',
+  'rgba(125, 211, 252, 0.23)',
+  'rgba(45, 212, 191, 0.17)',
+  'rgba(103, 232, 249, 0.27)',
 ] as const;
 
-const LIGHT_DOT_STYLES = [
-  'rgba(37, 99, 235, 0.055)',
-  'rgba(37, 99, 235, 0.12)',
-  'rgba(2, 132, 199, 0.21)',
-  'rgba(13, 148, 136, 0.14)',
-  'rgba(8, 145, 178, 0.24)',
+const LIGHT_HEX_STYLES = [
+  'rgba(37, 99, 235, 0.045)',
+  'rgba(37, 99, 235, 0.1)',
+  'rgba(2, 132, 199, 0.17)',
+  'rgba(13, 148, 136, 0.12)',
+  'rgba(8, 145, 178, 0.2)',
 ] as const;
 
 function createAuroraCurtains(width: number, height: number): AuroraCurtainState[] {
@@ -184,26 +192,33 @@ function createAuroraCurtains(width: number, height: number): AuroraCurtainState
   });
 }
 
-function createDotGrid(width: number, height: number, isCoarsePointer: boolean): DotCell[] {
-  if (width <= 0 || height <= 0) return [];
+function createHexGrid(width: number, height: number, isCoarsePointer: boolean): HexGrid {
+  if (width <= 0 || height <= 0) return { cells: [], pitchR: 0 };
 
-  const spacing = isCoarsePointer ? 12.5 : 10;
-  const cols = Math.min(isCoarsePointer ? 36 : 112, Math.max(12, Math.ceil(width / spacing) + 1));
-  const rows = Math.min(isCoarsePointer ? 34 : 56, Math.max(8, Math.ceil(height / spacing) + 1));
-  const stepX = cols > 1 ? width / (cols - 1) : width;
-  const stepY = rows > 1 ? height / (rows - 1) : height;
+  const minPitch = isCoarsePointer ? 8.2 : 6.4;
+  const maxCells = isCoarsePointer ? 1500 : 5200;
+  const areaPerHex = 1.5 * SQRT3 * minPitch * minPitch;
+  const pitchR =
+    width * height <= areaPerHex * maxCells
+      ? minPitch
+      : Math.sqrt((width * height) / (1.5 * SQRT3 * maxCells));
 
-  const cells: DotCell[] = [];
+  const stepX = SQRT3 * pitchR;
+  const stepY = 1.5 * pitchR;
+  const cols = Math.ceil(width / stepX) + 2;
+  const rows = Math.ceil(height / stepY) + 1;
+
+  const cells: HexCell[] = [];
   for (let r = 0; r < rows; r++) {
-    const v = rows > 1 ? r / (rows - 1) : 0.5;
-    // Softly calm the upper sky edge while keeping dense circles full edge-to-edge across the box.
-    const topCalm = 0.52 + 0.48 * Math.min(1, v / 0.25);
-    const stagger = (r % 2) * (stepX * 0.5) - stepX * 0.25;
     const by = r * stepY;
+    const v = Math.min(1, Math.max(0, by / height));
+    // Softly calm the upper sky edge while keeping dense hexagons full edge-to-edge across the box.
+    const topCalm = 0.52 + 0.48 * Math.min(1, v / 0.25);
+    const stagger = r % 2 === 1 ? -stepX * 0.5 : 0;
 
     for (let c = 0; c < cols; c++) {
-      const u = cols > 1 ? c / (cols - 1) : 0.5;
       const bx = c * stepX + stagger;
+      const u = Math.min(1, Math.max(0, bx / width));
       cells.push({
         bx,
         by,
@@ -214,7 +229,7 @@ function createDotGrid(width: number, height: number, isCoarsePointer: boolean):
       });
     }
   }
-  return cells;
+  return { cells, pitchR };
 }
 
 function applyCurtainTransform(curtain: AuroraCurtainState, el: HTMLDivElement | null) {
@@ -298,20 +313,20 @@ function updateAuroraCurtain(
   curtain.opacity += (targetOpacity - curtain.opacity) * shapeBlend;
 }
 
-function drawAuroraDotMesh(
+function drawAuroraHexMesh(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
   elapsed: number,
-  cells: DotCell[],
+  hexGrid: HexGrid,
   curtains: AuroraCurtainState[],
   pointer: PointerState,
   buckets: number[][],
-  isCoarsePointer: boolean,
   isDark: boolean
 ) {
   ctx.clearRect(0, 0, width, height);
-  if (width <= 0 || height <= 0 || cells.length === 0) return;
+  const { cells, pitchR } = hexGrid;
+  if (width <= 0 || height <= 0 || cells.length === 0 || pitchR <= 0) return;
 
   for (let b = 0; b < buckets.length; b++) {
     buckets[b].length = 0;
@@ -328,20 +343,15 @@ function drawAuroraDotMesh(
   const invAquaW = 1 / Math.max(100, width * 0.32);
   const invAquaH = 1 / Math.max(80, height * 0.4);
 
-  const baseR = isCoarsePointer ? 1.85 : 1.95;
-  const midR = isCoarsePointer ? 2.05 : 2.15;
-  const peakR = isCoarsePointer ? 2.25 : 2.35;
-  const waveAmpY = height * 0.02;
-  const waveAmpX = width * 0.006;
+  // Tight honeycomb insets (~0.7px - 1.0px seam between adjacent hex edges) so tiles stay crisp without overlapping.
+  const baseR = pitchR - 0.6;
+  const midR = pitchR - 0.5;
+  const peakR = pitchR - 0.4;
 
   for (let i = 0; i < cells.length; i++) {
     const cell = cells[i];
-    // Slow, relaxed undulation like gentle aurora silk drifting across the full box.
-    const x = cell.bx + Math.sin(cell.v * 3.6 + elapsed * 0.16 + cell.u * 2.4) * waveAmpX;
-    const y =
-      cell.by +
-      Math.sin(cell.u * 4.8 + elapsed * 0.15 + cell.v * 1.6) * waveAmpY +
-      Math.cos(cell.u * 7.2 - elapsed * 0.11 + cell.v * 2.1) * (waveAmpY * 0.45);
+    const x = cell.bx;
+    const y = cell.by;
 
     const dxCobalt = (x - cobaltCurtain.x) * invCobaltW;
     const dyCobalt = (y - cobaltCurtain.y) * invCobaltH;
@@ -356,7 +366,7 @@ function drawAuroraDotMesh(
       Math.exp(-(dxAqua * dxAqua + dyAqua * dyAqua) * 1.4) * 0.78
     );
 
-    // Broad calm drifting mist modulation so patches of circles gently swell and fade together.
+    // Broad calm drifting mist modulation so patches of hexagons gently swell and fade together.
     const mistWave =
       0.5 +
       0.5 *
@@ -383,7 +393,7 @@ function drawAuroraDotMesh(
     }
   }
 
-  const styles = isDark ? DARK_DOT_STYLES : LIGHT_DOT_STYLES;
+  const styles = isDark ? DARK_HEX_STYLES : LIGHT_HEX_STYLES;
   const radii = [baseR, midR, peakR, midR, peakR];
 
   for (let b = 0; b < buckets.length; b++) {
@@ -391,13 +401,20 @@ function drawAuroraDotMesh(
     if (pts.length === 0) continue;
 
     const r = radii[b];
+    const dx = r * SQRT3_HALF;
+    const dy = r * 0.5;
     ctx.fillStyle = styles[b];
     ctx.beginPath();
     for (let i = 0; i < pts.length; i += 2) {
       const cx = pts[i];
       const cy = pts[i + 1];
-      ctx.moveTo(cx + r, cy);
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.moveTo(cx, cy - r);
+      ctx.lineTo(cx + dx, cy - dy);
+      ctx.lineTo(cx + dx, cy + dy);
+      ctx.lineTo(cx, cy + r);
+      ctx.lineTo(cx - dx, cy + dy);
+      ctx.lineTo(cx - dx, cy - dy);
+      ctx.closePath();
     }
     ctx.fill();
   }
@@ -424,9 +441,9 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
 
     let { width, height } = getSize();
     const curtains = createAuroraCurtains(width, height);
-    let dotCells = createDotGrid(width, height, isCoarsePointer);
+    let hexGrid = createHexGrid(width, height, isCoarsePointer);
     const activeCount = isCoarsePointer ? 3 : curtains.length;
-    const dotBuckets: number[][] = [[], [], [], [], []];
+    const hexBuckets: number[][] = [[], [], [], [], []];
     const ctx = canvasRef.current?.getContext('2d') ?? null;
 
     const syncCanvasSize = () => {
@@ -468,16 +485,15 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       }
       if (ctx) {
         const isDark = document.documentElement.classList.contains('dark');
-        drawAuroraDotMesh(
+        drawAuroraHexMesh(
           ctx,
           width,
           height,
           elapsedNow,
-          dotCells,
+          hexGrid,
           curtains,
           pointer,
-          dotBuckets,
-          isCoarsePointer,
+          hexBuckets,
           isDark
         );
       }
@@ -503,7 +519,7 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       height = next.height;
       syncCanvasSize();
       refreshBounds();
-      dotCells = createDotGrid(width, height, isCoarsePointer);
+      hexGrid = createHexGrid(width, height, isCoarsePointer);
       for (let i = 0; i < curtains.length; i++) {
         curtains[i].x = Math.min(width, Math.max(0, curtains[i].x));
         curtains[i].y = Math.min(height, Math.max(0, curtains[i].y));
