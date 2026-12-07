@@ -58,14 +58,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative w-full -mt-[73px] pt-[73px] bg-[#f7fbff] dark:bg-[#081020] shadow-[0_6px_32px_rgba(14,165,233,0.06)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.55)] overflow-hidden transition-colors">
-      {/* Interactive Aurora Borealis Backdrop inside Profile Section */}
-      <ViceAmbientBackdrop />
+    <section className="relative w-full -mt-[73px] pt-[73px] bg-gradient-to-b from-[#f7fbff] via-[#f7fbff]/65 to-transparent dark:from-[#081020] dark:via-[#081020]/75 dark:to-transparent overflow-hidden transition-colors">
+      {/* Interactive Aurora Borealis Backdrop & Horizon that dissolve softly toward the bottom */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          maskImage: 'linear-gradient(to bottom, black 54%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 54%, transparent 100%)',
+        }}
+      >
+        <ViceAmbientBackdrop />
 
-      {/* Subtle Northern Horizon & Pine Ridge softly framing the aurora sky */}
-      <ViceHorizonSilhouette className="absolute inset-x-0 bottom-0 h-44 sm:h-56 z-0 opacity-50 dark:opacity-80" />
+        {/* Subtle Northern Horizon & Pine Ridge softly framing the aurora sky */}
+        <ViceHorizonSilhouette className="absolute inset-x-0 bottom-0 h-44 sm:h-56 z-0 opacity-50 dark:opacity-80" />
+      </div>
 
-      <div className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10 py-8 sm:py-10 lg:py-12 xl:py-14">
+      <div className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10 pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20 xl:pt-14 xl:pb-20">
       <motion.div
         variants={heroContainerVariants}
         initial={shouldReduceMotion ? false : 'hidden'}

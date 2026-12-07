@@ -60,8 +60,8 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     colorClass: 'vice-aurora-cobalt',
     defaultW: 540,
     defaultH: 420,
-    initXRatio: 0.34,
-    initYRatio: 0.62,
+    initXRatio: 0.18,
+    initYRatio: 0.34,
     baseOpacity: 0.56,
     opacitySwing: 0.1,
     swaySpeedX: 13,
@@ -78,8 +78,8 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     colorClass: 'vice-aurora-teal',
     defaultW: 360,
     defaultH: 460,
-    initXRatio: 0.72,
-    initYRatio: 0.56,
+    initXRatio: 0.82,
+    initYRatio: 0.38,
     baseOpacity: 0.6,
     opacitySwing: 0.12,
     swaySpeedX: 15,
@@ -97,7 +97,7 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     defaultW: 460,
     defaultH: 380,
     initXRatio: 0.52,
-    initYRatio: 0.48,
+    initYRatio: 0.68,
     baseOpacity: 0.52,
     opacitySwing: 0.1,
     swaySpeedX: 12,
@@ -114,8 +114,8 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     colorClass: 'vice-aurora-violet',
     defaultW: 420,
     defaultH: 360,
-    initXRatio: 0.24,
-    initYRatio: 0.48,
+    initXRatio: 0.28,
+    initYRatio: 0.64,
     baseOpacity: 0.46,
     opacitySwing: 0.1,
     swaySpeedX: 11,
@@ -152,10 +152,18 @@ const LIGHT_FIELD_PALETTE: AuroraFieldPalette = {
   mist: 'rgba(2, 132, 199, 0.07)',
 };
 
+function getScaledSpeeds(spec: AuroraCurtainSpec, width: number, height: number) {
+  return {
+    speedX: Math.max(spec.swaySpeedX, width * 0.036),
+    speedY: Math.max(spec.swaySpeedY, height * 0.045),
+  };
+}
+
 function createAuroraCurtains(width: number, height: number): AuroraCurtainState[] {
   return AURORA_CURTAINS.map((spec, idx) => {
     const jitter = (Math.random() - 0.5) * 0.08;
     const phaseOffset = Math.random() * Math.PI * 2;
+    const { speedX, speedY } = getScaledSpeeds(spec, width, height);
     return {
       spec,
       hw: spec.defaultW / 2,
@@ -164,8 +172,8 @@ function createAuroraCurtains(width: number, height: number): AuroraCurtainState
       y: height * (spec.initYRatio + jitter * 0.5),
       vx: 0,
       vy: 0,
-      targetVx: (Math.random() - 0.5) * spec.swaySpeedX,
-      targetVy: (Math.random() - 0.5) * spec.swaySpeedY,
+      targetVx: (Math.random() - 0.5) * speedX,
+      targetVy: (Math.random() - 0.5) * speedY,
       nextWanderAt: 2.5 + idx * 1.1 + Math.random() * 3.0,
       phaseOffset,
       skewDeg: spec.baseSkew,
@@ -255,28 +263,29 @@ function updateAuroraCurtain(
 ) {
   const { spec } = curtain;
   const p = spec.phase + curtain.phaseOffset;
+  const { speedX, speedY } = getScaledSpeeds(spec, width, height);
 
   if (elapsed >= curtain.nextWanderAt) {
-    curtain.targetVx = (Math.random() - 0.5) * spec.swaySpeedX * 1.3;
-    curtain.targetVy = (Math.random() - 0.5) * spec.swaySpeedY * 1.2;
+    curtain.targetVx = (Math.random() - 0.5) * speedX * 1.3;
+    curtain.targetVy = (Math.random() - 0.5) * speedY * 1.2;
     curtain.nextWanderAt = elapsed + 3.6 + Math.random() * 4.4;
   }
 
   let desiredVx =
     curtain.targetVx +
-    Math.sin(elapsed * spec.freqX + p) * spec.swaySpeedX +
-    Math.cos(elapsed * spec.freqX * 0.61 + p * 1.3) * (spec.swaySpeedX * 0.4);
+    Math.sin(elapsed * spec.freqX + p) * speedX +
+    Math.cos(elapsed * spec.freqX * 0.61 + p * 1.3) * (speedX * 0.4);
 
   let desiredVy =
     curtain.targetVy +
-    Math.cos(elapsed * spec.freqY + p) * spec.swaySpeedY +
-    Math.sin(elapsed * spec.freqY * 0.53 + p * 0.8) * (spec.swaySpeedY * 0.35);
+    Math.cos(elapsed * spec.freqY + p) * speedY +
+    Math.sin(elapsed * spec.freqY * 0.53 + p * 0.8) * (speedY * 0.35);
 
-  // Soft sky bounds keep curtains drifting calmly across the card.
-  const minX = width * 0.14;
-  const maxX = width * 0.86;
-  const minY = height * 0.28;
-  const maxY = height * 0.78;
+  // Broad sky bounds keep curtains sweeping evenly across the full surface.
+  const minX = width * 0.06;
+  const maxX = width * 0.94;
+  const minY = height * 0.14;
+  const maxY = height * 0.86;
 
   if (curtain.x < minX) desiredVx += (minX - curtain.x) * 0.55;
   else if (curtain.x > maxX) desiredVx -= (curtain.x - maxX) * 0.55;
@@ -333,6 +342,7 @@ function drawAuroraHexMesh(
   const cobaltCurtain = curtains[0];
   const tealCurtain = curtains[1];
   const aquaCurtain = curtains[2];
+  const violetCurtain = curtains[3];
 
   drawEllipticalGlow(
     ctx,
@@ -358,17 +368,31 @@ function drawAuroraHexMesh(
     Math.max(95, height * 0.42),
     palette.aqua
   );
+  if (violetCurtain) {
+    drawEllipticalGlow(
+      ctx,
+      violetCurtain.x,
+      violetCurtain.y,
+      Math.max(110, width * 0.32),
+      Math.max(95, height * 0.44),
+      palette.cobalt
+    );
+  }
 
-  // Broad slow drifting mist wave so distant patches subtly swell and fade.
-  const mistX = width * (0.5 + 0.34 * Math.sin(elapsed * 0.14));
-  const mistY = height * (0.52 + 0.22 * Math.cos(elapsed * 0.11));
-  drawEllipticalGlow(ctx, mistX, mistY, width * 0.36, height * 0.42, palette.mist);
+  // Broad opposing mist waves so subtle shimmer sweeps across all corners evenly.
+  const mistX = width * (0.5 + 0.42 * Math.sin(elapsed * 0.16));
+  const mistY = height * (0.5 + 0.34 * Math.cos(elapsed * 0.12));
+  drawEllipticalGlow(ctx, mistX, mistY, width * 0.38, height * 0.44, palette.mist);
+
+  const mist2X = width * (0.5 - 0.42 * Math.cos(elapsed * 0.13));
+  const mist2Y = height * (0.5 + 0.32 * Math.sin(elapsed * 0.15));
+  drawEllipticalGlow(ctx, mist2X, mist2Y, width * 0.36, height * 0.42, palette.mist);
 
   // Softly calm the upper edge, then mask everything through the micro-honeycomb pattern.
   ctx.globalCompositeOperation = 'destination-in';
   const topCalmMask = ctx.createLinearGradient(0, 0, 0, height);
-  topCalmMask.addColorStop(0, 'rgba(0, 0, 0, 0.52)');
-  topCalmMask.addColorStop(0.25, 'rgba(0, 0, 0, 1)');
+  topCalmMask.addColorStop(0, 'rgba(0, 0, 0, 0.78)');
+  topCalmMask.addColorStop(0.22, 'rgba(0, 0, 0, 1)');
   topCalmMask.addColorStop(1, 'rgba(0, 0, 0, 1)');
   ctx.fillStyle = topCalmMask;
   ctx.fillRect(0, 0, width, height);
