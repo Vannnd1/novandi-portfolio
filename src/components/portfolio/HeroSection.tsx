@@ -58,7 +58,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="relative rounded-3xl border border-[#cfe2f5] dark:border-[#1c3052] bg-[#f7fbff] dark:bg-[#081020] shadow-[0_6px_32px_rgba(14,165,233,0.06)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.55)] overflow-hidden transition-colors">
+    <div className="relative rounded-3xl bg-[#f7fbff] dark:bg-[#081020] shadow-[0_6px_32px_rgba(14,165,233,0.06)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.55)] overflow-hidden transition-colors">
       {/* Interactive Aurora Borealis Backdrop inside Profile Card */}
       <ViceAmbientBackdrop />
 

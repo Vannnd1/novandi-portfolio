@@ -473,7 +473,7 @@ export const ViceLoadoutCard: React.FC = () => {
   return (
     <div
       id="tech-loadout"
-      className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-[#cfe2f5] dark:border-[#1c3052] bg-[#f7fbff] dark:bg-[#081020] shadow-[0_12px_36px_rgba(14,165,233,0.08)] dark:shadow-[0_16px_42px_rgba(0,0,0,0.52)] select-none transition-colors duration-300"
+      className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-[#f7fbff] dark:bg-[#081020] shadow-[0_12px_36px_rgba(14,165,233,0.08)] dark:shadow-[0_16px_42px_rgba(0,0,0,0.52)] select-none transition-colors duration-300"
     >
       {/* Interactive Aurora Borealis Backdrop */}
       <ViceAmbientBackdrop />
@@ -732,7 +732,7 @@ export const ViceLoadoutCard: React.FC = () => {
         {/* Right: Aurora Loadout Inspector & Equipped Chips Deck */}
         <div className="lg:col-span-6 flex flex-col justify-between gap-4">
           {/* Active Tech or Active Sector Inspector */}
-          <div className="rounded-2xl p-4 sm:p-5 bg-white/95 dark:bg-[#091326]/95 sm:bg-white/80 sm:dark:bg-[#091326]/82 sm:backdrop-blur-md border border-white/80 dark:border-[#1c3257]/80 shadow-xs min-h-[152px] flex flex-col justify-center transition-colors">
+          <div className="rounded-2xl p-4 sm:p-5 bg-white/95 dark:bg-[#091326]/95 sm:bg-white/80 sm:dark:bg-[#091326]/82 sm:backdrop-blur-md shadow-xs min-h-[152px] flex flex-col justify-center transition-colors">
             {activeItem ? (
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -793,7 +793,7 @@ export const ViceLoadoutCard: React.FC = () => {
           </div>
 
           {/* Equipped Loadout Slots / Chips */}
-          <div className="rounded-2xl p-4 bg-white/92 dark:bg-[#091326]/92 sm:bg-white/82 sm:dark:bg-[#091326]/82 sm:backdrop-blur-md border border-white/80 dark:border-[#182b4a]/80 min-h-[118px] flex flex-col justify-between gap-2.5 transition-colors">
+          <div className="rounded-2xl p-4 bg-white/92 dark:bg-[#091326]/92 sm:bg-white/82 sm:dark:bg-[#091326]/82 sm:backdrop-blur-md min-h-[118px] flex flex-col justify-between gap-2.5 transition-colors">
             <div className="flex items-center justify-between text-[11px] font-space font-bold uppercase tracking-wider text-[#3d5a80] dark:text-[#9eb9db]">
               <span>{t.techLoadout.trayTitle}</span>
               <span>

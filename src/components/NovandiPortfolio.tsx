@@ -150,7 +150,7 @@ export const NovandiPortfolio: React.FC = () => {
           <div className="pt-2">
             <Suspense
               fallback={
-                <div className="h-64 rounded-3xl border border-[#cfe2f5] dark:border-[#182b4a] bg-white/50 dark:bg-[#0a1222]/50 animate-pulse" />
+                <div className="h-64 rounded-3xl bg-white/50 dark:bg-[#0a1222]/50 animate-pulse" />
               }
             >
               <AnimatePresence mode="wait">
@@ -179,7 +179,7 @@ export const NovandiPortfolio: React.FC = () => {
           <section aria-label={t.techLoadout.ariaLabel}>
             <Suspense
               fallback={
-                <div className="h-[460px] rounded-2xl sm:rounded-3xl border border-[#cfe2f5] dark:border-[#182b4a] bg-[#f7fbff] dark:bg-[#081020]" />
+                <div className="h-[460px] rounded-2xl sm:rounded-3xl bg-[#f7fbff] dark:bg-[#081020]" />
               }
             >
               <ViceLoadoutCard />

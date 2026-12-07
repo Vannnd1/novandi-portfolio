@@ -62,7 +62,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ type }) => {
 
         {entries.map((entry, idx) => (
           <RevealOnScroll key={entry.key} delay={idx * 60} distance={18}>
-            <div className="relative group p-6 sm:p-8 rounded-2xl bg-white/85 dark:bg-[#0a1222]/90 hover:bg-white hover:dark:bg-[#0f1a30] border border-[#cfe2f5] dark:border-[#182b4a] hover:border-[#0ea5e9]/45 hover:dark:border-[#38bdf8]/45 transition-all duration-300 hover:shadow-md">
+            <div className="relative group p-6 sm:p-8 rounded-2xl bg-white/85 dark:bg-[#0a1222]/90 hover:bg-white hover:dark:bg-[#0f1a30] transition-all duration-300 hover:shadow-md">
               {/* Animated Timeline Node centered directly on the vertical rail */}
               <span className="absolute -left-[34px] sm:-left-[42px] top-7 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#0ea5e9] to-[#2dd4bf] ring-4 ring-[#f4f9ff] dark:ring-[#050914] shadow-xs" />
 

@@ -7,7 +7,7 @@ export const TechnicalMetrics: React.FC = () => {
 
   return (
     <RevealOnScroll delay={30} distance={16} className="w-full">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white/90 dark:bg-[#0a1222] border border-[#cfe2f5] dark:border-[#182b4a] shadow-2xs transition-colors">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white/90 dark:bg-[#0a1222] shadow-2xs transition-colors">
         <div className="space-y-1">
           <div className="font-dm-sans italic font-bold text-2xl sm:text-3xl text-[#0c192c] dark:text-[#f0f7ff] transition-colors">{profile.verifiedMetrics.gpa}</div>
           <div className="font-space text-xs sm:text-[13px] text-[#577399] dark:text-[#8fb0d8] uppercase tracking-wider font-semibold transition-colors">{t.credibility.gpaSub}</div>

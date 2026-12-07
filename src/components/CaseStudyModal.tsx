@@ -110,7 +110,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] as const }}
-        className="bg-[#f4f9ff] dark:bg-[#081020] text-[#0c192c] dark:text-[#f0f7ff] w-full max-w-5xl xl:max-w-6xl min-h-screen sm:min-h-fit sm:rounded-3xl border border-[#cfe2f5] dark:border-[#1c3052] shadow-2xl overflow-hidden flex flex-col my-auto cursor-default transition-colors"
+        className="bg-[#f4f9ff] dark:bg-[#081020] text-[#0c192c] dark:text-[#f0f7ff] w-full max-w-5xl xl:max-w-6xl min-h-screen sm:min-h-fit sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col my-auto cursor-default transition-colors"
       >
         {/* Sticky Top Action Bar */}
         <div className="sticky top-0 z-30 bg-[#f4f9ff]/92 dark:bg-[#081020]/92 backdrop-blur-md px-5 sm:px-10 py-4 border-b border-[#cfe2f5] dark:border-[#182b4a] flex items-center justify-between transition-colors">
@@ -183,7 +183,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
               </p>
 
               {project.academicContext && (
-                <div className="text-xs sm:text-sm font-space text-[#2c4466] dark:text-[#c7dbf0] bg-white dark:bg-[#0b1529] p-4 rounded-2xl border border-[#cfe2f5] dark:border-[#182b4a] flex items-start gap-3 transition-colors">
+                <div className="text-xs sm:text-sm font-space text-[#2c4466] dark:text-[#c7dbf0] bg-white dark:bg-[#0b1529] p-4 rounded-2xl flex items-start gap-3 transition-colors">
                   <BookOpen className="w-4 h-4 text-[#0284c7] dark:text-[#38bdf8] shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{project.academicContext}</span>
                 </div>
@@ -231,7 +231,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 <span className="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] dark:bg-[#00d9ff] shrink-0" />
                 <span>{t.modal.sec01Title}</span>
               </div>
-              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors border border-[#cfe2f5] dark:border-[#182b4a] rounded-2xl p-6 sm:p-7 space-y-2.5 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
+              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors rounded-2xl p-6 sm:p-7 space-y-2.5 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
                 <h3 className="font-geist font-semibold text-base sm:text-lg text-[#0c192c] dark:text-[#f0f7ff]">
                   {t.modal.sec01Sub}
                 </h3>
@@ -249,7 +249,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 <span className="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] dark:bg-[#00d9ff] shrink-0" />
                 <span>{t.modal.sec02Title}</span>
               </div>
-              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors border border-[#cfe2f5] dark:border-[#182b4a] rounded-2xl p-6 sm:p-7 space-y-3 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
+              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors rounded-2xl p-6 sm:p-7 space-y-3 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
                 <ul className="space-y-3 text-sm sm:text-base text-[#2c4466] dark:text-[#c7dbf0]">
                   {caseStudy.objectives.map((obj, i) => (
                     <li key={i} className="flex items-start gap-3">
@@ -269,7 +269,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 <span className="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] dark:bg-[#00d9ff] shrink-0" />
                 <span>{t.modal.sec03Title}</span>
               </div>
-              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors border border-[#cfe2f5] dark:border-[#182b4a] rounded-2xl p-6 sm:p-7 space-y-2.5 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
+              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors rounded-2xl p-6 sm:p-7 space-y-2.5 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
                 <p className="font-space font-medium text-sm sm:text-base text-[#2c4466] dark:text-[#c7dbf0] leading-relaxed">
                   {caseStudy.roleAndContributions}
                 </p>
@@ -299,13 +299,13 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 <span className="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] dark:bg-[#00d9ff] shrink-0" />
                 <span>{t.modal.sec05Title}</span>
               </div>
-              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors border border-[#cfe2f5] dark:border-[#182b4a] rounded-2xl p-6 sm:p-7 space-y-5 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
+              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors rounded-2xl p-6 sm:p-7 space-y-5 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
                 <p className="font-space font-medium text-sm sm:text-base text-[#2c4466] dark:text-[#c7dbf0] leading-relaxed">
                   {caseStudy.systemArchitecture.overview}
                 </p>
                 <div className="space-y-3 pt-1">
                   {caseStudy.systemArchitecture.steps.map((st, i) => (
-                    <div key={i} className="p-4 sm:p-5 rounded-xl bg-[#f7fbff] dark:bg-[#0e1b33] border border-[#cfe2f5] dark:border-[#1c3257] space-y-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+                    <div key={i} className="p-4 sm:p-5 rounded-xl bg-[#f7fbff] dark:bg-[#0e1b33] space-y-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
                       <div className="font-hegarty text-base sm:text-lg text-[#0c192c] dark:text-[#f0f7ff] flex items-center gap-2">
                         <span className="font-space font-bold text-xs px-2 py-0.5 rounded-full bg-[#eaf4ff] dark:bg-[#142544] text-[#0284c7] dark:text-[#38bdf8] border border-[#0ea5e9]/25">
                           {i + 1}
@@ -331,7 +331,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
               </div>
               <div className="space-y-4">
                 {caseStudy.implementationDecisions.map((dec, i) => (
-                  <div key={i} className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors border border-[#cfe2f5] dark:border-[#182b4a] rounded-2xl p-6 sm:p-7 space-y-3.5 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
+                  <div key={i} className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors rounded-2xl p-6 sm:p-7 space-y-3.5 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
                     <h4 className="font-hegarty text-lg sm:text-xl text-[#0c192c] dark:text-[#f0f7ff]">
                       {dec.title}
                     </h4>
@@ -366,12 +366,12 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 <span className="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] dark:bg-[#00d9ff] shrink-0" />
                 <span>{t.modal.sec07Title}</span>
               </div>
-              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors border border-[#cfe2f5] dark:border-[#182b4a] rounded-2xl p-6 sm:p-7 space-y-5 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
+              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors rounded-2xl p-6 sm:p-7 space-y-5 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
                 <p className="font-space font-medium text-sm sm:text-base text-[#2c4466] dark:text-[#c7dbf0] leading-relaxed">
                   {caseStudy.empiricalResults.summary}
                 </p>
                 
-                <div className="rounded-2xl border border-[#cfe2f5] dark:border-[#1c3257] overflow-hidden bg-[#f7fbff] dark:bg-[#0e1b33] shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+                <div className="rounded-2xl overflow-hidden bg-[#f7fbff] dark:bg-[#0e1b33] shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
                   <table className="w-full text-left font-space text-xs sm:text-sm">
                     <thead className="bg-[#eaf4ff] dark:bg-[#11203a] border-b border-[#cfe2f5] dark:border-[#1e355c]">
                       <tr>
@@ -406,7 +406,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 <span className="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] dark:bg-[#00d9ff] shrink-0" />
                 <span>{t.modal.sec08Title}</span>
               </div>
-              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors border border-[#cfe2f5] dark:border-[#182b4a] rounded-2xl p-6 sm:p-7 space-y-3 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
+              <div className="bg-white dark:bg-[#0b1529] hover:dark:bg-[#0f1c35] transition-colors rounded-2xl p-6 sm:p-7 space-y-3 shadow-[0_2px_8px_rgba(14,165,233,0.03)]">
                 <ul className="space-y-2.5 text-sm sm:text-base text-[#2c4466] dark:text-[#c7dbf0]">
                   {caseStudy.limitationsAndFutureWork.map((lim, i) => (
                     <li key={i} className="flex items-start gap-3">

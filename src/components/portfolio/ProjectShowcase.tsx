@@ -73,7 +73,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
     >
       {projects.map((project, idx) => (
         <RevealOnScroll key={project.id} delay={idx * 50} distance={24}>
-          <article className="group relative rounded-3xl border border-[#cfe2f5] dark:border-[#182b4a] bg-white/90 dark:bg-[#0a1222] hover:bg-white hover:dark:bg-[#0f1a30] p-6 sm:p-8 md:p-10 lg:p-11 xl:p-12 transition-all duration-300 shadow-[0_4px_24px_rgba(14,165,233,0.05)] hover:shadow-[0_16px_40px_rgba(14,165,233,0.14)] dark:hover:shadow-[0_16px_40px_rgba(0,0,0,0.5)] hover:border-[#0ea5e9]/45 dark:hover:border-[#38bdf8]/45 overflow-hidden">
+          <article className="group relative rounded-3xl bg-white/90 dark:bg-[#0a1222] hover:bg-white hover:dark:bg-[#0f1a30] p-6 sm:p-8 md:p-10 lg:p-11 xl:p-12 transition-all duration-300 shadow-[0_4px_24px_rgba(14,165,233,0.05)] hover:shadow-[0_16px_40px_rgba(14,165,233,0.14)] dark:hover:shadow-[0_16px_40px_rgba(0,0,0,0.5)] overflow-hidden">
             {/* Subtle top corner gradient accent */}
             <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-[#00d9ff]/14 via-[#2563eb]/10 to-transparent rounded-bl-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
