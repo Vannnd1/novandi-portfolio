@@ -22,7 +22,6 @@ interface AuroraCurtainSpec {
   skewRange: number;
   baseSkew: number;
   phase: number;
-  pointerWeight: number;
 }
 
 interface AuroraCurtainState {
@@ -41,15 +40,6 @@ interface AuroraCurtainState {
   scaleX: number;
   scaleY: number;
   opacity: number;
-}
-
-interface PointerState {
-  active: boolean;
-  x: number;
-  y: number;
-  clientX: number;
-  clientY: number;
-  hasClient: boolean;
 }
 
 const SQRT3 = Math.sqrt(3);
@@ -81,7 +71,6 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     skewRange: 10,
     baseSkew: -8,
     phase: 0.4,
-    pointerWeight: 0.08,
   },
   {
     id: 'aurora-teal',
@@ -100,7 +89,6 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     skewRange: 12,
     baseSkew: 6,
     phase: 1.9,
-    pointerWeight: 0.14,
   },
   {
     id: 'aurora-aqua',
@@ -119,7 +107,6 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     skewRange: 10,
     baseSkew: -4,
     phase: 3.4,
-    pointerWeight: 0.1,
   },
   {
     id: 'aurora-violet',
@@ -138,7 +125,6 @@ const AURORA_CURTAINS: AuroraCurtainSpec[] = [
     skewRange: 9,
     baseSkew: 9,
     phase: 4.8,
-    pointerWeight: 0.05,
   },
 ];
 
@@ -148,7 +134,6 @@ interface AuroraFieldPalette {
   teal: string;
   aqua: string;
   mist: string;
-  pointer: string;
 }
 
 const DARK_FIELD_PALETTE: AuroraFieldPalette = {
@@ -157,7 +142,6 @@ const DARK_FIELD_PALETTE: AuroraFieldPalette = {
   teal: 'rgba(45, 212, 191, 0.26)',
   aqua: 'rgba(103, 232, 249, 0.23)',
   mist: 'rgba(125, 211, 252, 0.1)',
-  pointer: 'rgba(103, 232, 249, 0.22)',
 };
 
 const LIGHT_FIELD_PALETTE: AuroraFieldPalette = {
@@ -166,7 +150,6 @@ const LIGHT_FIELD_PALETTE: AuroraFieldPalette = {
   teal: 'rgba(13, 148, 136, 0.18)',
   aqua: 'rgba(8, 145, 178, 0.16)',
   mist: 'rgba(2, 132, 199, 0.07)',
-  pointer: 'rgba(2, 132, 199, 0.15)',
 };
 
 function createAuroraCurtains(width: number, height: number): AuroraCurtainState[] {
@@ -268,8 +251,7 @@ function updateAuroraCurtain(
   width: number,
   height: number,
   dt: number,
-  elapsed: number,
-  pointer: PointerState
+  elapsed: number
 ) {
   const { spec } = curtain;
   const p = spec.phase + curtain.phaseOffset;
@@ -289,11 +271,6 @@ function updateAuroraCurtain(
     curtain.targetVy +
     Math.cos(elapsed * spec.freqY + p) * spec.swaySpeedY +
     Math.sin(elapsed * spec.freqY * 0.53 + p * 0.8) * (spec.swaySpeedY * 0.35);
-
-  if (pointer.active) {
-    desiredVx += (pointer.x - curtain.x) * spec.pointerWeight * 0.5;
-    desiredVy += (pointer.y - curtain.y) * spec.pointerWeight * 0.35;
-  }
 
   // Soft sky bounds keep curtains drifting calmly across the card.
   const minX = width * 0.14;
@@ -343,7 +320,6 @@ function drawAuroraHexMesh(
   elapsed: number,
   hexPattern: CanvasPattern | null,
   curtains: AuroraCurtainState[],
-  pointer: PointerState,
   isDark: boolean
 ) {
   ctx.globalCompositeOperation = 'source-over';
@@ -387,10 +363,6 @@ function drawAuroraHexMesh(
   const mistX = width * (0.5 + 0.34 * Math.sin(elapsed * 0.14));
   const mistY = height * (0.52 + 0.22 * Math.cos(elapsed * 0.11));
   drawEllipticalGlow(ctx, mistX, mistY, width * 0.36, height * 0.42, palette.mist);
-
-  if (pointer.active) {
-    drawEllipticalGlow(ctx, pointer.x, pointer.y, 155, 155, palette.pointer);
-  }
 
   // Softly calm the upper edge, then mask everything through the micro-honeycomb pattern.
   ctx.globalCompositeOperation = 'destination-in';
@@ -460,15 +432,6 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       }
     };
 
-    const pointer: PointerState = {
-      active: false,
-      x: width / 2,
-      y: height / 2,
-      clientX: 0,
-      clientY: 0,
-      hasClient: false,
-    };
-
     const renderFrame = (elapsedNow: number) => {
       for (let i = 0; i < activeCount; i++) {
         applyCurtainTransform(curtains[i], curtainRefs.current[i] ?? null);
@@ -482,7 +445,6 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
           elapsedNow,
           hexPattern,
           curtains,
-          pointer,
           isDark
         );
       }
@@ -496,7 +458,6 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       return;
     }
 
-    let lastTouchAt = -Infinity;
     let isInView = true;
     let rafId = 0;
     let lastTime = performance.now();
@@ -521,75 +482,6 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       observer.observe(parentTarget);
     }
 
-    const updatePointerFromClient = (clientX: number, clientY: number) => {
-      const rect = parentTarget.getBoundingClientRect();
-      pointer.clientX = clientX;
-      pointer.clientY = clientY;
-      pointer.hasClient = true;
-      pointer.x = clientX - rect.left;
-      pointer.y = clientY - rect.top;
-      pointer.active = true;
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      if (performance.now() - lastTouchAt < 500) return;
-      updatePointerFromClient(e.clientX, e.clientY);
-    };
-
-    const handlePointerClear = () => {
-      pointer.active = false;
-    };
-
-    const handleTouchStart = (e: TouchEvent) => {
-      const touch = e.touches[0];
-      if (!touch) return;
-      lastTouchAt = performance.now();
-      updatePointerFromClient(touch.clientX, touch.clientY);
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      const touch = e.touches[0];
-      if (!touch) return;
-      lastTouchAt = performance.now();
-      const rect = parentTarget.getBoundingClientRect();
-      const hasBox = rect.width > 0 && rect.height > 0;
-      const x = touch.clientX - rect.left;
-      const y = touch.clientY - rect.top;
-      if (!hasBox || (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height)) {
-        updatePointerFromClient(touch.clientX, touch.clientY);
-      } else {
-        pointer.active = false;
-      }
-    };
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      lastTouchAt = performance.now();
-      if (e.touches.length === 0) {
-        pointer.active = false;
-      }
-    };
-
-    const handleScroll = () => {
-      if (!pointer.active || !pointer.hasClient) return;
-      const rect = parentTarget.getBoundingClientRect();
-      const x = pointer.clientX - rect.left;
-      const y = pointer.clientY - rect.top;
-      if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
-        pointer.x = x;
-        pointer.y = y;
-      } else {
-        pointer.active = false;
-      }
-    };
-
-    parentTarget.addEventListener('mousemove', handleMouseMove, { passive: true });
-    parentTarget.addEventListener('mouseleave', handlePointerClear);
-    parentTarget.addEventListener('touchstart', handleTouchStart, { passive: true });
-    parentTarget.addEventListener('touchmove', handleTouchMove, { passive: true });
-    parentTarget.addEventListener('touchend', handleTouchEnd, { passive: true });
-    parentTarget.addEventListener('touchcancel', handleTouchEnd, { passive: true });
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
     const step = (now: number) => {
       if (!isInView || document.hidden) {
         rafId = 0;
@@ -597,8 +489,8 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       }
 
       const rawDtMs = now - lastTime;
-      // Throttle passive mobile aurora motion to ~24fps to protect GPU/battery while keeping touch tracking responsive.
-      if (isCoarsePointer && !pointer.active && rawDtMs < 40) {
+      // Throttle passive mobile aurora motion to ~24fps to protect GPU/battery.
+      if (isCoarsePointer && rawDtMs < 40) {
         rafId = window.requestAnimationFrame(step);
         return;
       }
@@ -608,7 +500,7 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       elapsed += dt;
 
       for (let i = 0; i < activeCount; i++) {
-        updateAuroraCurtain(curtains[i], width, height, dt, elapsed, pointer);
+        updateAuroraCurtain(curtains[i], width, height, dt, elapsed);
       }
 
       renderFrame(elapsed);
@@ -649,13 +541,6 @@ export const ViceAmbientBackdrop: React.FC<ViceAmbientBackdropProps> = ({ classN
       observer?.disconnect();
       intersectionObserver?.disconnect();
       document.removeEventListener('visibilitychange', syncLoopState);
-      parentTarget.removeEventListener('mousemove', handleMouseMove);
-      parentTarget.removeEventListener('mouseleave', handlePointerClear);
-      parentTarget.removeEventListener('touchstart', handleTouchStart);
-      parentTarget.removeEventListener('touchmove', handleTouchMove);
-      parentTarget.removeEventListener('touchend', handleTouchEnd);
-      parentTarget.removeEventListener('touchcancel', handleTouchEnd);
-      window.removeEventListener('scroll', handleScroll);
     };
   }, [shouldReduceMotion]);
 

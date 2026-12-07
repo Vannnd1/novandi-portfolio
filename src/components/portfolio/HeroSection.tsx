@@ -58,14 +58,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="relative rounded-3xl bg-[#f7fbff] dark:bg-[#081020] shadow-[0_6px_32px_rgba(14,165,233,0.06)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.55)] overflow-hidden transition-colors">
-      {/* Interactive Aurora Borealis Backdrop inside Profile Card */}
+    <section className="relative w-full -mt-[73px] pt-[73px] bg-[#f7fbff] dark:bg-[#081020] shadow-[0_6px_32px_rgba(14,165,233,0.06)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.55)] overflow-hidden transition-colors">
+      {/* Interactive Aurora Borealis Backdrop inside Profile Section */}
       <ViceAmbientBackdrop />
 
       {/* Subtle Northern Horizon & Pine Ridge softly framing the aurora sky */}
       <ViceHorizonSilhouette className="absolute inset-x-0 bottom-0 h-44 sm:h-56 z-0 opacity-50 dark:opacity-80" />
 
-      <div className="relative z-10 p-6 sm:p-10 lg:p-12 xl:p-14">
+      <div className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10 py-8 sm:py-10 lg:py-12 xl:py-14">
       <motion.div
         variants={heroContainerVariants}
         initial={shouldReduceMotion ? false : 'hidden'}
@@ -251,6 +251,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </motion.div>
       </motion.div>
       </div>
-    </div>
+    </section>
   );
 };

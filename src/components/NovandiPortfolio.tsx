@@ -105,11 +105,12 @@ export const NovandiPortfolio: React.FC = () => {
       </header>
 
       {/* 2. Main Page Shell */}
-      <main className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10 pt-6 sm:pt-8 pb-20 space-y-12 sm:space-y-16">
+      <main className="relative z-10 pb-20 space-y-12 sm:space-y-16">
         
-        {/* ── HERO SECTION: Visually Striking Editorial First Screen ── */}
+        {/* ── HERO SECTION: Full-Bleed Editorial First Screen ── */}
         <HeroSection onExploreWorks={handleExploreWorks} />
 
+        <div className="max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12 sm:space-y-16">
         {/* ── TECHNICAL CREDIBILITY STRIP ── */}
         <TechnicalMetrics />
 
@@ -217,6 +218,7 @@ export const NovandiPortfolio: React.FC = () => {
             </p>
           </section>
         </RevealOnScroll>
+        </div>
 
       </main>
 

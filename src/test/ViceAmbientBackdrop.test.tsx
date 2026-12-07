@@ -143,35 +143,37 @@ describe('ViceAmbientBackdrop', () => {
     expect(fillRectSpy.mock.calls.length).toBeGreaterThan(fillRectsBefore);
   });
 
-  it('handles mouse and touch pointer events gently without locking curtains to cursor', () => {
+  it('ignores mouse and touch pointer events so aurora drifts autonomously', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
     const { stepFrames } = installMockRaf();
 
-    const { container } = render(
+    const firstRender = render(
       <div style={{ width: 640, height: 340, position: 'relative' }}>
         <ViceAmbientBackdrop />
       </div>
     );
+    const firstTeal = firstRender.container.firstChild!.firstChild!.children[1] as HTMLElement;
+    stepFrames(25, 40);
+    const baselineTransform = firstTeal.style.transform;
+    firstRender.unmount();
+    vi.restoreAllMocks();
 
-    const parent = container.firstChild as HTMLElement;
-    const backdrop = parent.firstChild as HTMLElement;
-    const tealNode = backdrop.children[1] as HTMLElement;
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    const secondRaf = installMockRaf();
+    const secondRender = render(
+      <div style={{ width: 640, height: 340, position: 'relative' }}>
+        <ViceAmbientBackdrop />
+      </div>
+    );
+    const parent = secondRender.container.firstChild as HTMLElement;
+    const secondTeal = parent.firstChild!.children[1] as HTMLElement;
 
     fireEvent.mouseMove(parent, { clientX: 520, clientY: 90 });
-    stepFrames(20, 35);
-    const afterMouseMove = parseTranslate3d(tealNode.style.transform);
-
-    fireEvent.mouseLeave(parent);
     fireEvent.touchStart(parent, { touches: [{ clientX: 180, clientY: 210 }] });
     fireEvent.touchMove(parent, { touches: [{ clientX: 220, clientY: 180 }] });
-    stepFrames(20, 35);
-    const afterTouchMove = parseTranslate3d(tealNode.style.transform);
+    secondRaf.stepFrames(25, 40);
 
-    fireEvent.touchEnd(parent, { touches: [] });
-    stepFrames(15, 40);
-    const afterRelease = parseTranslate3d(tealNode.style.transform);
-
-    expect(afterMouseMove).not.toEqual(afterTouchMove);
-    expect(afterRelease).not.toEqual(afterTouchMove);
+    expect(secondTeal.style.transform).toBe(baselineTransform);
   });
 
   it('pauses animation frames when offscreen and resumes when back in view', () => {
