@@ -4,6 +4,8 @@ export interface Translations {
   nav: {
     homeAria: string;
     langSwitchAria: string;
+    scrollMore: string;
+    scrollMoreAria: string;
   };
   heatmap: {
     ariaLabel: string;
@@ -29,14 +31,69 @@ export interface Translations {
     contactMe: string;
     discipline: string;
   };
-  credibility: {
-    gpaSub: string;
-    tests: string;
-    testsSub: string;
-    nist: string;
-    nistSub: string;
-    data: string;
-    dataSub: string;
+  bento: {
+    ariaLabel: string;
+    typing: {
+      badge: string;
+      idleHint: string;
+      doneHint: string;
+      inputAria: string;
+      restartAria: string;
+      wpmLabel: string;
+      accLabel: string;
+      bestLabel: string;
+    };
+    location: {
+      badge: string;
+      city: string;
+      coords: string;
+      timezone: string;
+      morning: string;
+      afternoon: string;
+      evening: string;
+      night: string;
+      copied: string;
+    };
+    audio: {
+      badge: string;
+      title: string;
+      playing: string;
+      paused: string;
+      playAria: string;
+      pauseAria: string;
+      presets: {
+        id: 'aurora' | 'deep';
+        label: string;
+      }[];
+    };
+    command: {
+      badge: string;
+      subtitle: string;
+      triggerLabel: string;
+      shortcutHint: string;
+      stepHint: string;
+      paletteHint: string;
+      escHint: string;
+    };
+  };
+  commandPalette: {
+    ariaLabel: string;
+    searchPlaceholder: string;
+    noResults: string;
+    groupProjects: string;
+    groupNavigation: string;
+    groupActions: string;
+    navHeatmap: string;
+    navWorks: string;
+    navExperience: string;
+    navEducation: string;
+    navTechStack: string;
+    actionToggleTheme: string;
+    actionSwitchLang: string;
+    actionCopyEmail: string;
+    actionGithub: string;
+    actionLinkedin: string;
+    escHint: string;
   };
   tabs: {
     experience: string;
@@ -104,6 +161,8 @@ export const translations: Record<Language, Translations> = {
     nav: {
       homeAria: "beranda novan.arm",
       langSwitchAria: "Ganti bahasa (ID / EN)",
+      scrollMore: "scroll kebawah",
+      scrollMoreAria: "Scroll kebawah ke segmen berikutnya",
     },
     heatmap: {
       ariaLabel: "Kalender kontribusi GitHub",
@@ -129,14 +188,69 @@ export const translations: Record<Language, Translations> = {
       contactMe: "Hubungi Saya",
       discipline: "S1 Informatika · Software Engineering & Cryptography",
     },
-    credibility: {
-      gpaSub: "IPK Informatika · Gunadarma",
-      tests: "5 Web Live",
-      testsSub: "Aplikasi Web, AI & Analitik",
-      nist: "96.6%",
-      nistSub: "Core Logic Coverage · 252 Tes",
-      data: "Alumni Asah",
-      dataSub: "Cohort Dicoding × Accenture",
+    bento: {
+      ariaLabel: "Playground & Utilitas Interaktif",
+      typing: {
+        badge: "Code Typing Test · 15d",
+        idleHint: "Klik kotak kode lalu ketik untuk mulai",
+        doneHint: "Selesai! Tekan reset untuk ulang",
+        inputAria: "Ketik cuplikan kode di sini",
+        restartAria: "Ulangi tes mengetik",
+        wpmLabel: "WPM",
+        accLabel: "Akurasi",
+        bestLabel: "Rekor",
+      },
+      location: {
+        badge: "Zona Waktu Lokal",
+        city: "Cibinong, Bogor",
+        coords: "6.48° LS · 106.85° BT",
+        timezone: "WIB · UTC+7",
+        morning: "Pagi di Bogor",
+        afternoon: "Siang di Bogor",
+        evening: "Sore di Bogor",
+        night: "Malam di Bogor",
+        copied: "Tersalin!",
+      },
+      audio: {
+        badge: "Focus Audio",
+        title: "Ambient Synth",
+        playing: "Sedang diputar",
+        paused: "Siap diputar",
+        playAria: "Putar audio fokus ambient",
+        pauseAria: "Jeda audio fokus ambient",
+        presets: [
+          { id: "aurora", label: "Aurora Pad" },
+          { id: "deep", label: "Deep Focus" },
+        ],
+      },
+      command: {
+        badge: "Pintasan Keyboard",
+        subtitle: "Navigasi cepat seluruh bagian situs via keyboard.",
+        triggerLabel: "Buka Command Palette...",
+        shortcutHint: "Ctrl + K",
+        stepHint: "Pindah segmen",
+        paletteHint: "Cari & lompat cepat",
+        escHint: "Tutup modal",
+      },
+    },
+    commandPalette: {
+      ariaLabel: "Menu perintah cepat",
+      searchPlaceholder: "Ketik nama proyek, bagian halaman, atau aksi...",
+      noResults: "Tidak ada perintah yang cocok.",
+      groupProjects: "Studi Kasus Proyek",
+      groupNavigation: "Navigasi Halaman",
+      groupActions: "Aksi Cepat",
+      navHeatmap: "Kalender Kontribusi GitHub",
+      navWorks: "Daftar Karya & Proyek",
+      navExperience: "Pengalaman (Program Asah)",
+      navEducation: "Pendidikan & IPK",
+      navTechStack: "Tech Stack Interaktif",
+      actionToggleTheme: "Ubah Tema (Gelap / Terang)",
+      actionSwitchLang: "Ganti Bahasa (ID / EN)",
+      actionCopyEmail: "Salin Email (novandiramdhan5@gmail.com)",
+      actionGithub: "Buka Profil GitHub",
+      actionLinkedin: "Buka Profil LinkedIn",
+      escHint: "ESC untuk tutup",
     },
     tabs: {
       experience: "pengalaman",
@@ -202,6 +316,8 @@ export const translations: Record<Language, Translations> = {
     nav: {
       homeAria: "novan.arm home",
       langSwitchAria: "Switch language (EN / ID)",
+      scrollMore: "scroll down",
+      scrollMoreAria: "Scroll down to next segment",
     },
     heatmap: {
       ariaLabel: "GitHub contribution calendar",
@@ -227,14 +343,69 @@ export const translations: Record<Language, Translations> = {
       contactMe: "Get in Touch",
       discipline: "B.Sc. Informatics · Software Engineering & Cryptography",
     },
-    credibility: {
-      gpaSub: "Informatics GPA · Gunadarma",
-      tests: "5 Live Apps",
-      testsSub: "Deployed Web, AI & Data Apps",
-      nist: "96.6%",
-      nistSub: "Core Logic Coverage · 252 Tests",
-      data: "Asah Alumni",
-      dataSub: "Dicoding × Accenture Cohort",
+    bento: {
+      ariaLabel: "Interactive Playground & Utilities",
+      typing: {
+        badge: "Code Typing Test · 15s",
+        idleHint: "Click the code box and start typing",
+        doneHint: "Finished! Hit reset to try again",
+        inputAria: "Type the code snippet here",
+        restartAria: "Restart typing test",
+        wpmLabel: "WPM",
+        accLabel: "Accuracy",
+        bestLabel: "Best",
+      },
+      location: {
+        badge: "Local Timezone",
+        city: "Cibinong, Bogor",
+        coords: "6.48° S · 106.85° E",
+        timezone: "WIB · UTC+7",
+        morning: "Morning in Bogor",
+        afternoon: "Afternoon in Bogor",
+        evening: "Evening in Bogor",
+        night: "Night in Bogor",
+        copied: "Copied!",
+      },
+      audio: {
+        badge: "Focus Audio",
+        title: "Ambient Synth",
+        playing: "Now playing",
+        paused: "Ready to play",
+        playAria: "Play ambient focus synth",
+        pauseAria: "Pause ambient focus synth",
+        presets: [
+          { id: "aurora", label: "Aurora Pad" },
+          { id: "deep", label: "Deep Focus" },
+        ],
+      },
+      command: {
+        badge: "Keyboard Shortcuts",
+        subtitle: "Navigate every section quickly from your keyboard.",
+        triggerLabel: "Open Command Palette...",
+        shortcutHint: "Ctrl + K",
+        stepHint: "Step sections",
+        paletteHint: "Quick search & jump",
+        escHint: "Close modal",
+      },
+    },
+    commandPalette: {
+      ariaLabel: "Quick command menu",
+      searchPlaceholder: "Search projects, page sections, or actions...",
+      noResults: "No matching commands found.",
+      groupProjects: "Project Case Studies",
+      groupNavigation: "Page Navigation",
+      groupActions: "Quick Actions",
+      navHeatmap: "GitHub Contribution Calendar",
+      navWorks: "Featured Works & Projects",
+      navExperience: "Experience (Program Asah)",
+      navEducation: "Education & GPA",
+      navTechStack: "Interactive Tech Stack",
+      actionToggleTheme: "Toggle Theme (Dark / Light)",
+      actionSwitchLang: "Switch Language (ID / EN)",
+      actionCopyEmail: "Copy Email (novandiramdhan5@gmail.com)",
+      actionGithub: "Open GitHub Profile",
+      actionLinkedin: "Open LinkedIn Profile",
+      escHint: "ESC to close",
     },
     tabs: {
       experience: "experience",
