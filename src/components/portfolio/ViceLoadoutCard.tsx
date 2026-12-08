@@ -31,14 +31,16 @@ interface SnapPulse {
   color: string;
 }
 
-const DEFAULT_DIAMETER = 380;
+const DEFAULT_DIAMETER = 420;
 const ORB_SIZE_DESKTOP = 42;
 const ORB_SIZE_MOBILE = 36;
+const INNER_ORBIT_RATIO = 0.335;
+const OUTER_ORBIT_RATIO = 0.45;
 
 // Geometry for the 4-sector GTA Weapon Wheel in 360x360 SVG coordinates
 const WHEEL_SVG_CENTER = 180;
-const WHEEL_INNER_R = 44;
-const WHEEL_OUTER_R = 92;
+const WHEEL_INNER_R = 38;
+const WHEEL_OUTER_R = 94;
 
 interface SectorGeometry {
   id: TechRoleId;
@@ -132,13 +134,31 @@ function getOrbitPosition(
 ): { x: number; y: number } {
   const size = getOrbSize(diameter);
   const center = diameter / 2;
-  const baseR = lane === 0 ? diameter * 0.34 : diameter * 0.43;
-  const bobR = Math.sin(elapsed * 1.15 + phase) * 3.5;
+  const baseR = lane === 0 ? diameter * INNER_ORBIT_RATIO : diameter * OUTER_ORBIT_RATIO;
+  const bobR = Math.sin(elapsed * 1.15 + phase) * 2.2;
   const r = baseR + bobR;
 
   return {
     x: center + Math.cos(angle) * r - size / 2,
     y: center + Math.sin(angle) * r - size / 2,
+  };
+}
+
+function getInitialBurstOffset(
+  idx: number,
+  total: number,
+  diameter: number
+): { dx: number; dy: number } {
+  const innerCount = Math.ceil(total / 2);
+  const outerCount = total - innerCount;
+  const lane: 0 | 1 = idx % 2 === 0 ? 0 : 1;
+  const laneIdx = Math.floor(idx / 2);
+  const laneTotal = lane === 0 ? innerCount : outerCount;
+  const baseAngle = (laneIdx / laneTotal) * Math.PI * 2 + (lane === 1 ? Math.PI / laneTotal : 0);
+  const r = lane === 0 ? diameter * INNER_ORBIT_RATIO : diameter * OUTER_ORBIT_RATIO;
+  return {
+    dx: Math.cos(baseAngle) * r,
+    dy: Math.sin(baseAngle) * r,
   };
 }
 
@@ -230,6 +250,7 @@ export const ViceLoadoutCard: React.FC = () => {
   const [equippedIds, setEquippedIds] = useState<TechFishId[]>([]);
   const [activeEquippedId, setActiveEquippedId] = useState<TechFishId | null>(null);
   const [pulses, setPulses] = useState<SnapPulse[]>([]);
+  const [introSettled, setIntroSettled] = useState(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const orbNodeRefs = useRef<Partial<Record<TechFishId, HTMLDivElement | null>>>({});
@@ -257,7 +278,9 @@ export const ViceLoadoutCard: React.FC = () => {
   }, [equippedIds, selectedRole]);
 
   useEffect(() => {
+    const settleId = window.setTimeout(() => setIntroSettled(true), 950);
     return () => {
+      window.clearTimeout(settleId);
       timersRef.current.forEach((id) => window.clearTimeout(id));
       timersRef.current = [];
     };
@@ -517,7 +540,7 @@ export const ViceLoadoutCard: React.FC = () => {
             ref={stageRef}
             role="region"
             aria-label={t.techLoadout.ariaLabel}
-            className="relative w-full max-w-[330px] sm:max-w-[390px] aspect-square flex items-center justify-center"
+            className="relative w-full max-w-[340px] sm:max-w-[420px] aspect-square flex items-center justify-center"
           >
             {/* Outer Orbital Guide Rings + Dynamic Tethers */}
             <svg
@@ -528,7 +551,7 @@ export const ViceLoadoutCard: React.FC = () => {
               <circle
                 cx="50%"
                 cy="50%"
-                r="34%"
+                r="33.5%"
                 fill="none"
                 className="stroke-[#0ea5e9]/18 dark:stroke-[#38bdf8]/20"
                 strokeWidth="1"
@@ -537,7 +560,7 @@ export const ViceLoadoutCard: React.FC = () => {
               <circle
                 cx="50%"
                 cy="50%"
-                r="43%"
+                r="45%"
                 fill="none"
                 className="stroke-[#14b8a6]/20 dark:stroke-[#2dd4bf]/20"
                 strokeWidth="1"
@@ -562,11 +585,22 @@ export const ViceLoadoutCard: React.FC = () => {
                   ))}
             </svg>
 
-            {/* GTA Weapon Wheel 4-Sector SVG Layer */}
-            <svg
+            {/* GTA Weapon Wheel 4-Sector SVG Layer (Jelly Burst from Center) */}
+            <motion.svg
               viewBox="0 0 360 360"
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 w-full h-full"
+              initial={shouldReduceMotion ? false : { opacity: 0, scaleX: 0.25, scaleY: 0.25 }}
+              animate={{ opacity: 1, scaleX: 1, scaleY: 1 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : {
+                      opacity: { duration: 0.22 },
+                      scaleX: { type: 'spring', stiffness: 260, damping: 11, mass: 0.85 },
+                      scaleY: { type: 'spring', stiffness: 205, damping: 11, mass: 0.95 },
+                    }
+              }
+              className="pointer-events-none absolute inset-0 w-full h-full z-10"
             >
               {SECTOR_GEOMETRIES.map((geom) => {
                 const isSelected = selectedRole === geom.id;
@@ -581,22 +615,29 @@ export const ViceLoadoutCard: React.FC = () => {
                 );
 
                 return (
-                  <g key={geom.id}>
+                  <g
+                    key={geom.id}
+                    data-sector-wedge={geom.id}
+                    onClick={() => handleToggleSector(geom.id)}
+                    className="pointer-events-auto cursor-pointer group/wedge"
+                  >
                     <path
                       d={pathD}
-                      className="fill-white/90 dark:fill-[#0a1428]/90 transition-colors duration-200"
+                      className="fill-white/90 dark:fill-[#0a1428]/90 group-hover/wedge:fill-white dark:group-hover/wedge:fill-[#0f1d38] transition-colors duration-200"
                     />
                     <path
                       d={pathD}
                       strokeWidth={isSelected ? 2 : 1.3}
                       className={`transition-all duration-200 ${
-                        isSelected ? visual.wedgeSelected : visual.wedgeIdle
+                        isSelected
+                          ? visual.wedgeSelected
+                          : `${visual.wedgeIdle} group-hover/wedge:opacity-95`
                       }`}
                     />
                   </g>
                 );
               })}
-            </svg>
+            </motion.svg>
 
             {/* Accessible Interactive Sector Buttons Positioned on the 4 Quadrants */}
             {SECTOR_GEOMETRIES.map((geom) => {
@@ -615,7 +656,7 @@ export const ViceLoadoutCard: React.FC = () => {
                   aria-pressed={isSelected}
                   aria-label={`${t.techLoadout.filterSector} ${sector.label[language]}`}
                   style={{ left: `${posPct.x}%`, top: `${posPct.y}%` }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 px-2 py-1 rounded-lg font-space text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-wide leading-none cursor-pointer transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#00d9ff] ${
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 px-1.5 py-1 rounded-lg font-space text-[9px] sm:text-[9.5px] font-bold uppercase tracking-normal leading-none cursor-pointer transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#00d9ff] ${
                     isSelected
                       ? 'text-[#081324] dark:text-white scale-105'
                       : 'text-[#0f223d] dark:text-[#e6f1fc] hover:text-[#081324] dark:hover:text-white'
@@ -632,24 +673,37 @@ export const ViceLoadoutCard: React.FC = () => {
             })}
 
             {/* Center Weapon Wheel Hub (Reset Filter / Active Sector Summary) */}
-            <button
+            <motion.button
               type="button"
               onClick={() => setSelectedRole('all')}
               aria-label={t.techLoadout.showAll}
               title={t.techLoadout.showAll}
-              className="relative z-20 w-[74px] h-[74px] sm:w-[82px] sm:h-[82px] rounded-full bg-white/95 dark:bg-[#0b162c]/95 border-2 border-[#0ea5e9]/45 dark:border-[#00d9ff]/45 shadow-[0_0_24px_rgba(14,165,233,0.22)] flex flex-col items-center justify-center text-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#00d9ff]"
+              initial={shouldReduceMotion ? false : { opacity: 0, scaleX: 0.2, scaleY: 0.2 }}
+              animate={{ opacity: 1, scaleX: 1, scaleY: 1 }}
+              whileHover={shouldReduceMotion ? undefined : { scaleX: 1.05, scaleY: 1.05 }}
+              whileTap={shouldReduceMotion ? undefined : { scaleX: 0.95, scaleY: 0.95 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : {
+                      opacity: { duration: 0.2 },
+                      scaleX: { type: 'spring', stiffness: 280, damping: 11, mass: 0.8 },
+                      scaleY: { type: 'spring', stiffness: 220, damping: 11, mass: 0.95 },
+                    }
+              }
+              className="relative z-20 w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] rounded-full bg-white/95 dark:bg-[#0b162c]/95 border-2 border-[#0ea5e9]/45 dark:border-[#00d9ff]/45 shadow-[0_0_24px_rgba(14,165,233,0.22)] flex flex-col items-center justify-center text-center cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#00d9ff]"
             >
               <span
-                className={`font-hegarty text-[10px] sm:text-[11px] uppercase tracking-wider leading-tight px-1 ${
+                className={`font-hegarty text-[9.5px] sm:text-[10.5px] uppercase tracking-wider leading-tight px-1 ${
                   activeSector ? SECTOR_VISUALS[activeSector.id].accentText : 'text-[#0c192c] dark:text-[#f0f7ff]'
                 }`}
               >
                 {activeSector ? activeSector.shortLabel : t.techLoadout.allLabel}
               </span>
-              <span className="font-mono text-[10px] font-bold text-[#3d5a80] dark:text-[#9eb9db] mt-0.5">
+              <span className="font-mono text-[9.5px] font-bold text-[#3d5a80] dark:text-[#9eb9db] mt-0.5">
                 {activeSectorOrbitCount} {t.techLoadout.orbitUnit}
               </span>
-            </button>
+            </motion.button>
 
             {/* Snap Pulses on Equip / Unequip */}
             {pulses.map((pulse) => (
@@ -685,9 +739,18 @@ export const ViceLoadoutCard: React.FC = () => {
               )}
             </AnimatePresence>
 
-            {/* Orbiting Tech Orbs */}
+            {/* Orbiting Tech Orbs (Jelly Burst from Center Outward) */}
             {orbitingItems.map((item) => {
               const isHighlighted = selectedRole === 'all' || item.role === selectedRole;
+              const orbIdx = TECH_POND_ITEMS.findIndex((entry) => entry.id === item.id);
+              const { dx, dy } = getInitialBurstOffset(
+                orbIdx >= 0 ? orbIdx : 0,
+                TECH_POND_ITEMS.length,
+                DEFAULT_DIAMETER
+              );
+              const targetScale = isHighlighted && selectedRole !== 'all' ? 1.08 : 1;
+              const burstDelay = 0.05 + (orbIdx >= 0 ? orbIdx : 0) * 0.022;
+
               return (
                 <div
                   key={item.id}
@@ -699,14 +762,41 @@ export const ViceLoadoutCard: React.FC = () => {
                 >
                   <motion.button
                     type="button"
-                    initial={{ opacity: 0, scale: 0.65 }}
+                    initial={
+                      shouldReduceMotion
+                        ? false
+                        : {
+                            opacity: 0,
+                            x: -dx,
+                            y: -dy,
+                            scaleX: 0.22,
+                            scaleY: 0.22,
+                          }
+                    }
                     animate={{
                       opacity: isHighlighted ? 1 : 0.28,
-                      scale: isHighlighted && selectedRole !== 'all' ? 1.08 : 1,
+                      x: 0,
+                      y: 0,
+                      scaleX: targetScale,
+                      scaleY: targetScale,
                     }}
-                    whileHover={{ scale: 1.18, opacity: 1 }}
-                    whileTap={{ scale: 0.9 }}
-                    transition={{ type: 'spring', stiffness: 360, damping: 22 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { scaleX: 1.18, scaleY: 1.18, opacity: 1 }
+                    }
+                    whileTap={shouldReduceMotion ? undefined : { scaleX: 0.9, scaleY: 0.9 }}
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : introSettled
+                          ? { type: 'spring', stiffness: 360, damping: 22 }
+                          : {
+                              x: { type: 'spring', stiffness: 210, damping: 11, mass: 0.9, delay: burstDelay },
+                              y: { type: 'spring', stiffness: 210, damping: 11, mass: 0.9, delay: burstDelay },
+                              scaleX: { type: 'spring', stiffness: 260, damping: 9, mass: 0.8, delay: burstDelay },
+                              scaleY: { type: 'spring', stiffness: 190, damping: 9, mass: 0.95, delay: burstDelay },
+                              opacity: { duration: 0.22, delay: burstDelay * 0.7 },
+                            }
+                    }
                     onClick={(e) => handleEquipOrb(item, e)}
                     onMouseEnter={() => setOrbHovered(item.id, true)}
                     onMouseLeave={() => setOrbHovered(item.id, false)}
@@ -786,7 +876,7 @@ export const ViceLoadoutCard: React.FC = () => {
                   {t.techLoadout.emptyTray}
                 </p>
                 <span className="inline-block font-space text-[11px] font-semibold text-[#577399] dark:text-[#2dd4bf]/90 uppercase tracking-wider pt-1">
-                  14 {t.techLoadout.stackCountLabel}
+                  {TECH_POND_ITEMS.length} {t.techLoadout.stackCountLabel}
                 </span>
               </div>
             )}

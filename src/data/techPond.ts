@@ -13,6 +13,9 @@ export type TechFishId =
   | 'vite'
   | 'vitest'
   | 'gemini'
+  | 'claude'
+  | 'chatgpt'
+  | 'antigravity'
   | 'scikit-learn'
   | 'git';
 
@@ -63,8 +66,8 @@ export const TECH_ROLE_SECTORS: TechRoleSector[] = [
     shortLabel: 'Test & Git',
     color: '#818cf8',
     summary: {
-      id: 'Pengujian otomatis (252 tes), bundling cepat, dan kolaborasi Git tim.',
-      en: 'Automated testing (252 tests), fast production builds, and team Git workflows.',
+      id: 'Pengujian otomatis (252 tes), bundling cepat, Git tim, serta AI tools (Claude, ChatGPT, Antigravity) sebagai pembantu workflow.',
+      en: 'Automated testing (252 tests), fast production builds, team Git workflows, and AI tools (Claude, ChatGPT, Antigravity) as workflow accelerators.',
     },
   },
 ];
@@ -205,10 +208,43 @@ export const TECH_POND_ITEMS: TechFishItem[] = [
     name: 'Gemini AI',
     role: 'ai-data',
     accentColor: '#a855f7',
-    category: { id: 'Generative AI', en: 'Generative AI' },
+    category: { id: 'Generative AI & Workflow', en: 'Generative AI & Workflow' },
     usedIn: {
-      id: 'Asisten AI Analyst sadar-konteks filter dengan failover cascade 4-model di proyek RetailInsight AI.',
-      en: 'Context-aware AI Analyst with 4-model failover cascade inside RetailInsight AI.',
+      id: 'Integrasi API asisten AI Analyst (failover 4-model) di RetailInsight AI, sekaligus alat bantu brainstorming dan percepatan workflow—bukan pengganti rekayasa mandiri.',
+      en: 'API integration for RetailInsight AI Analyst (4-model failover), plus an assistive brainstorming tool to speed up workflows—not a replacement for human engineering.',
+    },
+  },
+  {
+    id: 'claude',
+    name: 'Claude',
+    role: 'tooling',
+    accentColor: '#d97757',
+    category: { id: 'AI Workflow Tool', en: 'AI Workflow Tool' },
+    usedIn: {
+      id: 'Alat bantu workflow untuk diskusi arsitektur, refactoring, dan tinjauan logika di seluruh proyek—keputusan desain dan validasi tetap dikerjakan manual.',
+      en: 'Assistive workflow tool for architecture discussion, refactoring, and logic review across projects—final design decisions and validation remain human-driven.',
+    },
+  },
+  {
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    role: 'tooling',
+    accentColor: '#10a37f',
+    category: { id: 'AI Workflow Tool', en: 'AI Workflow Tool' },
+    usedIn: {
+      id: 'Alat bantu eksplorasi ide, debugging cepat, dan penyusunan dokumentasi teknis agar pengerjaan proyek lebih efisien tanpa bergantung penuh pada AI.',
+      en: 'Assistive tool for ideation, quick debugging, and technical documentation to accelerate project delivery without relying entirely on AI.',
+    },
+  },
+  {
+    id: 'antigravity',
+    name: 'Antigravity',
+    role: 'tooling',
+    accentColor: '#00d9ff',
+    category: { id: 'AI Workflow Tool', en: 'AI Workflow Tool' },
+    usedIn: {
+      id: 'Agentic coding assistant untuk mempercepat boilerplate, navigasi kode, dan iterasi UI—arsitektur, logika inti, dan pengujian tetap dikontrol penuh secara manual.',
+      en: 'Agentic coding assistant to accelerate boilerplate, codebase navigation, and UI iteration—core architecture, logic, and testing stay fully human-controlled.',
     },
   },
   {

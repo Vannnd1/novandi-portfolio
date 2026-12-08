@@ -31,6 +31,7 @@ describe('CaseStudyModal', () => {
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(screen.getByText(mockProject.title)).toBeInTheDocument();
+    expect(screen.getByText(mockProject.caseStudy.roleAndContributions)).toBeInTheDocument();
     expect(document.body.style.overflow).toBe('hidden');
   });
 

@@ -135,7 +135,15 @@ export const profileDataEn: ProfileData = {
     },
     {
       title: "Tools & Engineering Infrastructure",
-      skills: ["Git & GitHub", "Vite", "Vitest / Jest", "Oxlint", "Postman", "AWS Fundamentals"],
+      skills: [
+        "Git & GitHub",
+        "Vite",
+        "Vitest / Jest",
+        "Oxlint",
+        "Postman",
+        "AWS Fundamentals",
+        "AI Workflow Tools (Gemini, Claude, ChatGPT, Antigravity)",
+      ],
     },
   ],
 };
@@ -226,7 +234,15 @@ export const profileDataId: ProfileData = {
     },
     {
       title: "Alat & Infrastruktur Rekayasa",
-      skills: ["Git & GitHub", "Vite", "Vitest / Jest", "Oxlint", "Postman", "Dasar-Dasar AWS"],
+      skills: [
+        "Git & GitHub",
+        "Vite",
+        "Vitest / Jest",
+        "Oxlint",
+        "Postman",
+        "Dasar-Dasar AWS",
+        "Alat Bantu Workflow AI (Gemini, Claude, ChatGPT, Antigravity)",
+      ],
     },
   ],
 };

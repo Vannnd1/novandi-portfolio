@@ -17,7 +17,7 @@ describe('ViceLoadoutCard', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders the 4-sector weapon wheel and all 14 orbiting tech icons', () => {
+  it('renders the 4-sector weapon wheel and all orbiting tech icons including AI workflow tools', () => {
     render(
       <LanguageProvider>
         <ViceLoadoutCard />
@@ -30,10 +30,13 @@ describe('ViceLoadoutCard', () => {
     expect(screen.getByRole('button', { name: 'Filter kategori AI, Data & ML' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Filter kategori Build, Test & Git' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Pilih React' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pilih Claude' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pilih ChatGPT' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pilih Antigravity' })).toBeInTheDocument();
   });
 
-  it('filters role details when selecting a weapon wheel sector and resets on All hub click', () => {
-    render(
+  it('filters role details when selecting a weapon wheel sector (button or wedge area) and resets on All hub click', () => {
+    const { container } = render(
       <LanguageProvider>
         <ViceLoadoutCard />
       </LanguageProvider>
@@ -46,6 +49,14 @@ describe('ViceLoadoutCard', () => {
     expect(
       screen.getByText('Antarmuka web interaktif, manajemen state, dan sistem desain responsif.')
     ).toBeInTheDocument();
+
+    // Clicking the outer SVG wedge area itself also toggles the sector filter
+    const toolingWedge = container.querySelector('[data-sector-wedge="tooling"]')!;
+    fireEvent.click(toolingWedge);
+    expect(screen.getByRole('button', { name: 'Filter kategori Build, Test & Git' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Tampilkan semua' }));
     expect(frontendSector).toHaveAttribute('aria-pressed', 'false');

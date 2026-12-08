@@ -81,7 +81,7 @@ export const projectsDataEn: ProjectItem[] = [
         "Build an intuitive desktop GUI and package the final application into a standalone Windows executable (.exe) for direct clinical deployment.",
       ],
       roleAndContributions:
-        "Independent researcher and lead software engineer for the undergraduate thesis project (Skripsi). Led end-to-end delivery: mathematical chaos exploration, Python algorithm development, speed acceleration via Numba JIT achieving 18ms latency, conducting all 15 NIST SP 800-22 statistical evaluations, designing the visual interface (GUI), and compiling the standalone Windows executable (.exe).",
+        "Independent researcher and lead software engineer for the undergraduate thesis project (Skripsi). Led end-to-end delivery: mathematical chaos exploration, Python algorithm development, speed acceleration via Numba JIT achieving 18ms latency, conducting all 15 NIST SP 800-22 statistical evaluations, designing the visual interface (GUI), and compiling the standalone Windows executable (.exe). Throughout the workflow, AI tools were used strictly as productivity aids rather than full automation: ChatGPT primarily helped with early brainstorming, exploring chaotic map composition concepts, and structuring documentation, while Gemini, Claude, and Antigravity accelerated Python/Numba JIT debugging and NIST SP 800-22 test scripting.",
       systemArchitecture: {
         overview:
           "The system operates through an intuitive 6-stage pipeline: key initialization, high-speed chaotic keystream generation, XOR pixel encryption, statistical security verification, and standalone .exe deployment.",
@@ -192,7 +192,7 @@ export const projectsDataEn: ProjectItem[] = [
         "Ensure production-grade observability and enterprise software reliability through decoupled liveness/readiness probes, distributed X-Request-Id tracing, structured JSON logging with automated credential redaction, and 20 automated test suites (252 tests, 96.61% service logic coverage).",
       ],
       roleAndContributions:
-        "Personal Portfolio Project — Independent Full-Stack Software Engineer & System Architect. Responsible for end-to-end architecture and implementation: engineered the relational schema (PostgreSQL/SQLite) and Knex migrations/seeds; implemented domain service layers and ACID transaction boundaries; created strict RBAC and SoD authorization middleware; designed the React 19 UI with role-tailored operational workflows and Zustand stores; integrated defensive CSV formula sanitization; established decoupled Kubernetes-ready health probes; and authored 20 automated test suites with 252 passing tests achieving 96.61% service logic coverage.",
+        "Personal Portfolio Project — Independent Full-Stack Software Engineer & System Architect. Responsible for end-to-end architecture and implementation: engineered the relational schema (PostgreSQL/SQLite) and Knex migrations/seeds; implemented domain service layers and ACID transaction boundaries; created strict RBAC and SoD authorization middleware; designed the React 19 UI with role-tailored operational workflows and Zustand stores; integrated defensive CSV formula sanitization; established decoupled Kubernetes-ready health probes; and authored 20 automated test suites with 252 passing tests achieving 96.61% service logic coverage. To accelerate the engineering workflow without relying entirely on AI, ChatGPT assisted with brainstorming manufacturing flows (SoD rules, BOM reservation, and lot genealogy), while Claude, Gemini, and Antigravity helped speed up Express/Knex boilerplate, TypeScript refactoring, and test scenario drafting.",
       systemArchitecture: {
         overview:
           "Monorepo architecture structured with NPM workspaces (apps/backend and apps/frontend). The backend is structured into decoupled layers: REST Controllers → Domain Services with Knex Transaction Boundaries → Relational Database (PostgreSQL/SQLite). The frontend utilizes React 19 with Vite, Tailwind CSS v4, and Zustand client stores, with an Axios interceptor attaching distributed X-Request-Id correlation tokens to every HTTP cycle.",
@@ -308,7 +308,7 @@ export const projectsDataEn: ProjectItem[] = [
         "Integrate a context-aware Google Gemini AI analyst that dynamically receives currently active filter parameters, enforces low-hallucination guardrails (temperature 0.1), and incorporates a 4-model cascade fallback.",
       ],
       roleAndContributions:
-        "Full-Stack Data & AI Engineer. Engineered the data cleaning and aggregation script (`preprocess.js`), structured the client-side cross-filtering engine (`dataUtils.js`), designed the Recharts visualizations, and implemented the Google Gemini AI prompt context builder with smart failover.",
+        "Full-Stack Data & AI Engineer. Engineered the data cleaning and aggregation script (`preprocess.js`), structured the client-side cross-filtering engine (`dataUtils.js`), designed the Recharts visualizations, and implemented the Google Gemini AI prompt context builder with smart failover. As workflow accelerators rather than full AI generation, ChatGPT helped brainstorm retail KPIs and aggregation structures for 541,909 transactions, while Gemini, Claude, and Antigravity sped up Node.js ETL debugging, cross-filtering logic, and Recharts UI iteration.",
       systemArchitecture: {
         overview:
           "Two-tier pipeline: offline Node.js ETL pipeline converting raw tabular CSV into indexed JSON aggregations, and a reactive frontend client embedding analytical charts and dynamic LLM prompting.",
@@ -396,7 +396,7 @@ export const projectsDataEn: ProjectItem[] = [
         "Execute rigorous code reviews, automated linting, and Git feature-branch workflows matching Dicoding and Accenture production standards.",
       ],
       roleAndContributions:
-        "Frontend Developer (5-Member Team Project). As the team's frontend engineer in a 5-person collaborative group, was fully responsible for architecting and developing the client-side user interface using React 19, Tailwind CSS, and Recharts. Implemented real-time student study velocity charts, quiz mastery performance gauges, and interactive AI learning diagnostic cards. Integrated REST API endpoints with the Express backend built by teammates and maintained rigorous Git/GitHub code reviews and agile sprint workflows.",
+        "Frontend Developer (5-Member Team Project). As the team's frontend engineer in a 5-person collaborative group, was fully responsible for architecting and developing the client-side user interface using React 19, Tailwind CSS, and Recharts. Implemented real-time student study velocity charts, quiz mastery performance gauges, and interactive AI learning diagnostic cards. Integrated REST API endpoints with the Express backend built by teammates and maintained rigorous Git/GitHub code reviews and agile sprint workflows. In day-to-day execution, AI tools served strictly to speed up my frontend workflow—ChatGPT helped brainstorm dashboard layouts and student analytics UX flows, while Gemini, Claude, and Antigravity assisted with React 19 component iteration, REST API integration debugging, and UI refinements ahead of mentor code reviews.",
       systemArchitecture: {
         overview:
           "Client-server full-stack architecture coupling a React 19 single-page application with a Node.js Express 5 RESTful API, backed by Supabase cloud PostgreSQL storage and an AI analytics inference pipeline.",
@@ -476,7 +476,7 @@ export const projectsDataEn: ProjectItem[] = [
         "Deploy the serialized machine learning model into an interactive Streamlit web dashboard for real-time user comment analysis.",
       ],
       roleAndContributions:
-        "Machine Learning & NLP Engineer. Developed the YouTube scraping workflow, engineered the 6-stage Indonesian text normalization and preprocessing pipeline, calibrated lexicon overrides, trained and evaluated the balanced SVM model, and built the live Streamlit interactive web application.",
+        "Machine Learning & NLP Engineer. Developed the YouTube scraping workflow, engineered the 6-stage Indonesian text normalization and preprocessing pipeline, calibrated lexicon overrides, trained and evaluated the balanced SVM model, and built the live Streamlit interactive web application. AI assistants were used solely as workflow helpers—ChatGPT for brainstorming Indonesian slang preprocessing strategies (negation and emoji handling), and Gemini, Claude, and Antigravity for accelerating Python Scikit-Learn scripting, TF-IDF/SVM debugging, and Streamlit UI tweaks.",
       systemArchitecture: {
         overview:
           "End-to-end NLP pipeline: YouTube Data Ingestion → Smart Text Preprocessing (Demojize + Slang + Stemming) → InSet Lexicon Domain Labeling → TF-IDF N-gram (1,2) Extraction → Class-Weighted Linear SVM → Streamlit Web Deployment.",
@@ -552,7 +552,7 @@ export const projectsDataEn: ProjectItem[] = [
         "Create an interactive quiz module allowing young students to test their animal recognition.",
       ],
       roleAndContributions:
-        "Frontend Developer and UI Designer. Built the HTML5 structure, authored custom CSS styling and bounce animations, wrote the JavaScript application state, and wired the audio controller widget.",
+        "Frontend Developer and UI Designer. Built the HTML5 structure, authored custom CSS styling and bounce animations, wrote the JavaScript application state, and wired the audio controller widget. AI tools acted only as assistive workflow companions—ChatGPT helped brainstorm animal card concepts and kid-friendly quiz ideas, while Claude, Gemini, and Antigravity accelerated CSS animation adjustments, cross-browser Web Audio API debugging, and Vanilla JavaScript cleanup.",
       systemArchitecture: {
         overview:
           "Single-page vanilla web architecture organizing visual cards, quiz state, and an ambient sound controller widget.",
@@ -625,7 +625,7 @@ export const projectsDataId: ProjectItem[] = [
         "Membangun antarmuka visual (GUI) yang mudah dioperasikan dan mengemasnya menjadi aplikasi desktop Windows mandiri (.exe) siap pakai.",
       ],
       roleAndContributions:
-        "Peneliti tunggal dan software engineer utama untuk proyek skripsi sarjana S1 Informatika. Bertanggung jawab penuh mulai dari riset formula teori chaos, implementasi algoritma matematika di Python, optimasi akselerasi kecepatan hingga 18 ms, pelaksanaan seluruh uji keacakan standar internasional NIST, perancangan antarmuka visual (GUI), hingga proses build dan packaging akhir menjadi aplikasi desktop Windows (.exe) siap pakai.",
+        "Peneliti tunggal dan software engineer utama untuk proyek skripsi sarjana S1 Informatika. Bertanggung jawab penuh mulai dari riset formula teori chaos, implementasi algoritma matematika di Python, optimasi akselerasi kecepatan hingga 18 ms, pelaksanaan seluruh uji keacakan standar internasional NIST, perancangan antarmuka visual (GUI), hingga proses build dan packaging akhir menjadi aplikasi desktop Windows (.exe) siap pakai. Dalam pengerjaannya, AI dimanfaatkan murni sebagai alat bantu workflow (bukan dikerjakan penuh oleh AI): ChatGPT paling banyak membantu saat brainstorming awal topik dan eksplorasi konsep komposisi chaotic map, sementara Gemini, Claude, dan Antigravity membantu mempercepat debugging Python/Numba JIT serta penyusunan skrip uji NIST SP 800-22.",
       systemArchitecture: {
         overview:
           "Sistem bekerja melalui 6 tahapan terstruktur: penentuan kunci rahasia, pembangkitan deretan angka acak, pengacakan piksel gambar, validasi statistik keamanan, hingga pengemasan menjadi aplikasi desktop (.exe) praktis.",
@@ -736,7 +736,7 @@ export const projectsDataId: ProjectItem[] = [
         "Menjamin observabilitas kelas produksi melalui pemisahan liveness/readiness probe, pelacakan terdistribusi X-Request-Id, logging JSON terstruktur dengan sensor redaksi kredensial otomatis, dan 20 suite pengujian otomatis (252 tes, cakupan service logic 96.61%).",
       ],
       roleAndContributions:
-        "Proyek Pribadi untuk Portofolio — Full-Stack Software Engineer & System Architect Independen. Bertanggung jawab atas arsitektur dan implementasi menyeluruh: merancang skema relasional (PostgreSQL/SQLite) serta migrasi & seed Knex; membangun service layer bisnis dan batas transaksi ACID; menyusun middleware otorisasi RBAC dan SoD; merancang UI React 19 dengan alur kerja spesifik persona dan state management Zustand; mengintegrasikan proteksi injeksi formula CSV; menyiapkan probe kesiapan produksi; dan menyusun 20 suite pengujian otomatis dengan 252 tes yang lulus 100%.",
+        "Proyek Pribadi untuk Portofolio — Full-Stack Software Engineer & System Architect Independen. Bertanggung jawab atas arsitektur dan implementasi menyeluruh: merancang skema relasional (PostgreSQL/SQLite) serta migrasi & seed Knex; membangun service layer bisnis dan batas transaksi ACID; menyusun middleware otorisasi RBAC dan SoD; merancang UI React 19 dengan alur kerja spesifik persona dan state management Zustand; mengintegrasikan proteksi injeksi formula CSV; menyiapkan probe kesiapan produksi; dan menyusun 20 suite pengujian otomatis dengan 252 tes yang lulus 100%. Selama pengembangan, perangkat AI hanya dipakai sebagai alat bantu untuk mempercepat alur kerja—ChatGPT untuk brainstorming alur bisnis manufaktur (aturan SoD, reservasi BOM, dan silsilah lot), sedangkan Claude, Gemini, dan Antigravity untuk mempercepat boilerplate Express/Knex, refactoring TypeScript, dan penyusunan skenario uji—sementara desain arsitektur dan validasi akhir tetap dikerjakan mandiri.",
       systemArchitecture: {
         overview:
           "Arsitektur monorepo terstruktur dengan NPM workspaces (apps/backend dan apps/frontend). Backend terpisah dalam lapisan: REST Controllers → Domain Services dengan Transaksi Knex → Basis Data Relasional (PostgreSQL/SQLite). Frontend menggunakan React 19 dengan Vite, Tailwind CSS v4, Zustand, dan interceptor Axios yang menyematkan token korelasi X-Request-Id pada setiap siklus HTTP.",
@@ -852,7 +852,7 @@ export const projectsDataId: ProjectItem[] = [
         "Mengintegrasikan AI Analyst berbasis Google Gemini yang secara dinamis menerima parameter filter aktif, dibentengi guardrail halusinasi rendah (temperature 0.1), serta mekanisme failover berjenjang 4 model.",
       ],
       roleAndContributions:
-        "Full-Stack Data & AI Engineer. Merancang skrip pembersihan dan agregasi data (`preprocess.js`), menyusun engine cross-filtering sisi klien (`dataUtils.js`), merancang visualisasi Recharts, dan mengimplementasikan builder prompt konteks AI Google Gemini dengan sistem failover pintar.",
+        "Full-Stack Data & AI Engineer. Merancang skrip pembersihan dan agregasi data (`preprocess.js`), menyusun engine cross-filtering sisi klien (`dataUtils.js`), merancang visualisasi Recharts, dan mengimplementasikan builder prompt konteks AI Google Gemini dengan sistem failover pintar. Sebagai alat bantu percepatan workflow (bukan dibuat sepenuhnya oleh AI), ChatGPT membantu brainstorming metrik analitik retail dan struktur agregasi 541.909 transaksi, sementara Gemini, Claude, dan Antigravity membantu mempercepat debugging skrip ETL Node.js, logika cross-filtering, serta iterasi komponen Recharts.",
       systemArchitecture: {
         overview:
           "Pipeline dua tingkat: pipeline ETL offline Node.js yang mengubah CSV tabular mentah menjadi agregasi JSON terindeks, dan klien frontend reaktif yang memuat grafik analitik serta prompting dinamis ke LLM.",
@@ -940,7 +940,7 @@ export const projectsDataId: ProjectItem[] = [
         "Melaksanakan code review ketat, linting otomatis, dan alur kerja Git feature-branch yang selaras dengan standar produksi Dicoding dan Accenture.",
       ],
       roleAndContributions:
-        "Frontend Developer (Tim Proyek 5 Orang). Sebagai pengembang frontend dalam tim beranggotakan 5 orang, bertanggung jawab penuh atas perancangan dan implementasi antarmuka pengguna (UI/UX) berbasis React 19, Tailwind CSS, dan Recharts. Mengembangkan komponen visualisasi performa belajar siswa secara dinamis, dasbor pelacakan kuis, serta integrasi konsumsi endpoint RESTful API backend yang dibangun oleh rekan tim. Berkolaborasi aktif melalui alur Git/GitHub, pull request review, serta koordinasi sprint tim.",
+        "Frontend Developer (Tim Proyek 5 Orang). Sebagai pengembang frontend dalam tim beranggotakan 5 orang, bertanggung jawab penuh atas perancangan dan implementasi antarmuka pengguna (UI/UX) berbasis React 19, Tailwind CSS, dan Recharts. Mengembangkan komponen visualisasi performa belajar siswa secara dinamis, dasbor pelacakan kuis, serta integrasi konsumsi endpoint RESTful API backend yang dibangun oleh rekan tim. Berkolaborasi aktif melalui alur Git/GitHub, pull request review, serta koordinasi sprint tim. Dalam pengerjaan bagian frontend, tools AI dimanfaatkan sebatas pendukung workflow: ChatGPT membantu brainstorming tata letak dasbor dan alur UX analitik siswa, sedangkan Gemini, Claude, dan Antigravity membantu mempercepat iterasi komponen React 19, debugging integrasi REST API, serta perbaikan bug UI sebelum sesi code review mentor Dicoding × Accenture.",
       systemArchitecture: {
         overview:
           "Arsitektur full-stack client-server yang menghubungkan aplikasi web React 19 dengan RESTful API Node.js Express 5, didukung penyimpanan awan Supabase PostgreSQL dan pipeline inferensi analitik AI.",
@@ -1020,7 +1020,7 @@ export const projectsDataId: ProjectItem[] = [
         "Mendeploy model machine learning yang telah diserialisasi ke dalam dasbor web interaktif Streamlit untuk klasifikasi komentar pengguna secara real-time.",
       ],
       roleAndContributions:
-        "Machine Learning & NLP Engineer. Membangun alur ekstraksi data YouTube, merekayasa pipeline prapemrosesan dan normalisasi teks 6-tahap, mengkalibrasi penyesuaian leksikon, melatih serta mengevaluasi model SVM terbobot seimbang, dan menyebarkan aplikasi web interaktif di Streamlit Cloud.",
+        "Machine Learning & NLP Engineer. Membangun alur ekstraksi data YouTube, merekayasa pipeline prapemrosesan dan normalisasi teks 6-tahap, mengkalibrasi penyesuaian leksikon, melatih serta mengevaluasi model SVM terbobot seimbang, dan menyebarkan aplikasi web interaktif di Streamlit Cloud. Perangkat AI digunakan murni untuk membantu efisiensi workflow—ChatGPT untuk brainstorming strategi prapemrosesan teks bahasa gaul Indonesia (penanganan negasi & emoji), serta Gemini, Claude, dan Antigravity untuk mempercepat penulisan skrip Python Scikit-Learn, debugging pipeline TF-IDF/SVM, dan penyempurnaan antarmuka Streamlit.",
       systemArchitecture: {
         overview:
           "Pipeline NLP menyeluruh: Ingesti Data YouTube → Prapemrosesan Teks Cerdas (Demojize + Slang + Stemming) → Pelabelan Kamus InSet & Penyesuaian Domain → Ekstraksi Fitur TF-IDF N-gram → Linear SVM Berbobot Seimbang → Deployment Web Streamlit.",
@@ -1096,7 +1096,7 @@ export const projectsDataId: ProjectItem[] = [
         "Merancang modul kuis interaktif bagi anak-anak untuk menguji pengetahuan satwa mereka secara mandiri.",
       ],
       roleAndContributions:
-        "Frontend Developer dan UI Designer. Menyusun struktur semantik HTML5, mendesain animasi bouncing CSS kustom, menulis logika state aplikasi dalam JavaScript murni, dan merancang widget pengendali audio terintegrasi.",
+        "Frontend Developer dan UI Designer. Menyusun struktur semantik HTML5, mendesain animasi bouncing CSS kustom, menulis logika state aplikasi dalam JavaScript murni, dan merancang widget pengendali audio terintegrasi. Dalam proses pengerjaannya, tools AI dipakai hanya sebagai alat bantu workflow—ChatGPT untuk brainstorming konsep kartu satwa dan ide kuis anak, serta Claude, Gemini, dan Antigravity untuk mempercepat penulisan animasi CSS, debugging Web Audio API lintas browser, dan perapian kode Vanilla JavaScript.",
       systemArchitecture: {
         overview:
           "Arsitektur web single-page vanilla yang mengelola kartu visual satwa, state permainan kuis, dan widget pengontrol suara ambient.",
